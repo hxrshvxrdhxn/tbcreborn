@@ -310,10 +310,10 @@ export default function ProductsPage() {
       <section className="bg-forest py-s7 border-b border-light-grey">
         <div className="container-tbc">
           <h1 className="font-display font-semibold text-[clamp(34px,5vw,56px)] text-white leading-[1.05] tracking-[-0.02em] max-w-3xl mb-6 text-balance">
-            Products we build and run.
+            Applications that run on your company brain.
           </h1>
           <p className="text-[19px] text-white/80 leading-relaxed max-w-2xl text-pretty mb-8">
-            Tools that run on your own LLM. Each one started as a real problem inside a growing business, and each can work alone or share one private model of your company.
+            Ready-made applications that run on your company brain. Each began as a real operational problem inside a growing business, and each can run on its own or share one private model of your company.
           </p>
           <nav aria-label="Products" className="flex flex-wrap gap-2.5">
             {PRODUCTS.map((p) => (
@@ -334,7 +334,7 @@ export default function ProductsPage() {
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="font-display font-semibold text-[clamp(22px,2.6vw,30px)] text-ink mb-2">
-              The Operational Architecture
+              How the applications connect.
             </h2>
             <p className="text-[15px] text-mid-grey">
               Tools connecting each stage of your commercial lifecycle into a unified operating layer.
@@ -376,7 +376,7 @@ export default function ProductsPage() {
                 <span className="text-[12px] font-semibold text-[#167A4E] block mb-1">Video Overview</span>
                 <h3 className="font-display font-semibold text-[22px] text-ink mb-2">{toolsShort.title}</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  A rapid visual tour of seven purpose-engineered software tools solving distinct operational bottlenecks.
+                  A short overview of seven applications, each built to remove a specific operational bottleneck.
                 </p>
                 <Link href="/book-consultation" className="btn-primary inline-flex text-[14px] py-2 px-4">
                   Request a live walkthrough
@@ -395,10 +395,10 @@ export default function ProductsPage() {
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-display font-semibold text-[clamp(26px,3vw,36px)] text-ink mb-2">
-              Explore All {PRODUCTS.length} Software Systems
+              All {PRODUCTS.length} applications
             </h2>
             <p className="text-[16px] text-mid-grey">
-              Production software ready for deployment on your own infrastructure or secure cloud.
+              Production software, deployable on your own infrastructure or a private cloud.
             </p>
           </div>
 

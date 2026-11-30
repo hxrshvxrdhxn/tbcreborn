@@ -25,11 +25,11 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Your Own Private LLM, Built on Your Company Data | Turbo Bytes Consulting",
+    default: "Your Company Brain: A Private AI Model Trained on Your Data | Turbo Bytes Consulting",
     template: "%s | Turbo Bytes Consulting",
   },
   description:
-    "We train your company its own private LLM on your own data, then build the agents, automations and tools around it. Also: custom software, digital transformation and AEO/SEO/GEO. Serving clients worldwide.",
+    "We train a private AI model on your company's data and deploy it on your premises as your company brain for decisions, forecasts, dashboards, reporting and process automation. Also custom software, digital transformation and AEO/SEO/GEO. Serving clients worldwide.",
   metadataBase: new URL("https://turbobytesconsulting.com"),
   openGraph: {
     type: "website",
@@ -125,7 +125,7 @@ export default function RootLayout({
                   "@type": ["Organization", "ProfessionalService"],
                   "@id": "https://turbobytesconsulting.com/#organization",
                   "name": "Turbo Bytes Consulting",
-                  "description": "Technology consultancy that builds companies their own private LLM trained on their data, plus the agents, automations and software around it.",
+                  "description": "Technology consultancy that trains private AI models on a company's own data, deploys them on the company's premises as a company brain, and automates the processes and applications around it.",
                   "knowsAbout": ["Large language models", "On-premise AI", "AI training", "Technology strategy", "Technology audit", "AI readiness", "Business process improvement", "Custom software"],
                   "url": "https://turbobytesconsulting.com",
                   "logo": "https://turbobytesconsulting.com/logo-square.png",

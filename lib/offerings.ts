@@ -7,7 +7,7 @@ export const aiPractices: Link[] = [
   {
     title: "Custom LLM and on-premise AI",
     href: "/services/custom-llm",
-    blurb: "A private LLM trained on your own knowledge, run where your data is allowed to live.",
+    blurb: "A private AI model trained on your company data and deployed on your premises: the brain behind decisions, reporting and automation.",
   },
   {
     title: "AI capability building",
@@ -194,7 +194,7 @@ export const consulting: ConsultingService[] = [
     faqs: [
       {
         q: "Who needs to be involved?",
-        a: "Everyone from leadership to frontline staff and interns across each team we examine. We hear everyone's pain points and take every input we can. Most interviews take under an hour.",
+        a: "Everyone from leadership to frontline staff and interns across each team we examine. We document the challenges each person raises. Most interviews take under an hour.",
       },
       {
         q: "Is this only about technology?",

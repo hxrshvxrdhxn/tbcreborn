@@ -4,9 +4,9 @@ import HeroLines from "@/components/HeroLines";
 import YouTubeLite from "@/components/YouTubeLite";
 import LlmFlowDiagram from "@/components/LlmFlowDiagram";
 
-const TITLE = "Your Own Private LLM, Built on Your Company Data | Turbo Bytes Consulting";
+const TITLE = "Your Company Brain: A Private AI Model Trained on Your Data | Turbo Bytes Consulting";
 const DESCRIPTION =
-  "We train your company its own LLM on your documents, emails, orders and know-how, then build agents and automations that do real work for every team. Private, and owned by you.";
+  "We train a private AI model on your company's own data and deploy it on your premises or private cloud. It becomes your company brain for decisions, forecasts, dashboards, reports and automated processes. You own all of it.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -27,34 +27,34 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: "What does \"your own LLM\" mean?",
+    question: "What is a company brain?",
     answer:
-      "An LLM (large language model) is the kind of model behind ChatGPT. We set one up for your company alone: it learns from your documents, emails, orders, proposals and procedures, and it runs on a server you own or a private cloud account in your name. Your team asks it questions in plain language and gets answers from your own knowledge, with the source shown.",
+      "A company brain is a private AI model trained on your organisation's own documents, records and operating history, and deployed on your servers or a private cloud account in your name. It answers questions with the source attached, supports decisions, produces forecasts, dashboards and reports, and runs automated processes. Unlike public AI tools, it understands how your business works and remains entirely under your control.",
   },
   {
-    question: "Is our data safe? Will it train ChatGPT or anyone else's model?",
+    question: "Where does the model run, and is our data safe?",
     answer:
-      "No. Your data stays on infrastructure you control and is never used to train a public model or another client's model. Access is set by role, every answer shows where it came from, and you can export or delete everything at any time. We build in-house wherever we can, so fewer outside tools ever touch your data.",
+      "The model runs on your own premises or in a private cloud account registered to your company. Your data never leaves your control and is never used to train a public model or a model for another client. Access follows each user's role, every query is logged, and you can export or delete everything at any time.",
   },
   {
     question: "What data do we need to start?",
     answer:
-      "Whatever your teams already use: shared drives, PDFs and manuals, emails, spreadsheets, ERP or Tally exports, past proposals and SOPs. We sit with every team, from the MD to the interns, to find where the useful knowledge lives, then clean and organise it before anything is trained.",
+      "The data your teams already work with: shared drives, manuals and SOPs, emails, spreadsheets, ERP or Tally exports, past proposals and transaction history. We work with every team, from the MD to the interns, to identify where the valuable knowledge sits, then clean and structure it before any training begins.",
   },
   {
-    question: "How long does it take?",
+    question: "How does an engagement start?",
     answer:
-      "We start with a pilot on one team's knowledge, so you see real answers in weeks rather than months. Once the pilot proves useful, we add more teams and data and build the automations around it.",
+      "With a fixed-scope pilot covering one function: its data, a private model in production, one priority process automated end to end and a live management dashboard, typically delivered in six to eight weeks. The pilot is fixed-price, quoted after a scoping call. Once it has proved its value, we extend the brain to further teams and processes.",
   },
   {
-    question: "Do we need to buy our own servers or GPUs?",
+    question: "Do we need to buy servers or GPUs?",
     answer:
-      "Not necessarily. We size the setup to your data and usage: it can run on a server you already own, a new one we help you choose, or a private cloud account in your company's name. You own it either way.",
+      "Not necessarily. We size the infrastructure to your data volumes and usage. The model can run on hardware you already own, a server we help you specify, or a private cloud account in your company's name. You own it in every case.",
   },
   {
-    question: "What happens after launch?",
+    question: "What happens after deployment?",
     answer:
-      "We stay. We monitor answer quality, add new data as your business changes, build further automations and tools on top, and support your team, so the model keeps getting more useful.",
+      "We remain accountable for it. We monitor accuracy and outcomes, retrain the model as your business changes, automate further processes and support your teams, so the brain becomes more valuable every quarter.",
   },
 ];
 
@@ -71,34 +71,34 @@ const faqSchema = {
 export const revalidate = 300;
 
 const TEAMS = [
-  { team: "Sales", text: "Draft quotes and proposals from your past winning ones, and answer product questions instantly." },
-  { team: "Operations", text: "Ask where an order stands or how a procedure works, and get the answer from your own records." },
-  { team: "Quality", text: "Check results against your specifications and pull audit evidence in minutes." },
-  { team: "Finance", text: "Answer invoice and payment queries and draft collection follow-ups from real ledger data." },
-  { team: "People & onboarding", text: "New joiners learn from the company's own knowledge instead of waiting for a senior colleague." },
-  { team: "Leadership", text: "Get the weekly picture drafted from live data, with every figure traceable to its source." },
+  { team: "Decision support", text: "Ask a business question and receive an answer grounded in your own records, with the evidence attached." },
+  { team: "Forecasting and prediction", text: "Anticipate demand, cash flow, delays and risk from your operating history before they affect the business." },
+  { team: "Dashboards and reporting", text: "Live dashboards and weekly management reports produced automatically, every figure traceable to its source." },
+  { team: "Process automation", text: "Quotations, order follow-ups, approvals and reconciliations run end to end, with people reviewing exceptions." },
+  { team: "Institutional knowledge", text: "Procedures, specifications and past decisions available to every employee, so expertise no longer sits with a few people." },
+  { team: "Ready-made applications", text: "Pre-built applications for proposals, orders, quality and service that run on the same brain and deploy in weeks." },
 ];
 
 const TRUST = [
-  { title: "Runs where you choose", text: "On a server you own or a private cloud account in your name." },
-  { title: "Never trains anyone else", text: "Your data is not used for public models or for other clients." },
-  { title: "Shows its source", text: "Every answer links to the document or record it came from, and access follows each person's role." },
-  { title: "Yours to keep", text: "Built in-house with few outside dependencies. Export or delete everything at any time." },
+  { title: "On your premises", text: "Deployed on servers you own, or a private cloud account registered to your company." },
+  { title: "No external training", text: "Your data is never used to train public models or models for other clients." },
+  { title: "Traceable by design", text: "Every answer cites its source record, and access follows each user's role." },
+  { title: "Full ownership", text: "You own the model, the code and the data. Export or delete everything at any time." },
 ];
 
 const STEPS = [
-  { step: "01", title: "Listen to every team", text: "From the MD to the interns: where knowledge lives and where work gets stuck." },
-  { step: "02", title: "Gather your data", text: "Collect, clean and organise documents, emails, records and history." },
-  { step: "03", title: "Build your LLM", text: "Train and ground the model on your data, then test it against real questions." },
-  { step: "04", title: "Build agents and tools", text: "Agents that do real work, plus the workflows and tools each team needs." },
-  { step: "05", title: "Run and improve", text: "Deploy, measure the results and keep teaching the model as your business changes." },
+  { step: "01", title: "Understand every function", text: "We work with every team, from the MD to the interns, to map where knowledge sits and where work stalls." },
+  { step: "02", title: "Prepare your data", text: "Consolidate, clean and structure documents, records and operating history." },
+  { step: "03", title: "Train the model", text: "Train a private model on your data and validate it against real business questions." },
+  { step: "04", title: "Automate and integrate", text: "Connect the brain to your systems, automate priority processes and deploy the applications each team needs." },
+  { step: "05", title: "Operate and improve", text: "Monitor accuracy and outcomes, retrain as the business changes and extend to further processes." },
 ];
 
 const ALSO = [
-  { href: "/services/business-automation", title: "Process automation", text: "Automate the handovers and manual entry that slow every team down." },
-  { href: "/services/custom-software-development", title: "Custom software", text: "Software built in-house around exactly how your business works." },
-  { href: "/services/aeo-seo-geo", title: "AEO, SEO & GEO", text: "Be found on Google and named in ChatGPT, Gemini and Perplexity answers." },
-  { href: "/digital-transformation", title: "Digital transformation", text: "End-to-end modernisation, from diagnosis to running systems and trained teams." },
+  { href: "/services/business-automation", title: "Process automation", text: "Eliminate manual entry and hand-offs between teams and systems." },
+  { href: "/services/custom-software-development", title: "Custom software", text: "Bespoke software engineered in-house around your operating model." },
+  { href: "/services/aeo-seo-geo", title: "AEO, SEO & GEO", text: "Visibility in Google and citation in ChatGPT, Gemini and Perplexity answers." },
+  { href: "/digital-transformation", title: "Digital transformation", text: "End-to-end modernisation, from diagnosis to systems in production and trained teams." },
 ];
 
 export default function HomePage() {
@@ -120,16 +120,16 @@ export default function HomePage() {
               The intelligence layer your business has been missing.
             </h1>
             <p className="font-sans text-[18px] text-mid-grey leading-relaxed mb-10 hero-3 text-pretty">
-              We train your company its own LLM on your documents, emails, orders
-              and know-how, then build agents that do real work for every team.
-              It runs on infrastructure you control, and you own all of it.
+              We train a private AI model on your company&apos;s own data and deploy it
+              on your premises. It becomes your company brain, supporting decisions,
+              forecasts, reporting and automated processes across every team.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 hero-4">
               <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[48px] px-8 text-center flex items-center justify-center text-[16px] shadow-sm">
-                Book an LLM readiness call
+                Book a consultation
               </Link>
               <Link href="/services/custom-llm" prefetch={false} className="inline-flex items-center justify-center min-h-[48px] px-6 text-[15px] font-display font-semibold text-white/90 hover:text-white transition-colors gap-2">
-                See how it works <span aria-hidden="true">&rarr;</span>
+                How the company brain works <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>
@@ -142,45 +142,45 @@ export default function HomePage() {
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
             <h2 id="why-own-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              General AI knows the internet. Yours should know your company.
+              Public AI knows the internet. Your business runs on what only you know.
             </h2>
             <p className="text-body text-mid-grey text-pretty">
-              Public chatbots give every business the same generic answers. The advantage comes from a model that has learned how your company actually works.
+              General-purpose assistants give every company the same answers and require your data to leave your control. Lasting advantage comes from a model that has learned how your organisation operates.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="rounded-[8px] border border-light-grey bg-ivory p-6">
-              <h3 className="font-display font-bold text-[17px] text-ink mb-3">A general chatbot</h3>
+              <h3 className="font-display font-bold text-[17px] text-ink mb-3">General-purpose AI tools</h3>
               <ul className="space-y-2 text-[14px] text-mid-grey leading-relaxed list-disc pl-5">
-                <li>Knows nothing about your products, prices, customers or procedures</li>
-                <li>Your staff paste company data into someone else&apos;s service</li>
-                <li>Gives confident answers with no source you can check</li>
-                <li>Same tool your competitors use, so no edge</li>
+                <li>No knowledge of your products, pricing, customers or procedures</li>
+                <li>Company data is pasted into a third-party service</li>
+                <li>Answers cannot be traced to a verifiable source</li>
+                <li>The same capability every competitor already has</li>
               </ul>
             </div>
             <div className="rounded-[8px] border border-forest bg-forest p-6">
-              <h3 className="font-display font-bold text-[17px] text-white mb-3">Your own LLM and agents</h3>
+              <h3 className="font-display font-bold text-[17px] text-white mb-3">Your company brain</h3>
               <ul className="space-y-2 text-[14px] text-white/85 leading-relaxed list-disc pl-5">
-                <li>Trained on your documents, records and the way your teams work</li>
-                <li>Runs on infrastructure you control; your data never leaves</li>
-                <li>Shows the document or record behind every answer</li>
-                <li>Agents that do real work, owned by you and improving over time</li>
+                <li>Trained on your documents, records and operating history</li>
+                <li>Deployed on your premises or private cloud; data never leaves</li>
+                <li>Every answer and figure traceable to its source record</li>
+                <li>Owned by you, and improving as your business evolves</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 2. YOUR OWN LLM IN THREE STEPS ── */}
+      {/* ── 2. DATA TO BRAIN ── */}
       <section id="how-it-works" className="bg-white py-s6 md:py-s7 border-b border-light-grey scroll-mt-24" aria-labelledby="llm-heading">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
             <h2 id="llm-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              Your own LLM, in three steps.
+              From company data to company brain.
             </h2>
             <p className="text-body text-mid-grey text-pretty">
-              The same kind of model that powers ChatGPT, set up for your company alone and taught by your own data.
+              A private model trained on your records, connected to your systems and put to work on decisions and processes.
             </p>
           </div>
 
@@ -194,10 +194,10 @@ export default function HomePage() {
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
             <h2 id="teams-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              What it does for each team.
+              What the brain delivers.
             </h2>
             <p className="text-body text-mid-grey text-pretty">
-              One model that knows your business, answering every department in plain language.
+              One model that understands your business, available to every function under role-based access.
             </p>
           </div>
 
@@ -218,10 +218,10 @@ export default function HomePage() {
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
             <h2 id="trust-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-white leading-[1.2] mb-3 text-balance">
-              Your data stays yours.
+              Your data never leaves your control.
             </h2>
             <p className="text-body text-white/80 text-pretty">
-              A private model is only worth having if it stays private. These are the rules every build follows.
+              A private model only has value if it remains private. Every deployment follows these principles.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -242,14 +242,14 @@ export default function HomePage() {
             <div className="max-w-2xl">
               <hr className="gold-rule mb-4" />
               <h2 id="tools-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-                Then we build agents and tools around it.
+                Ready-made applications on the same brain.
               </h2>
               <p className="text-body text-mid-grey text-pretty">
-                Once the model knows your business, we build agents that take on real work, plus the tools and workflows each team needs. These are some we have already shipped.
+                Alongside the processes we automate for you, we offer pre-built applications that run on your company brain and deploy in weeks. Several are already in production.
               </p>
             </div>
             <Link prefetch={false} href="/products" className="text-[15px] font-semibold text-royal hover:underline shrink-0">
-              See all our tools &rarr;
+              View all applications &rarr;
             </Link>
           </div>
 
@@ -261,7 +261,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Distil</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  Turns a client enquiry into a full techno-commercial proposal from your own approved sections and rates. An engineer reviews every one.
+                  Converts a client enquiry into a complete techno-commercial proposal from your approved sections and rates, with engineering review on every output.
                 </p>
               </div>
               <Link prefetch={false} href="/products/distil" className="text-[14px] font-semibold text-royal hover:underline">
@@ -278,7 +278,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Vantage</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  Answers technical questions from your own catalogues and manuals, and shows the page each answer came from.
+                  Answers technical questions from your catalogues and manuals, citing the exact page behind each answer.
                 </p>
               </div>
               <Link prefetch={false} href="/products/vantage" className="text-[14px] font-semibold text-royal hover:underline">
@@ -316,7 +316,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Meridian</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  One platform where orders, quality and service share a single company brain, private to your business.
+                  A single platform where orders, quality and service share one private company brain.
                 </p>
               </div>
               <Link prefetch={false} href="/products/meridian" className="text-[14px] font-semibold text-royal hover:underline">
@@ -333,10 +333,10 @@ export default function HomePage() {
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
             <h2 id="how-we-work-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              How we work.
+              Our engagement model.
             </h2>
             <p className="text-body text-mid-grey text-pretty">
-              Five steps from the first conversation to a model your whole company uses.
+              Five stages from the first conversation to a company brain in daily use.
             </p>
           </div>
 
@@ -358,10 +358,10 @@ export default function HomePage() {
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
             <h2 id="also-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              Also from TBC.
+              Additional services.
             </h2>
             <p className="text-body text-mid-grey text-pretty">
-              The same team, for the rest of your technology.
+              The same team supports the rest of your technology estate.
             </p>
           </div>
 
@@ -416,14 +416,14 @@ export default function HomePage() {
         <div className="container-tbc">
           <hr className="gold-rule gold-rule--center mb-6" />
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-3 text-balance">
-            See what your own LLM could answer.
+            See what a company brain could do for your business.
           </h2>
           <p className="text-body text-white/80 mb-8 text-pretty max-w-2xl mx-auto">
-            Book a 30-minute readiness call. We will look at where your company&apos;s knowledge lives and show you what a private model could do with it.
+            Book a 30-minute consultation. We will review where your organisation&apos;s knowledge sits and outline what a private model could deliver in a first pilot.
           </p>
           <div className="flex flex-col items-center justify-center gap-3">
             <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[48px] px-10 text-[16px]">
-              Book an LLM readiness call
+              Book a consultation
             </Link>
             <Link prefetch={false} href="/free-ai-visibility-check" className="text-white/80 hover:text-white text-[14px] underline underline-offset-4 transition-colors">
               Or request a free AI visibility check &rarr;

@@ -10,22 +10,22 @@ const defaultSteps: FlowStep[] = [
   {
     number: "01",
     title: "Diagnostic",
-    summary: "Sit with every team, from the MD to the interns, hear everyone's pain points and map the costliest process.",
+    summary: "Work with every team, from the MD to the interns, understand the challenges each faces and map the costliest process.",
   },
   {
     number: "02",
-    title: "Architecture & Scope",
-    summary: "Define fixed milestones, data models, and integrations with no bloated stacks.",
+    title: "Architecture and scope",
+    summary: "Fix the milestones, data models and integrations, with no unnecessary components.",
   },
   {
     number: "03",
-    title: "Engineered Build",
-    summary: "Sprint-based delivery of custom software and automation, tested against edge cases.",
+    title: "Build",
+    summary: "Software, models and automation delivered in short cycles and tested against real cases.",
   },
   {
     number: "04",
-    title: "Production SLA Run",
-    summary: "Trained staff, continuous monitoring, and ongoing maintenance under fixed SLA.",
+    title: "Run and support",
+    summary: "Trained teams, continuous monitoring and maintenance under a defined service level.",
   },
 ];
 

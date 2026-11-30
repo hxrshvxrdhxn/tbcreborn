@@ -20,7 +20,7 @@ const contactSchema = z.object({
 type ContactFormData = z.infer<typeof contactSchema>;
 
 const needOptions = [
-  "Your own LLM and agents",
+  "Company brain (private AI model)",
   "Custom software",
   "Mobile app",
   "AI application",

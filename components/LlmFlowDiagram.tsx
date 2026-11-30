@@ -1,10 +1,10 @@
 /**
- * "Your own LLM" in one picture: your company data -> your private model -> answers and automations.
+ * The company brain in one picture: your company data -> your private model -> decisions, reports and automation.
  * Pure SVG in the site palette; stacks vertically on phones. No client-side JavaScript.
  */
 
 const SOURCES = ["Documents & SOPs", "Emails & chats", "Orders & ERP", "Spreadsheets", "Past proposals"];
-const OUTPUTS = ["Agents that do real work", "Answers with the source", "Drafts & reports", "Automated workflows"];
+const OUTPUTS = ["Decision support", "Forecasts & predictions", "Dashboards & reports", "Automated processes"];
 
 function Column({ title, items, tone }: { title: string; items: string[]; tone: "light" | "dark" }) {
   const dark = tone === "dark";
@@ -64,17 +64,17 @@ export default function LlmFlowDiagram() {
               );
             })}
           </svg>
-          <p className="font-display font-bold text-[18px]">2. Your private LLM</p>
+          <p className="font-display font-bold text-[18px]">2. Your company brain</p>
           <p className="text-[13px] text-white/80 leading-relaxed max-w-[220px]">
-            Trained and grounded on your data. Runs on a server you control. Nobody else&apos;s model learns from it.
+            A private AI model trained on your data and deployed on your premises. No external model learns from it.
           </p>
         </div>
         <Arrow />
-        <Column title="3. What your teams get" items={OUTPUTS} tone="light" />
+        <Column title="3. What it delivers" items={OUTPUTS} tone="light" />
       </div>
       <figcaption className="sr-only">
-        Your company data goes into a private language model that runs on infrastructure you control, which gives your
-        teams sourced answers, drafts, reports, automated workflows and tools.
+        Your company data trains a private AI model deployed on your premises. It becomes the company brain that supports
+        decisions, forecasts, dashboards, reports and automated processes.
       </figcaption>
     </figure>
   );

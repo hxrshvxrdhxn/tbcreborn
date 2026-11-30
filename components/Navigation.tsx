@@ -12,7 +12,7 @@ interface NavLink {
 }
 
 const navLinks: NavLink[] = [
-  { href: "/services/custom-llm", label: "Your own LLM" },
+  { href: "/services/custom-llm", label: "Company brain" },
   { href: "/services", label: "Services" },
   { href: "/products", label: "Products" },
   { href: "/services/aeo-seo-geo", label: "AEO & SEO" },
@@ -22,7 +22,7 @@ const navLinks: NavLink[] = [
   { href: "/contact", label: "Contact" },
 ];
 
-// The most specific matching link wins, so /services/custom-llm lights up "Your own LLM", not "Services".
+// The most specific matching link wins, so /services/custom-llm lights up "Company brain", not "Services".
 function isActive(pathname: string, href: string) {
   if (!(pathname === href || pathname.startsWith(href + "/"))) return false;
   return !navLinks.some((l) => l.href !== href && l.href.startsWith(href + "/") && (pathname === l.href || pathname.startsWith(l.href + "/")));

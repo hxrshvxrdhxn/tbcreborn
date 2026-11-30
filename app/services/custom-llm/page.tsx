@@ -6,9 +6,9 @@ import SectionInk from "@/components/SectionInk";
 import CallProcess from "@/components/CallProcess";
 import LlmFlowDiagram from "@/components/LlmFlowDiagram";
 
-const TITLE = "Your Own LLM, Trained on Your Company Data | Turbo Bytes Consulting";
+const TITLE = "Company Brain: Private AI Model Training on Your Company Data | Turbo Bytes Consulting";
 const DESCRIPTION =
-  "We train your company its own private LLM on your documents, emails, orders and know-how, run it on infrastructure you control, and build agents and tools on top. You own all of it.";
+  "We train a private AI model on your company's data and deploy it on your premises. It becomes your company brain for decision support, forecasting, dashboards, reporting and process automation, with ready-made applications on top.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -26,45 +26,56 @@ export const metadata: Metadata = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Your own private LLM, trained on your company data",
-  serviceType: "Custom large language model and AI agents",
+  name: "Company brain: private AI model trained on your company data",
+  serviceType: "Private AI model training, on-premise deployment and process automation",
   provider: { "@id": "https://turbobytesconsulting.com/#organization" },
   url: "https://turbobytesconsulting.com/services/custom-llm",
   areaServed: "Worldwide",
   description:
-    "A large language model trained and grounded on one company's own data, run on infrastructure the company controls, with agents, automations and tools built on top. The company owns the model and its data.",
+    "A private AI model trained on one company's own data and deployed on its premises or private cloud. It acts as the company brain for decision support, forecasting, dashboards, reporting and automated processes. The company owns the model, the code and the data.",
 };
 
 const problems = [
   {
-    title: "Knowledge is locked in a few heads",
+    title: "Knowledge concentrated in a few people",
     description:
-      "Critical answers live with three senior people, a folder no one opens, or a document last updated years ago. When those people are busy or leave, the business slows.",
+      "Critical answers sit with a handful of senior colleagues or in documents few people can find. When those people are unavailable or leave, the business slows.",
   },
   {
-    title: "New joiners take too long",
+    title: "Decisions made without the full picture",
     description:
-      "New staff spend weeks asking questions and reading manuals before they can work on their own. Every one of those weeks has a cost.",
+      "Sales, operations and finance data sit in separate systems and spreadsheets, so management decisions rely on partial, delayed or manually compiled information.",
   },
   {
-    title: "Meetings exist to pass on information",
+    title: "Reporting consumes skilled time",
     description:
-      "Many recurring meetings happen only because people cannot find answers on their own. That is a systems problem, not a people problem.",
+      "Weekly reports and dashboards are assembled by hand from several sources. The effort is high, the figures arrive late and they are difficult to verify.",
   },
   {
-    title: "Different people give different answers",
+    title: "Routine processes depend on manual effort",
     description:
-      "When product knowledge, pricing rules and compliance requirements sit in different places, customers hear different answers from different people.",
+      "Quotations, follow-ups, reconciliations and approvals pass through inboxes and spreadsheets, creating delays, inconsistencies and avoidable errors.",
   },
 ];
 
 const agents = [
-  { title: "Proposal agent", text: "Drafts quotes and techno-commercial proposals from your past approved ones and your current rates.", href: "/products/distil", product: "Distil" },
-  { title: "Technical answers", text: "Answers product and specification questions from your catalogues and manuals, with the page shown.", href: "/products/vantage", product: "Vantage" },
-  { title: "Order follow-up", text: "Tells customers and teams where an order stands, and warns you before a promised date slips.", href: "/products/cadence", product: "Cadence" },
-  { title: "Quality and audit", text: "Checks results against your specifications and assembles audit evidence on request.", href: "/products/assay", product: "Assay" },
-  { title: "Service and renewals", text: "Knows every machine you have sold and flags renewals and spares before they are due.", href: "/products/steward", product: "Steward" },
-  { title: "One company brain", text: "All of these share one private model of your business, so every team works from the same knowledge.", href: "/products/meridian", product: "Meridian" },
+  { title: "Proposals and quotations", text: "Drafts techno-commercial proposals from your approved sections, past bids and current rates.", href: "/products/distil", product: "Distil" },
+  { title: "Technical answers", text: "Answers product and specification questions from your catalogues and manuals, citing the page.", href: "/products/vantage", product: "Vantage" },
+  { title: "Order management", text: "Tracks every order from confirmation to dispatch and flags risk to a promised date before it slips.", href: "/products/cadence", product: "Cadence" },
+  { title: "Quality and compliance", text: "Checks results against specifications and assembles audit evidence on request.", href: "/products/assay", product: "Assay" },
+  { title: "Service and renewals", text: "Maintains your installed base and flags renewals, service visits and spares before they fall due.", href: "/products/steward", product: "Steward" },
+  { title: "The integrated platform", text: "All applications share one private company brain, so every function works from the same knowledge.", href: "/products/meridian", product: "Meridian" },
+];
+
+const pilot = [
+  { title: "Discovery and success measures", text: "Structured sessions with every team in the chosen function, a process map, and success measures agreed in writing before build begins." },
+  { title: "Data foundation", text: "Up to three data sources connected, cleaned and indexed (for example documents, ERP or Tally, and email) with role-based access." },
+  { title: "Private model in production", text: "A model trained and grounded on your data, deployed on your server or private cloud, with source citations on every answer." },
+  { title: "Independent evaluation", text: "A test set of at least 100 real business questions built with your team. Accuracy is measured and reported before go-live." },
+  { title: "One process automated end to end", text: "A priority process such as quotation drafting, order follow-up or report preparation, running with people reviewing exceptions." },
+  { title: "A live management dashboard", text: "Key figures for the function produced automatically from live data, each traceable to its source record." },
+  { title: "Training and handover", text: "Training for users and administrators, full documentation, and source code and model weights handed to you." },
+  { title: "30 days of post-launch support", text: "Hands-on support after go-live, an outcomes review against the agreed measures, and a roadmap for the next processes." },
 ];
 
 const includedFeatures = [
@@ -91,7 +102,7 @@ const includedFeatures = [
       </svg>
     ),
     items: [
-      "Custom LLM designed, trained, and fine-tuned on your specific knowledge base",
+      "Private model designed, trained and fine-tuned on your knowledge base",
       "Runs on a server you own or a private cloud account in your name",
       "Choice of deployment: fully air-gapped on-premise, private cloud, or hybrid",
       "Model size selected based on infrastructure constraints & query complexity",
@@ -144,60 +155,60 @@ const includedFeatures = [
 ];
 
 const timelineSteps = [
-  { number: "01", caption: "Listen", title: "Every team", description: "We sit with every team, from the MD to the interns, to find where knowledge lives and where work gets stuck." },
-  { number: "02", caption: "Gather", title: "Your data", description: "Collect, clean and organise documents, emails, records and history. Fill the important gaps with your team." },
-  { number: "03", caption: "Pilot", title: "One team first", description: "Train and ground the model on one team's knowledge and test it against real questions, so you see results in weeks." },
-  { number: "04", caption: "Build", title: "Agents and tools", description: "Add more teams and data, then build the agents, automations and tools each team needs." },
-  { number: "05", caption: "Run", title: "And improve", description: "Monitor answer quality, add new data as the business changes, and keep the model getting more useful." },
+  { number: "01", caption: "Understand", title: "Every function", description: "We work with every team, from the MD to the interns, to map where knowledge sits and where work stalls." },
+  { number: "02", caption: "Prepare", title: "Your data", description: "Consolidate, clean and structure documents, records and operating history, and close the critical gaps with your team." },
+  { number: "03", caption: "Pilot", title: "One function first", description: "Train the model on one function's data, automate a priority process and validate the results against agreed measures." },
+  { number: "04", caption: "Extend", title: "Across the business", description: "Add functions, data sources and processes, and deploy the applications each team needs." },
+  { number: "05", caption: "Operate", title: "And improve", description: "Monitor accuracy and outcomes, retrain as the business changes and extend the brain quarter by quarter." },
 ];
 
 const targetAudience = [
-  { subtitle: "10 to 500 people", title: "Founder-led and family businesses", description: "Where critical knowledge sits with a few people and the founder is often the only one who knows." },
-  { subtitle: "Law, accounting and consulting", title: "Professional services firms", description: "Where expertise, regulation and case history are the product and need to be found instantly." },
-  { subtitle: "Specifications and procedures", title: "Manufacturers and distributors", description: "Where product specifications, compliance documents and operating procedures are long and critical." },
-  { subtitle: "Faster onboarding", title: "Fast-growing teams", description: "Where hiring is quick and every new person needs to be useful sooner." },
-  { subtitle: "Keeping what the company knows", title: "Succession and transition", description: "Where long-serving people are moving on and their knowledge needs to stay." },
+  { subtitle: "10 to 500 employees", title: "Founder-led and family businesses", description: "Where critical knowledge and decisions still depend on a small number of people." },
+  { subtitle: "Law, accounting and consulting", title: "Professional services firms", description: "Where expertise, regulation and precedent are the product and must be found instantly." },
+  { subtitle: "Specifications and procedures", title: "Manufacturers and distributors", description: "Where specifications, compliance records and operating procedures are extensive and critical." },
+  { subtitle: "Scaling operations", title: "Fast-growing companies", description: "Where headcount is rising and every new employee needs to be productive sooner." },
+  { subtitle: "Continuity of knowledge", title: "Succession and transition", description: "Where long-serving people are moving on and their knowledge must remain with the business." },
 ];
 
 const privacyProps = [
-  { title: "Your data stays on your infrastructure", description: "It is not sent to train a model elsewhere, not used to improve anyone's product, and not stored in a shared environment." },
-  { title: "Few outside dependencies", description: "We build in-house wherever we can, so you are not exposed to a vendor's outages, price changes or product decisions." },
-  { title: "Fits your compliance rules", description: "Access by role, a log of every question, and data you can export or delete, so you can meet your governance requirements." },
-  { title: "An advantage others cannot copy", description: "A model trained on years of your company's know-how is not something a competitor can switch on with a subscription." },
+  { title: "Your data remains on your infrastructure", description: "It is not sent to train external models, not used to improve any vendor's product and not stored in a shared environment." },
+  { title: "Minimal external dependencies", description: "We build in-house wherever practical, so you are not exposed to a vendor's outages, price changes or product decisions." },
+  { title: "Aligned with your governance", description: "Role-based access, a full audit log and complete export or deletion on request support your compliance obligations." },
+  { title: "An advantage competitors cannot buy", description: "A model trained on years of your company's knowledge cannot be replicated with a software subscription." },
 ];
 
 const faqs = [
   {
-    q: "What does \"your own LLM\" actually mean?",
-    a: "An LLM (large language model) is the kind of model behind ChatGPT. We set one up for your company alone, teach it your documents, records and terminology, and run it on a server you own or a private cloud account in your name. Your team asks questions in plain language and gets answers from your own knowledge, with the source shown.",
+    q: "What is a company brain?",
+    a: "A private AI model trained on your organisation's documents, records and operating history, deployed on your own servers or a private cloud account in your name. It answers questions with sources, supports decisions, produces forecasts, dashboards and reports, and runs automated processes. Your teams use it through a secure interface, and the applications we build connect to it.",
   },
   {
-    q: "Is this the same as using ChatGPT with uploaded documents?",
-    a: "No. Uploading files to a public chatbot sends your data to someone else's service and only helps within one conversation. Your own LLM is set up around your knowledge permanently, understands your product names and conventions, runs privately, and powers agents and tools that do real work.",
+    q: "How is this different from using ChatGPT with uploaded documents?",
+    a: "Uploading files to a public assistant sends your data to a third party and helps only within one conversation. A company brain is built around your knowledge permanently, understands your terminology and conventions, runs privately on your infrastructure, and powers automated processes rather than isolated answers.",
   },
   {
     q: "Do you fine-tune a model or connect it to our documents?",
-    a: "Usually both. We connect the model to your documents and records so answers always reflect the latest version and show their source, and we fine-tune it where your terminology or style needs it. We choose per use, not by default.",
+    a: "Usually both. Retrieval connects the model to your current documents and records so answers reflect the latest information and cite their source. Fine-tuning teaches it your terminology, formats and judgement where that adds accuracy. We decide per use case, based on evaluation results.",
   },
   {
-    q: "What data formats can you use?",
-    a: "PDF, Word, Excel, PowerPoint, email archives, Google Drive, SharePoint, Notion and Confluence exports, ERP and Tally exports, and database exports. If your knowledge lives somewhere else, we will find a way to bring it in.",
+    q: "What does the pilot include, and how is it priced?",
+    a: "The pilot covers one function: discovery with every team in it, up to three data sources, a private model in production, an evaluation against at least 100 real questions, one process automated end to end, a live management dashboard, training, and 30 days of post-launch support. It is fixed-price and quoted after a scoping call, once we understand your data and the process to be automated.",
+  },
+  {
+    q: "What data formats can you work with?",
+    a: "PDF, Word, Excel and PowerPoint files, email archives, Google Drive, SharePoint, Notion and Confluence exports, ERP and Tally data, and database exports. Where knowledge sits elsewhere, we build the connector.",
   },
   {
     q: "What if our documentation is incomplete or out of date?",
-    a: "That is normal. Finding the gaps is part of the work. We fill the important ones with your team before training and flag the rest for you.",
+    a: "That is common. Identifying gaps is part of the engagement. We close the critical ones with your team before training and record the remainder in the roadmap.",
   },
   {
-    q: "Can different people see different information?",
-    a: "Yes. Access follows each person's role, so sales sees sales knowledge and finance sees finance data. Nobody sees what they should not.",
-  },
-  {
-    q: "What happens if it gives a wrong answer?",
-    a: "Every answer shows its source, so people can check anything important. Questions it cannot answer confidently are passed to a person, and those questions feed the next round of improvement.",
+    q: "How do you control who sees what?",
+    a: "Access follows each user's role and the permissions in your source systems, so sales sees sales information and finance sees finance data. Every query is logged.",
   },
   {
     q: "Do we need to buy servers or GPUs?",
-    a: "Not necessarily. We size the setup to your data and usage. It can run on a server you already own, a new one we help you choose, or a private cloud account in your company's name. You own it either way.",
+    a: "Not necessarily. We size the infrastructure to your data volumes and usage. The model can run on hardware you already own, a server we help you specify, or a private cloud account in your company's name. You own it in every case.",
   },
 ];
 
@@ -223,7 +234,7 @@ export default function CustomLLMPage() {
             <li aria-hidden="true" className="text-light-grey select-none">/</li>
             <li><Link href="/services" className="hover:text-ink transition-colors duration-150">Services</Link></li>
             <li aria-hidden="true" className="text-light-grey select-none">/</li>
-            <li className="text-ink font-bold">Your own LLM</li>
+            <li className="text-ink font-bold">Company brain</li>
           </ol>
         </div>
       </nav>
@@ -233,22 +244,22 @@ export default function CustomLLMPage() {
         <div className="container-tbc py-s6 md:py-s7 relative z-10">
           <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
-            Your own LLM, trained on your company.
+            Your company brain, trained on your own data.
           </h1>
           <p className="text-[18px] text-white/80 leading-relaxed max-w-3xl mb-8 text-pretty">
-            We teach a private language model your documents, emails, orders and know-how, run it on infrastructure you
-            control, and build agents and tools on top that do real work for every team. You own all of it.
+            We train a private AI model on your documents, records and operating history and deploy it on your premises.
+            It becomes the brain behind your decisions, forecasts, reporting and automated processes. You own all of it.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mb-8">
             <Link href="/book-consultation" prefetch={false} className="btn-gold min-h-[48px] px-8 text-[16px]">
-              Book an LLM readiness call
+              Book a consultation
             </Link>
-            <Link href="#what-we-build" prefetch={false} className="btn-ghost-white min-h-[48px]">
-              See what we build on top
+            <Link href="#pilot" prefetch={false} className="btn-ghost-white min-h-[48px]">
+              See the pilot scope
             </Link>
           </div>
           <ul className="flex flex-wrap gap-3 text-[13px] text-white">
-            {["Runs on your infrastructure", "Never trains anyone else's model", "Every answer shows its source", "You own it"].map((t) => (
+            {["Deployed on your premises", "Never trains external models", "Every answer cites its source", "Fully owned by you"].map((t) => (
               <li key={t} className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5">{t}</li>
             ))}
           </ul>
@@ -262,7 +273,7 @@ export default function CustomLLMPage() {
             <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">How it fits together.</h2>
             <p className="text-body text-mid-grey text-pretty">
-              It is not a chatbot with your logo on it. It is a model that has learned how your company works, governed by your rules.
+              Not a chatbot with your logo on it: a model that has learned how your company operates, governed by your rules and connected to your processes.
             </p>
           </div>
           <LlmFlowDiagram />
@@ -274,7 +285,7 @@ export default function CustomLLMPage() {
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">The problems it solves.</h2>
+            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">The problems it addresses.</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {problems.map((p) => (
@@ -293,10 +304,10 @@ export default function CustomLLMPage() {
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              Agents and tools we build on top.
+              Applications that run on the brain.
             </h2>
             <p className="text-body text-mid-grey text-pretty">
-              Once the model knows your business, it can do real work. Each of these runs on your own model and is already a product we have shipped.
+              Once the brain is in place, processes can be automated and pre-built applications deployed in weeks. Each of these is already in production.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -325,7 +336,7 @@ export default function CustomLLMPage() {
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">What is included.</h2>
+            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">What a full deployment includes.</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {includedFeatures.map((feat) => (
@@ -348,13 +359,36 @@ export default function CustomLLMPage() {
         </div>
       </section>
 
+      {/* Pilot */}
+      <section id="pilot" className="bg-white py-s6 md:py-s7 border-b border-light-grey scroll-mt-24">
+        <div className="container-tbc">
+          <div className="max-w-2xl mb-8">
+            <hr className="gold-rule mb-4" />
+            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">The company brain pilot.</h2>
+            <p className="text-[16px] text-mid-grey leading-relaxed">
+              Every engagement starts with one function and one measurable outcome, delivered in six to eight weeks at a fixed price
+              agreed after a scoping call. You keep everything we build.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {pilot.map((p, i) => (
+              <div key={p.title} className="bg-ivory border border-light-grey rounded-[8px] p-6">
+                <p className="text-[13px] font-semibold text-royal mb-2">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="font-display font-bold text-[17px] text-ink leading-snug mb-2">{p.title}</h3>
+                <p className="text-[14px] text-mid-grey leading-relaxed">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* How we work */}
       <section className="bg-white py-s6 md:py-s7 border-b border-light-grey">
         <div className="container-tbc">
           <div className="max-w-2xl mb-s5">
             <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">How we work.</h2>
-            <p className="text-body text-mid-grey text-pretty">We start small, with one team&apos;s knowledge, and grow from there once it proves useful.</p>
+            <p className="text-body text-mid-grey text-pretty">We begin with one function, prove the outcome, then extend across the business.</p>
           </div>
           <ProcessTimeline steps={timelineSteps} />
         </div>
@@ -368,7 +402,7 @@ export default function CustomLLMPage() {
               <hr className="gold-rule mb-6" />
               <h2 className="font-display font-bold text-[clamp(26px,3.5vw,38px)] text-white leading-[1.15] mb-4 text-balance">Why private matters.</h2>
               <p className="text-body text-white/75 leading-relaxed text-pretty">
-                The alternative is sending your procedures, customer data and pricing to someone else&apos;s cloud. For many businesses that is not acceptable, and it never builds an advantage of your own.
+                The alternative is sending procedures, customer data and pricing to a third-party cloud. For many organisations that is unacceptable, and it never creates an advantage of your own.
               </p>
             </div>
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -430,14 +464,14 @@ export default function CustomLLMPage() {
         <div className="container-tbc">
           <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(26px,3.5vw,40px)] text-white leading-[1.2] max-w-3xl mx-auto mb-5 text-balance">
-            See what your own LLM could answer.
+            See what a company brain could do for your business.
           </h2>
           <p className="max-w-2xl mx-auto text-white/75 text-body mb-8 text-pretty">
-            Book a 30-minute readiness call. We will look at where your company&apos;s knowledge lives, what a pilot would cover and
-            what it would need from your team. No obligation, and we will tell you honestly if it is not the right fit.
+            Book a 30-minute consultation. We will review where your organisation&apos;s knowledge sits, what a pilot would cover and
+            what it would require from your team. There is no obligation, and we will tell you plainly if it is not the right fit.
           </p>
           <Link href="/book-consultation" prefetch={false} className="btn-gold min-h-[48px] px-10 text-[16px]">
-            Book an LLM readiness call
+            Book a consultation
           </Link>
         </div>
       </SectionInk>

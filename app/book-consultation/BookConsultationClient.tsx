@@ -37,7 +37,7 @@ export default function BookConsultationClient() {
             Book a readiness call.
           </h1>
           <p className="font-sans text-[17px] text-white/70 leading-relaxed max-w-2xl">
-            A focused 30-minute conversation about your own LLM, the agents and automation you could build on it, or any other software plans. We respond within one business day.
+            A focused 30-minute conversation about a company brain for your business, the processes it could automate, or any other technology plans. We respond within one business day.
           </p>
         </div>
       </section>

@@ -7,7 +7,7 @@ import { BothHalves, ValueIcon, ProcessToday, ProcessWithSoftware } from "@/comp
 export const metadata: Metadata = {
   title: { absolute: "About Turbo Bytes Consulting | Technology Consultancy" },
   description:
-    "TBC is a technology consultancy. We sit with every team, from the MD to the interns, hear everyone's pain points, fix the processes, and run them.",
+    "TBC is a technology consultancy. We work with every team, from the MD to the interns, understand the challenges each faces, fix the processes, and run them.",
   alternates: {
     canonical: "/about",
   },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: { absolute: "About Turbo Bytes Consulting | Technology Consultancy" },
     description:
-      "TBC is a technology consultancy. We sit with every team, from the MD to the interns, hear everyone's pain points, fix the processes, and run them.",
+      "TBC is a technology consultancy. We work with every team, from the MD to the interns, understand the challenges each faces, fix the processes, and run them.",
     url: "https://turbobytesconsulting.com/about",
     images: [{ url: "/img/og-default.png", width: 1200, height: 630 }],
   },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image" as const,
     title: { absolute: "About Turbo Bytes Consulting | Technology Consultancy" },
     description:
-      "TBC is a technology consultancy. We sit with every team, from the MD to the interns, hear everyone's pain points, fix the processes, and run them.",
+      "TBC is a technology consultancy. We work with every team, from the MD to the interns, understand the challenges each faces, fix the processes, and run them.",
   },
 };
 
@@ -98,11 +98,11 @@ const companyFacts = [
 const faqs = [
   {
     question: "What kind of organisation is Turbo Bytes Consulting?",
-    answer: "TBC is a technology consultancy. We sit with every team, from the MD to the interns, hear everyone's pain points and take every input we can, then fix the processes that cost the most: with process automation, custom software, and full digital transformation. We build in-house wherever we can to reduce outside dependencies, meaning fewer third-party tools and your data stays with you. We also help companies establish authoritative visibility in search and AI answers, with clients in India, the Middle East, Asia-Pacific, the UK and the US."
+    answer: "TBC is a technology consultancy. We work with every team, from the MD to the interns, understand the challenges each faces, then fix the processes that cost the most: with process automation, custom software, and full digital transformation. We build in-house wherever we can to reduce outside dependencies, meaning fewer third-party tools and your data stays with you. We also help companies establish authoritative visibility in search and AI answers, with clients in India, the Middle East, Asia-Pacific, the UK and the US."
   },
   {
     question: "How do you work with client teams?",
-    answer: "We sit with every team across the company, from the MD to the interns, hear everyone's pain points, and take every input we can. Then we quantify the cost of delay, engineer software, automations and models in-house around how your business works, and run and maintain them under ongoing SLA support."
+    answer: "We work with every team across the company, from the MD to the interns, understand the challenges each faces. Then we quantify the cost of delay, engineer software, automations and models in-house around how your business works, and run and maintain them under ongoing SLA support."
   },
   {
     question: "Do you replace our existing accounting or ERP systems?",
@@ -126,7 +126,7 @@ const schema = {
       "@id": "https://turbobytesconsulting.com/about#webpage",
       url: "https://turbobytesconsulting.com/about",
       name: "About Turbo Bytes Consulting",
-      description: "Turbo Bytes Consulting is a technology consultancy. We sit with every team, from the MD to the interns, hear everyone's pain points, find the process that costs you most, and turn it into software we build in-house, run and maintain.",
+      description: "Turbo Bytes Consulting is a technology consultancy. We work with every team, from the MD to the interns, understand the challenges each faces, find the process that costs you most, and turn it into software we build in-house, run and maintain.",
       publisher: { "@id": "https://turbobytesconsulting.com/#organization" },
     },
     {
@@ -160,10 +160,10 @@ export default function AboutPage() {
           <Reveal>
             <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
-              We build companies their own LLM, and the agents and tools that run on it.
+              We build the company brain: a private AI model trained on your data and put to work across your business.
             </h1>
             <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed max-w-2xl text-pretty">
-              We sit with every team, from the MD to the interns, learn how the company really works, and turn that knowledge into a private model your business owns. Clients in India, the Middle East, Asia-Pacific, the UK and the US.
+              We work with every team, from the MD to the interns, learn how the company really works, and turn that knowledge into a private model your business owns. Clients in India, the Middle East, Asia-Pacific, the UK and the US.
             </p>
           </Reveal>
         </div>
@@ -182,17 +182,17 @@ export default function AboutPage() {
               </div>
               <div className="lg:col-span-8 space-y-6">
                 <p className="text-body text-mid-grey leading-relaxed text-pretty">
-                  TBC builds companies their own LLM. We sit with every team in the company, from the MD to the interns, learn where the knowledge lives and where work gets stuck, and turn that into a private language model trained on the company&apos;s own documents, records and know-how. It runs on infrastructure the client controls, it never trains anyone else&apos;s model, and the client owns it.
+                  Turbo Bytes Consulting trains private AI models on a company&apos;s own documents, records and operating history, and deploys them on the client&apos;s premises or private cloud. We work with every team, from the MD to the interns, to understand where knowledge sits and where work stalls. The resulting model becomes the company brain: it supports decisions, produces forecasts, dashboards and reports, and runs automated processes. It never trains any external model, and the client owns it outright.
                 </p>
                 <p className="text-body text-mid-grey leading-relaxed text-pretty">
-                  On top of that model we build agents and tools that do real work: drafting proposals, answering technical questions, following up orders, checking quality, reporting to leadership. Around it, the same team handles process automation, custom software, digital transformation and search and AI visibility (SEO, AEO, GEO). We build in-house wherever we can, so fewer outside tools touch your data, and we run and maintain what we build.
+                  On that foundation we automate processes and deploy ready-made applications for proposals, technical queries, order management, quality and service. The same team delivers custom software, digital transformation and search and AI visibility (SEO, AEO and GEO). We build in-house wherever practical, so fewer third-party tools touch client data, and we operate and maintain everything we deliver.
                 </p>
                 <div className="p-6 bg-white border-l-4 border-forest rounded-r-[8px] mt-6">
                   <p className="font-display font-bold text-ink text-[18px] mb-2">
                     In pilot engagements we have taken work that needed a 40-person technology team and run it with 4 people plus machines.
                   </p>
                   <p className="text-[14px] text-mid-grey">
-                    We achieve this by mapping the real process, removing spreadsheet bottlenecks, and putting a company&apos;s own model and agents on the routine work.
+                    This came from mapping the actual process, removing spreadsheet bottlenecks and moving routine work onto the company&apos;s own model and automated processes.
                   </p>
                 </div>
               </div>
@@ -224,7 +224,7 @@ export default function AboutPage() {
               </h2>
               <hr className="gold-rule mb-8" />
               <p className="text-body text-mid-grey leading-relaxed text-pretty">
-                A traditional consultancy will tell you what to fix. A software house will build what you specify. We do both: we sit with every team, from the MD to the interns, hear everyone&apos;s pain points to diagnose root bottlenecks, engineer software, automations and models in-house around how your business works, and stay accountable for running and maintaining the systems in production. One team, from initial diagnostic to years of live support, keeping outside dependencies to a minimum.
+                A traditional consultancy will tell you what to fix. A software house will build what you specify. We do both: we work with every team, from the MD to the interns, identify the root causes of delay, engineer software, automations and models in-house around how your business works, and stay accountable for running and maintaining the systems in production. One team, from initial diagnostic to years of live support, keeping outside dependencies to a minimum.
               </p>
             </div>
             <BothHalves />

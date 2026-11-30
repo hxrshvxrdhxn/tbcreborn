@@ -7,32 +7,32 @@ import MethodFlowDiagram from "@/components/MethodFlowDiagram";
 import BeforeAfterComparison from "@/components/BeforeAfterComparison";
 
 export const metadata: Metadata = {
-  title: { absolute: "Services: Your Own LLM, Agents and Automation | Turbo Bytes Consulting" },
+  title: { absolute: "Services: Company Brain, Process Automation and Software | Turbo Bytes Consulting" },
   description:
-    "Your own private LLM trained on your company data, with agents and automations built on it. Also process automation, custom software, digital transformation and AEO/SEO/GEO.",
+    "A private AI model trained on your company data and deployed on your premises as your company brain, with process automation and ready-made applications. Also custom software, digital transformation and AEO/SEO/GEO.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: { absolute: "Services: Your Own LLM, Agents and Automation | Turbo Bytes Consulting" },
+    title: { absolute: "Services: Company Brain, Process Automation and Software | Turbo Bytes Consulting" },
     description:
-      "Your own private LLM trained on your company data, with agents and automations built on it. Also process automation, custom software, digital transformation and AEO/SEO/GEO.",
+      "A private AI model trained on your company data and deployed on your premises as your company brain, with process automation and ready-made applications. Also custom software, digital transformation and AEO/SEO/GEO.",
     url: "https://turbobytesconsulting.com/services",
     images: [{ url: "/img/og-default.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image" as const,
-    title: { absolute: "Services: Your Own LLM, Agents and Automation | Turbo Bytes Consulting" },
+    title: { absolute: "Services: Company Brain, Process Automation and Software | Turbo Bytes Consulting" },
     description:
-      "Your own private LLM trained on your company data, plus agents, automation, custom software and AEO/SEO/GEO.",
+      "A company brain trained on your data, plus process automation, applications, custom software and AEO/SEO/GEO.",
   },
 };
 
 const servicePillars = [
   {
     number: "01",
-    heading: "Your own LLM and the agents built on it",
+    heading: "Company brain and applications",
     lead: "Our main offer. We train your company its own private language model on your documents, emails, orders and know-how, run it on infrastructure you control, and build agents that do real work for every team.",
     items: [
-      { title: "Your own LLM", href: "/services/custom-llm", blurb: "A private model trained on your company data, running where you choose, owned by you." },
+      { title: "Company brain", href: "/services/custom-llm", blurb: "A private AI model trained on your company data, deployed on your premises and owned by you." },
       { title: "AI agents and applications", href: "/services/ai-applications", blurb: "Agents that draft, check, follow up and report, built on your own model and supervised by your team." },
       { title: "AI readiness assessment", href: "/services/ai-readiness-assessment", blurb: "Find where your data is ready and where a private model will pay off first." },
       { title: "AI capability building", href: "/services/ai-training", blurb: "Teach your teams to use and improve their own model in daily work." },
@@ -41,7 +41,7 @@ const servicePillars = [
   {
     number: "02",
     heading: "Technology consulting and process automation",
-    lead: "We sit with every team, from the MD to the interns, hear everyone's pain points, take every input we can, and eliminate operational bottlenecks through disciplined automation.",
+    lead: "We work with every team, from the MD to the interns, understand the challenges each faces, and eliminate operational bottlenecks through disciplined automation.",
     items: [
       { title: "Business process automation", href: "/services/business-automation", blurb: "Automate manual entry, approvals, and handoffs between teams and systems." },
       { title: "Technology strategy & advisory", href: "/services/technology-consulting", blurb: "Independent roadmaps, build-or-buy decisions, and systems evaluation." },
@@ -51,7 +51,7 @@ const servicePillars = [
   },
   {
     number: "03",
-    heading: "Custom software for any specific need",
+    heading: "Custom software",
     lead: "We build software, automated processes, and models in-house around how your business works — reducing outside dependencies so your data stays with you.",
     items: [
       { title: "Custom software development", href: "/services/custom-software-development", blurb: "Dedicated internal web platforms, mobile dispatch tools, and tailored systems." },
@@ -93,7 +93,7 @@ const servicePillars = [
 const faqs = [
   {
     q: "How does Turbo Bytes Consulting engage with new clients?",
-    a: "We start with a structured discovery process across your organisation. We sit with every team, from the MD to the interns, hear everyone's pain points, and take every input we can to map the bottlenecks before proposing an implementation roadmap.",
+    a: "We start with a structured discovery process across your organisation. We work with every team, from the MD to the interns, understand the challenges each faces to map the bottlenecks before proposing an implementation roadmap.",
   },
   {
     q: "Can we engage you for custom software without a full transformation programme?",
@@ -117,7 +117,7 @@ const schema = {
       "@id": "https://turbobytesconsulting.com/services#webpage",
       url: "https://turbobytesconsulting.com/services",
       name: "Consulting Services and Technology Capabilities | Turbo Bytes Consulting",
-      description: "Your own private LLM trained on your company data, plus agents, automation, custom software and AEO/SEO/GEO.",
+      description: "A company brain trained on your data, plus process automation, applications, custom software and AEO/SEO/GEO.",
       publisher: { "@id": "https://turbobytesconsulting.com/#organization" },
     },
     {
@@ -150,7 +150,7 @@ export default function ServicesPage() {
             How we work with you.
           </h1>
           <p className="text-body text-white/75 leading-relaxed max-w-2xl text-pretty">
-            Our main offer is your own LLM: a private model trained on your company&apos;s data, with agents and tools built on it.
+            Our principal offer is the company brain: a private AI model trained on your company&apos;s data, deployed on your premises and used for decisions, forecasting, reporting and process automation.
             Around it, the same team handles process automation, custom software, search and AI visibility (AEO/SEO/GEO),
             digital transformation and our own software products.
           </p>
@@ -162,7 +162,7 @@ export default function ServicesPage() {
         <div className="container-tbc">
           <MethodFlowDiagram
             title="Our method"
-            subtitle="Four disciplined stages connecting diagnosis directly to deployed software."
+            subtitle="Four stages that connect diagnosis directly to systems in production."
           />
         </div>
       </section>
@@ -171,19 +171,19 @@ export default function ServicesPage() {
       <section className="bg-white py-s7 border-b border-light-grey">
         <div className="container-tbc">
           <BeforeAfterComparison
-            title="Today, and with TBC"
-            subtitle="Why founder-led firms move away from fragmented spreadsheets and opaque agency advice."
-            beforeTitle="Today (Common friction)"
+            title="The operating model we replace"
+            subtitle="Why growing companies move away from fragmented spreadsheets and advice that stops at a slide deck."
+            beforeTitle="Without a company brain"
             beforeItems={[
-              "Spreadsheets and WhatsApp groups hold critical order, dispatch, and quote data.",
-              "Off-the-shelf software charges rising per-seat fees while forcing process compromises.",
-              "Consultants leave slide decks without engineering the actual software or integrations.",
+              "Critical order, dispatch and quotation data sits in spreadsheets and messaging groups.",
+              "Off-the-shelf software adds per-seat costs and forces compromises on how you work.",
+              "Consultants recommend change but leave the software and integrations to someone else.",
             ]}
-            afterTitle="With TBC (Engineered resolution)"
+            afterTitle="With TBC"
             afterItems={[
-              "Single verified operational software engineered directly for your business logic.",
-              "In-house builds that cut outside dependencies so client data stays with you.",
-              "Advice and software delivery from the same senior engineering team.",
+              "One private model and one set of systems built around your business logic.",
+              "In-house engineering with minimal external dependencies, so your data stays with you.",
+              "Advice, delivery and ongoing operation from the same senior team.",
             ]}
           />
         </div>
@@ -194,10 +194,10 @@ export default function ServicesPage() {
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-display font-semibold text-[clamp(26px,3vw,36px)] text-ink mb-3">
-              Five Practice Areas
+              Six practice areas.
             </h2>
             <p className="text-[16px] text-mid-grey">
-              Engage for a single targeted operational fix, or partner for complete systems transformation.
+              Engage us for a single priority process or for a complete transformation.
             </p>
           </div>
 
@@ -236,7 +236,7 @@ export default function ServicesPage() {
                     {p.items.length > 2 && (
                       <details className="group [&_summary::-webkit-details-marker]:hidden">
                         <summary className="cursor-pointer text-[14px] font-semibold text-[#167A4E] hover:underline flex items-center gap-1.5 py-1 select-none">
-                          <span>View all {p.items.length} services in {p.heading}</span>
+                          <span>All {p.items.length} services in {p.heading.charAt(0).toLowerCase() + p.heading.slice(1)}</span>
                           <span className="group-open:rotate-180 transition-transform">↓</span>
                         </summary>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-light-grey/80">
@@ -310,7 +310,7 @@ export default function ServicesPage() {
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-            Don&apos;t know where to start? Let&apos;s talk about your business.
+            Not sure where to begin? Start with a consultation.
           </h2>
           <p className="text-body text-white/80 mb-10 text-pretty max-w-2xl mx-auto">
             Book a 30-minute consultation. We will respond within one business day.

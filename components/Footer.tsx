@@ -11,7 +11,7 @@ const SOCIAL_ICONS: Record<string, string> = {
 };
 
 const serviceLinks = [
-  { href: "/services/custom-llm", label: "Your own LLM" },
+  { href: "/services/custom-llm", label: "Company brain" },
   { href: "/services/business-automation", label: "Business automation" },
   { href: "/services/custom-software-development", label: "Custom software" },
   { href: "/services/aeo-seo-geo", label: "AEO, SEO & GEO" },
