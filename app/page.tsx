@@ -134,6 +134,19 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
+        <div className="container-tbc md:pl-0 pb-s5 md:py-s7 relative z-10 flex-1 flex items-center">
+          <figure className="w-full max-w-[600px] mx-auto hero-4">
+            <YouTubeLite
+              id="JSyYLWjX9D4"
+              title="Turbo Bytes Consulting: we build the brain behind your business"
+              poster="/videos/tbc-what-we-do-poster.jpg"
+            />
+            <figcaption className="mt-3 text-[13px] text-white/70 font-sans">
+              What we do, in 30 seconds
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       {/* ── 1b. GENERAL AI VS YOUR OWN ── */}
