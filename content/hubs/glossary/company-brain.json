@@ -1,0 +1,57 @@
+{
+  "slug": "company-brain",
+  "title": "Company brain",
+  "seoTitle": "What Is a Company Brain? Private AI Trained on Your Data",
+  "seoDescription": "A company brain is a private AI model trained on one company's own data and run on its own servers, used for decisions, forecasts, reports and automated work. How it works and what it is not.",
+  "summary": "A company brain is a private AI model trained on one company's own data (documents, records, past decisions and processes) and run on infrastructure the company controls. Teams ask it questions, get forecasts and reports from it, and use it to automate routine work. Every answer traces back to the company's own sources, and the company owns the model, the code and the data.",
+  "dataPoints": [
+    {
+      "label": "What it learns from",
+      "value": "Documents, ERP and CRM records, emails and tickets the company approves, past proposals and decisions"
+    },
+    {
+      "label": "Where it runs",
+      "value": "Company servers or a private cloud account, not a shared public AI service"
+    },
+    {
+      "label": "What it is used for",
+      "value": "Answers with sources, forecasts, dashboards and reports, drafting, process automation"
+    },
+    {
+      "label": "Who owns it",
+      "value": "The company: model, code and data, with no lock-in"
+    },
+    {
+      "label": "Typical start",
+      "value": "A fixed-scope pilot on one function, then expansion"
+    }
+  ],
+  "body": "## How a company brain works\n\n1. **Knowledge layer.** The company's documents and tables are indexed so the brain can find the right passage or record for each question ([RAG](/glossary/rag)).\n2. **Skills model.** An open model is tuned for business work: answering only from sources, writing database queries, calling tools and drafting.\n3. **Tools.** Numbers come from queries, calculators and forecasting code, not from the model's memory.\n4. **Checks.** A test set of real questions runs before every release, and the brain says \"not in our data\" rather than guess.\n\n## What it is not\n\n- Not a public chatbot with a company logo. Data stays inside the company and never trains anyone else's model.\n- Not a single model that \"knows everything\". Facts live in the company's systems; the brain finds and cites them.\n- Not a replacement for decision-makers. It shortens the time from question to evidence; people still decide.\n\n## Where to start\n\nPick one function where answers are slow and costly today, such as sales enquiries, proposals or month-end reporting, and run a pilot with clear success measures. See [how TBC builds a company brain](/services/custom-llm).",
+  "faqs": [
+    {
+      "q": "Is a company brain the same as ChatGPT for business?",
+      "a": "No. ChatGPT Enterprise and similar services run on the vendor's infrastructure. A company brain is a model the company owns, trained and run on infrastructure it controls, connected to its own systems and tools."
+    },
+    {
+      "q": "Does our data leave the company?",
+      "a": "It doesn't need to. The model can be trained and served on the company's own servers or private cloud, and the data is never used to train another customer's model."
+    },
+    {
+      "q": "How accurate is it?",
+      "a": "Accuracy depends on clean source data and good tests. A well-built brain cites its sources for every answer, takes numbers from tools rather than memory, and says when the answer isn't in the data."
+    },
+    {
+      "q": "What hardware does it need?",
+      "a": "Smaller models run on a single modern GPU server; larger ones need more. Sizing depends on the number of users and the tasks. See [on-premise LLM hardware](/blog/on-premise-llm-hardware-what-you-actually-need)."
+    }
+  ],
+  "related": [
+    "llm",
+    "rag",
+    "fine-tuning",
+    "on-premise-llm"
+  ],
+  "service": "/services/custom-llm",
+  "publishedAt": "2026-12-04T03:30:00.000Z",
+  "indexable": true
+}

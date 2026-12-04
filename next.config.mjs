@@ -49,6 +49,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Short link for the company-brain service (used in social bios and videos)
+      { source: "/company-brain", destination: "/services/custom-llm", permanent: false },
       // Folded service pages redirected to Custom Software Development
       { source: "/services/web-development", destination: "/services/custom-software-development", permanent: true },
       { source: "/services/mobile-app-development", destination: "/services/custom-software-development", permanent: true },

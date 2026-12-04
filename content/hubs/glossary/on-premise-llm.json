@@ -1,0 +1,45 @@
+{
+  "slug": "on-premise-llm",
+  "title": "On-premise LLM",
+  "seoTitle": "What Is an On-Premise LLM? Private AI on Your Own Servers",
+  "seoDescription": "An on-premise LLM is a large language model that runs on servers a company controls instead of a public AI service. Why companies choose it, what it needs, and the trade-offs.",
+  "summary": "An on-premise LLM is a large language model that runs on servers the company controls, in its own office, data centre or private cloud account, instead of being called over the internet from a public AI provider. Prompts, documents and answers stay inside the company's network.",
+  "dataPoints": [
+    {
+      "label": "Main reasons",
+      "value": "Data control, compliance (for example India's DPDP Act), predictable cost, no vendor lock-in"
+    },
+    {
+      "label": "Typical models",
+      "value": "Open-weight models under commercial licences, sized to the hardware"
+    },
+    {
+      "label": "Hardware",
+      "value": "From one GPU server for a pilot to a small cluster for many users"
+    },
+    {
+      "label": "Trade-off",
+      "value": "The company runs and updates it, or has a partner do so"
+    }
+  ],
+  "body": "## Why companies run LLMs on their own servers\n\n- **Data never leaves.** Contracts, customer records and pricing stay inside the company's network.\n- **Compliance.** Easier to show regulators and clients where data is processed and who can see it.\n- **Cost.** Heavy daily use can cost less on owned hardware than per-token API pricing.\n- **Ownership.** The company keeps the model and the code if it changes partners.\n\n## What it takes\n\nAn open-weight model with a commercial licence, a GPU server sized to the workload, retrieval over company documents, access control, monitoring and a test set that runs before each update.\n\n## When a public API is fine\n\nFor non-sensitive drafting or experiments, a public AI service is quicker to start. Many companies use both: public tools for general work, an on-premise model for anything touching company data. See [company brain](/glossary/company-brain).",
+  "faqs": [
+    {
+      "q": "Is an on-premise LLM as good as GPT or Claude?",
+      "a": "The largest public models are stronger at open-ended reasoning. For specific business tasks with good retrieval and tools, a smaller private model is often good enough and keeps data in-house."
+    },
+    {
+      "q": "Can it run in our cloud account instead of our office?",
+      "a": "Yes. A private cloud account the company controls gives the same data control without buying hardware."
+    }
+  ],
+  "related": [
+    "company-brain",
+    "llm",
+    "rag",
+    "dpdp-act"
+  ],
+  "service": "/services/custom-llm",
+  "publishedAt": "2026-12-04T03:30:00.000Z",
+  "indexable": true
+}

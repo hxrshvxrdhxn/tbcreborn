@@ -101,12 +101,30 @@ const ALSO = [
   { href: "/digital-transformation", title: "Digital transformation", text: "End-to-end modernisation, from diagnosis to systems in production and trained teams." },
 ];
 
+const heroVideoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "Turbo Bytes Consulting: we build the brain behind your business",
+  description:
+    "What TBC does in 30 seconds: a private AI model trained on your company data, the company brain, with automation and tools built around it.",
+  thumbnailUrl: "https://turbobytesconsulting.com/videos/tbc-what-we-do-poster.jpg",
+  uploadDate: "2026-12-02",
+  duration: "PT31S",
+  contentUrl: "https://www.youtube.com/watch?v=JSyYLWjX9D4",
+  embedUrl: "https://www.youtube-nocookie.com/embed/JSyYLWjX9D4",
+  publisher: { "@id": "https://turbobytesconsulting.com/#organization" },
+};
+
 export default function HomePage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoSchema) }}
       />
 
       {/* ── 1. HERO (Layout & animation unchanged) ── */}
