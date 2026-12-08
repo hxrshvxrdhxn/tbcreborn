@@ -12,6 +12,7 @@ import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import BackToTop from "@/components/BackToTop";
 import DeferredAnalytics from "@/components/DeferredAnalytics";
 import GTMTracker from "@/components/GTMTracker";
+import DemoBar from "@/components/DemoBar";
 
 // Self-hosted so every build ships identical font class names (no Google Fonts fetch at build time).
 // Inter is the closest open equivalent to Apple's San Francisco: tall x-height, open shapes, easy to read.
@@ -99,6 +100,7 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
+          <DemoBar />
           <Navigation />
           <main id="main-content">{children}</main>
         <Footer />
