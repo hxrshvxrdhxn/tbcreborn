@@ -50,9 +50,10 @@ const sections = [
     list: [
       "Essential cookies: required for the site to function correctly. These cannot be disabled.",
       "Analytics cookies: Google Analytics 4 is used to measure site performance and understand how visitors use the site. This data is anonymised and aggregated.",
+      "Advertising cookies: only if you click \"Accept All\", the LinkedIn Insight Tag and Meta Pixel let us show our adverts to past visitors on LinkedIn and Facebook. We do not receive your identity from them.",
     ],
     footer:
-      "You may disable analytics cookies at any time through your browser settings or a cookie management tool.",
+      "Choose \"Essential Only\" in the cookie banner to keep analytics and advertising cookies off. You may also clear them at any time through your browser settings.",
   },
   {
     heading: "7. Contact",

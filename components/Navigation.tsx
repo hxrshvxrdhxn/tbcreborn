@@ -120,6 +120,8 @@ export default function Navigation() {
                           heading: "AEO, SEO & Products",
                           items: [
                             { title: "AEO, SEO & GEO readiness", href: "/services/aeo-seo-geo" },
+                            { title: "Free AI brain demo", href: "/free-ai-brain-demo" },
+                            { title: "AI readiness score (2 min)", href: "/ai-readiness-score" },
                             { title: "Free AI visibility check", href: "/free-ai-visibility-check" },
                             { title: "Meridian platform", href: "/products/meridian" },
                             { title: "Distil proposal engine", href: "/products/distil" },

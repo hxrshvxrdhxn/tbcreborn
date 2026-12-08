@@ -64,6 +64,9 @@ export async function GET() {
 - [SEO Services](${BASE}/services/seo): Technical crawl architecture, Core Web Vitals, canonical design, and Schema.org entity graphs.
 - [Answer Engine Optimisation (AEO)](${BASE}/services/answer-engine-optimisation): Featured snippets, People Also Ask answers, and voice search answer headers.
 - [Generative Engine Optimisation (GEO)](${BASE}/services/generative-engine-optimisation): Entity grounding, machine-readable llms.txt, and authority citations for AI models.
+- [Free AI Brain Demo](${BASE}/free-ai-brain-demo): A working company-brain demo built on sample data shaped like the visitor's business, shown answering their team's real questions. Free, no obligation.
+- [AI Readiness Score](${BASE}/ai-readiness-score): A two-minute, eight-question self-assessment that scores how ready a company is for its own private AI model, with three next steps.
+- [Industries](${BASE}/industries): Manufacturing, packaging and printing, engineering and fabrication, chemicals and pharma, distribution, logistics, construction and real estate, and CA, legal and consulting firms.
 - [Free AI Visibility Check](${BASE}/free-ai-visibility-check): Complimentary diagnostic testing if ChatGPT, Gemini, and Perplexity recommend your business.
 - [Digital Transformation](${BASE}/digital-transformation): End-to-end modernisations across five structured phases: Diagnose, Design, Build, Run, and Hand Over.
 - [Business Process Automation](${BASE}/services/business-automation): Removing repetitive data entry, paper sign-offs, and fragmented cross-department delays.

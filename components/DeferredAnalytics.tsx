@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { LINKEDIN_PARTNER_ID, META_PIXEL_ID, hasConsent } from "@/lib/adTracking";
 
 export default function DeferredAnalytics() {
   const initializedRef = useRef(false);
@@ -70,10 +71,60 @@ export default function DeferredAnalytics() {
       }
     };
 
+    // Retargeting pixels (LinkedIn Insight Tag, Meta Pixel): only with consent and a configured ID.
+    const loadRetargeting = () => {
+      if (!hasConsent()) return;
+      type W = Window & {
+        _linkedin_data_partner_ids?: string[];
+        lintrk?: ((...a: unknown[]) => void) & { q?: unknown[] };
+        fbq?: ((...a: unknown[]) => void) & { q?: unknown[]; callMethod?: (...a: unknown[]) => void; loaded?: boolean; version?: string; queue?: unknown[]; push?: unknown };
+        _fbq?: unknown;
+      };
+      const w = window as W;
+      if (/^\d+$/.test(LINKEDIN_PARTNER_ID) && !document.getElementById("li-insight")) {
+        w._linkedin_data_partner_ids = w._linkedin_data_partner_ids || [];
+        w._linkedin_data_partner_ids.push(LINKEDIN_PARTNER_ID);
+        if (!w.lintrk) {
+          const q: unknown[] = [];
+          const stub = ((...a: unknown[]) => { q.push(a); }) as NonNullable<W["lintrk"]>;
+          stub.q = q;
+          w.lintrk = stub;
+        }
+        const s = document.createElement("script");
+        s.id = "li-insight";
+        s.async = true;
+        s.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+        document.head.appendChild(s);
+      }
+      if (/^\d+$/.test(META_PIXEL_ID) && !document.getElementById("meta-pixel")) {
+        if (!w.fbq) {
+          const queue: unknown[] = [];
+          const fbq = ((...a: unknown[]) => {
+            if (fbq.callMethod) fbq.callMethod(...a);
+            else queue.push(a);
+          }) as NonNullable<W["fbq"]>;
+          fbq.queue = queue;
+          fbq.loaded = true;
+          fbq.version = "2.0";
+          w.fbq = fbq;
+          w._fbq = fbq;
+        }
+        const s = document.createElement("script");
+        s.id = "meta-pixel";
+        s.async = true;
+        s.src = "https://connect.facebook.net/en_US/fbevents.js";
+        document.head.appendChild(s);
+        w.fbq("init", META_PIXEL_ID);
+        w.fbq("track", "PageView");
+      }
+    };
+    loadRetargeting();
+
     // Listen for cookie consent changes
     const handleConsent = () => {
       loadThirdParty();
       loadClarity();
+      loadRetargeting();
     };
     window.addEventListener("cookie-consent-change", handleConsent);
 

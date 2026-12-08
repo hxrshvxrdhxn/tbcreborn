@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/posts";
 import { prisma } from "@/lib/prisma";
 import { noindexPosts } from "@/lib/noindex-posts";
 import { getHubEntries } from "@/lib/hubs";
+import { industries } from "@/lib/industries";
 
 export const revalidate = 3600;
 
@@ -43,8 +44,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/products/rapport`, priority: 0.8, changeFrequency: "monthly" as const },
     { url: `${BASE}/software-development-company-greater-noida`, priority: 0.8, changeFrequency: "monthly" as const },
     { url: `${BASE}/software-development-company-noida`, priority: 0.8, changeFrequency: "monthly" as const },
-    { url: `${BASE}/industries/manufacturing`, priority: 0.9, changeFrequency: "monthly" as const },
-    { url: `${BASE}/industries/distribution`, priority: 0.9, changeFrequency: "monthly" as const },
+    { url: `${BASE}/industries`, priority: 0.8, changeFrequency: "monthly" as const },
+    ...industries.map((i) => ({ url: `${BASE}/industries/${i.slug}`, priority: 0.9, changeFrequency: "monthly" as const })),
+    { url: `${BASE}/free-ai-brain-demo`, priority: 0.9, changeFrequency: "monthly" as const },
+    { url: `${BASE}/ai-readiness-score`, priority: 0.8, changeFrequency: "monthly" as const },
     { url: `${BASE}/process-cost-calculator`, priority: 0.8, changeFrequency: "monthly" as const },
     { url: `${BASE}/software-development-company-delhi-ncr`, priority: 0.8, changeFrequency: "monthly" as const },
     { url: `${BASE}/about`, priority: 0.7, changeFrequency: "monthly" as const },

@@ -49,7 +49,7 @@ export default function CookieBanner() {
       }}
     >
       <div className="flex-1 text-[13px] sm:text-[14px] leading-snug">
-        We use cookies to analyse site traffic and improve your experience. By clicking &quot;Accept All&quot;, you consent to our use of analytics tools.
+        We use cookies to analyse site traffic, improve your experience and show our ads to past visitors on LinkedIn and Facebook. By clicking &quot;Accept All&quot;, you consent to analytics and advertising cookies.
       </div>
       <div className="flex items-center gap-2 flex-shrink-0 w-full sm:w-auto justify-end">
         <button

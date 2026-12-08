@@ -79,7 +79,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
           </div>
           </div>
           <div className="relative aspect-[16/10] rounded-[8px] overflow-hidden ring-1 ring-white/10">
-            {ind.slug === "distribution" ? <DistributionScene /> : <FactoryScene />}
+            {ind.scene === "distribution" ? <DistributionScene /> : <FactoryScene />}
           </div>
         </div>
       </section>
@@ -109,6 +109,33 @@ export default function IndustryPage({ params }: { params: { industry: string } 
           </div>
         </div>
       </section>
+
+      {ind.questions && ind.questions.length > 0 && (
+        <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="brain-heading">
+          <div className="container-tbc">
+            <Reveal>
+              <h2 id="brain-heading" className="section-heading text-balance mb-4">Questions your team could ask its own AI.</h2>
+              <p className="text-body text-mid-grey max-w-2xl mb-10">
+                We train a private AI model on your own records and run it on a server you control. Your team asks in plain
+                language and gets the answer in seconds, with the record it came from.
+              </p>
+            </Reveal>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+              {ind.questions.map((q) => (
+                <li key={q} className="rounded-[8px] border border-forest/20 bg-forest/5 px-6 py-5 text-[16px] text-ink leading-relaxed">
+                  &ldquo;{q}&rdquo;
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/free-ai-brain-demo" className="btn-primary px-7 py-3.5">See it free on sample data</Link>
+              <Link href="/ai-readiness-score" className="inline-flex items-center px-7 py-3.5 border border-forest/40 text-forest font-display font-semibold rounded hover:bg-forest/5 transition-colors">
+                Take the 2-minute readiness score
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="how-heading">
         <div className="container-tbc">
