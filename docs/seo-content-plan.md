@@ -1,0 +1,41 @@
+# SEO content plan
+
+Two posts a week (Monday and Thursday), written and published by the scheduled "TBC weekly content" task.
+Each post targets one search a business owner in India actually types, links to one industry page,
+and ends with the free demo and the readiness score (the blog template adds those buttons).
+
+Rules for every post:
+- 900–1,400 words, plain British-leaning English, short paragraphs, real questions as subheadings.
+- No invented statistics, client names, prices or results. No mention of Mectech or any client.
+- One table or checklist where it helps. One internal link to the industry page named below,
+  one to /free-ai-brain-demo, one to /ai-readiness-score.
+- Frontmatter as in the existing posts in content/posts (title, date, category "AI" or "Operations",
+  readTime, excerpt, status "published", publishedAt).
+- When a post is published, change its row's status to `done` with the date and slug.
+
+| # | Target search | Working title | Links to | Status |
+|---|---|---|---|---|
+| 1 | private AI vs ChatGPT for business | Private AI vs ChatGPT: What Indian Business Owners Should Know | /industries | done 2026-12-09 private-ai-vs-chatgpt-for-indian-businesses |
+| 2 | how to build AI for my company | What to Prepare Before Building a Private AI for Your Company | /industries | done 2026-12-09 what-to-prepare-before-building-a-private-ai-for-your-company |
+| 3 | is it safe to put company data in ChatGPT | Is It Safe to Put Your Company Data Into ChatGPT? | /industries/professional-services | todo |
+| 4 | AI for manufacturing companies India | Five Places AI Saves Time in an Indian Factory Office | /industries/manufacturing | todo |
+| 5 | AI with Tally data | Can AI Answer Questions From Your Tally Data? | /industries/distribution | todo |
+| 6 | on-premise AI India | On-Premise AI: Running Your Own Model on Your Own Server | /industries | todo |
+| 7 | AI for packaging industry | Quoting Cartons in Minutes: AI for Packaging Companies | /industries/packaging-printing | todo |
+| 8 | AI for CA firms India | How CA Firms Can Use Private AI Without Risking Client Data | /industries/professional-services | todo |
+| 9 | knowledge management for small business | When Your Best Employee Leaves, Does Their Knowledge Leave Too? | /industries/engineering-fabrication | todo |
+| 10 | AI quotation software India | Faster Quotations: Using Your Past Quotes to Price New Enquiries | /industries/engineering-fabrication | todo |
+| 11 | AI for distributors and dealers | Which Dealers Ordered Less This Month? AI for Distribution Businesses | /industries/distribution | todo |
+| 12 | AI for pharma batch records | Finding Any Batch in Seconds: AI for Chemical and Pharma Records | /industries/chemicals-pharma | todo |
+| 13 | AI for logistics companies India | Lane Rates, PODs and Payments: AI for Transport Companies | /industries/logistics | todo |
+| 14 | AI for construction companies | BOQs, Site Reports and Buyer Dues: AI for Builders | /industries/construction-real-estate | todo |
+| 15 | cost of AI implementation small business | What Decides the Cost of an AI Project (and What Does Not) | /industries | todo |
+| 16 | AI readiness assessment | Is Your Company Ready for AI? An Eight-Question Check | /industries | todo |
+| 17 | MSME digital transformation AI | AI for MSMEs: Where to Start When You Have No IT Team | /industries/manufacturing | todo |
+| 18 | WhatsApp orders automation | From WhatsApp Orders to Dispatch Without Retyping | /industries/distribution | todo |
+| 19 | AI for law firms India | Precedent in Seconds: Private AI for Indian Law Firms | /industries/professional-services | todo |
+| 20 | AI hallucination business risk | How to Stop AI Making Things Up About Your Business | /industries | todo |
+| 21 | ERP vs AI | Do You Need a New ERP, or an AI That Reads the One You Have? | /industries/manufacturing | todo |
+| 22 | AI for service and AMC | Every Machine You Sold, One Question Away: AI for Service Teams | /industries/engineering-fabrication | todo |
+| 23 | data privacy AI DPDP India | The DPDP Act and AI: What Business Owners Need to Know | /industries/professional-services | todo |
+| 24 | AI demo for business | What a Company Brain Demo Looks Like, Step by Step | /free-ai-brain-demo | todo |

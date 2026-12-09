@@ -291,11 +291,20 @@ export default async function BlogPostPage({ params }: Props) {
             Ready to put this thinking into practice?
           </h2>
           <p className="font-sans text-[16px] text-white/80 mb-8">
-            Request a consultation. We will respond within one business day.
+            See your company&apos;s own AI brain working on sample data shaped like your business. Free, no obligation.
           </p>
-          <Link prefetch={false} href="/book-consultation" className="btn-gold">
-            Request a Consultation
-          </Link>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link prefetch={false} href="/free-ai-brain-demo" className="btn-gold">
+              Request a free demo
+            </Link>
+            <Link
+              prefetch={false}
+              href="/ai-readiness-score"
+              className="inline-flex items-center px-7 py-3 border border-white/50 text-white font-display font-semibold rounded hover:bg-white/10 transition-colors"
+            >
+              Take the 2-minute readiness score
+            </Link>
+          </div>
           <hr className="gold-rule gold-rule--center mt-10" />
         </div>
       </section>
