@@ -65,6 +65,7 @@ export async function GET() {
 - [Answer Engine Optimisation (AEO)](${BASE}/services/answer-engine-optimisation): Featured snippets, People Also Ask answers, and voice search answer headers.
 - [Generative Engine Optimisation (GEO)](${BASE}/services/generative-engine-optimisation): Entity grounding, machine-readable llms.txt, and authority citations for AI models.
 - [Free AI Brain Demo](${BASE}/free-ai-brain-demo): A working company-brain demo built on sample data shaped like the visitor's business, shown answering their team's real questions. Free, no obligation.
+- [Questions to ask a company brain](${BASE}/company-brain-questions): Over 75 real questions sales, finance, operations, quality, service, HR and management teams ask a private AI model trained on their own records, sorted by role and industry.
 - [AI Readiness Score](${BASE}/ai-readiness-score): A two-minute, eight-question self-assessment that scores how ready a company is for its own private AI model, with three next steps.
 - [Industries](${BASE}/industries): Manufacturing, packaging and printing, engineering and fabrication, chemicals and pharma, distribution, logistics, construction and real estate, and CA, legal and consulting firms.
 - [Free AI Visibility Check](${BASE}/free-ai-visibility-check): Complimentary diagnostic testing if ChatGPT, Gemini, and Perplexity recommend your business.

@@ -59,7 +59,7 @@ export default function BrainAssistant() {
         }}
         aria-label={open ? "Close the TBC assistant" : "Ask the TBC assistant"}
         aria-expanded={open}
-        className="fixed z-50 right-4 md:right-6 bottom-[8.5rem] md:bottom-24 flex items-center gap-2 rounded-full bg-forest text-white shadow-lg px-4 h-12 font-display font-semibold text-[14px] hover:opacity-95 transition"
+        className="fixed z-50 right-4 md:right-6 bottom-[10rem] md:bottom-40 flex items-center gap-2 rounded-full bg-forest text-white shadow-lg px-4 h-12 font-display font-semibold text-[14px] hover:opacity-95 transition"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
@@ -71,7 +71,7 @@ export default function BrainAssistant() {
         <div
           role="dialog"
           aria-label="TBC assistant"
-          className="fixed z-50 right-3 md:right-6 bottom-[12rem] md:bottom-40 w-[calc(100vw-1.5rem)] max-w-[380px] max-h-[70vh] flex flex-col rounded-2xl bg-white border border-light-grey shadow-2xl overflow-hidden"
+          className="fixed z-50 right-3 md:right-6 bottom-[13.75rem] md:bottom-56 w-[calc(100vw-1.5rem)] max-w-[380px] max-h-[70vh] flex flex-col rounded-2xl bg-white border border-light-grey shadow-2xl overflow-hidden"
         >
           <div className="bg-forest text-white px-4 py-3">
             <p className="font-display font-semibold text-[15px]">TBC assistant</p>

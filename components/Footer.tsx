@@ -38,6 +38,7 @@ const companyLinks = [
   { href: "/blog", label: "Insight & thinking" },
   { href: "/how-to", label: "How-to guides" },
   { href: "/free-ai-brain-demo", label: "Free AI brain demo" },
+  { href: "/company-brain-questions", label: "Questions to ask your AI brain" },
   { href: "/ai-readiness-score", label: "AI readiness score" },
   { href: "/industries", label: "Industries" },
   { href: "/free-ai-visibility-check", label: "Free AI visibility check" },

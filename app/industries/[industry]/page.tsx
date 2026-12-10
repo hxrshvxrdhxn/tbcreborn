@@ -133,6 +133,9 @@ export default function IndustryPage({ params }: { params: { industry: string } 
                 Take the 2-minute readiness score
               </Link>
             </div>
+            <p className="mt-6 text-[15px] text-mid-grey">
+              More examples by role: <Link href="/company-brain-questions" className="text-royal underline underline-offset-2">75+ questions your team could ask its AI brain</Link>.
+            </p>
           </div>
         </section>
       )}

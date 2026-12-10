@@ -148,6 +148,14 @@ export const KB: KbEntry[] = [
     label: "Contact",
   },
   {
+    id: "questions",
+    q: "What questions can the AI brain answer?",
+    keywords: "questions examples use cases what can ask answer sales finance quality operations hr management",
+    a: "Anything your records already hold: last quoted prices, overdue payments, orders at risk, complaint history, machine service history, policies. We keep a list of over 75 real examples sorted by role and industry.",
+    href: "/company-brain-questions",
+    label: "Questions to ask your AI brain",
+  },
+  {
     id: "training",
     q: "Do you train our team?",
     keywords: "training team workshop learn staff employees capability",
