@@ -13,6 +13,8 @@ import BackToTop from "@/components/BackToTop";
 import DeferredAnalytics from "@/components/DeferredAnalytics";
 import GTMTracker from "@/components/GTMTracker";
 import DemoBar from "@/components/DemoBar";
+import BrainAssistant from "@/components/BrainAssistant";
+import ExitOffer from "@/components/ExitOffer";
 
 // Self-hosted so every build ships identical font class names (no Google Fonts fetch at build time).
 // Inter is the closest open equivalent to Apple's San Francisco: tall x-height, open shapes, easy to read.
@@ -106,6 +108,8 @@ export default function RootLayout({
         <Footer />
         <StickyCta />
         <WhatsAppButton />
+        <BrainAssistant />
+        <ExitOffer />
         <MobileActionBar />
         <BackToTop />
         <CookieBanner />
