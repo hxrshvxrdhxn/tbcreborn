@@ -17,7 +17,7 @@ Rules for every post:
 |---|---|---|---|---|
 | 1 | private AI vs ChatGPT for business | Private AI vs ChatGPT: What Indian Business Owners Should Know | /industries | done 2026-12-09 private-ai-vs-chatgpt-for-indian-businesses |
 | 2 | how to build AI for my company | What to Prepare Before Building a Private AI for Your Company | /industries | done 2026-12-09 what-to-prepare-before-building-a-private-ai-for-your-company |
-| 3 | is it safe to put company data in ChatGPT | Is It Safe to Put Your Company Data Into ChatGPT? | /industries/professional-services | todo |
+| 3 | is it safe to put company data in ChatGPT | Is It Safe to Put Your Company Data Into ChatGPT? | /industries/professional-services | done 2026-12-11 is-it-safe-to-put-company-data-into-chatgpt |
 | 4 | AI for manufacturing companies India | Five Places AI Saves Time in an Indian Factory Office | /industries/manufacturing | todo |
 | 5 | AI with Tally data | Can AI Answer Questions From Your Tally Data? | /industries/distribution | todo |
 | 6 | on-premise AI India | On-Premise AI: Running Your Own Model on Your Own Server | /industries | todo |
