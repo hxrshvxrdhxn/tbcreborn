@@ -14,6 +14,12 @@ export async function middleware(req: NextRequest) {
     ? `https://${fwdHost}`
     : 'https://turbobytesconsulting.com';
 
+  // One canonical host: www (and the .in domains) send visitors to the apex .com with a 301,
+  // so search engines and analytics see one site instead of two. API calls are left alone.
+  if (/^(www\.)?turbobytesconsulting\.in$|^www\.turbobytesconsulting\.com$/.test(fwdHost) && !url.pathname.startsWith('/api')) {
+    return NextResponse.redirect(`https://turbobytesconsulting.com${url.pathname}${url.search}`, 301);
+  }
+
   // Bypass if it's a public API route or static asset
   if (
     url.pathname.startsWith('/_next') || 
