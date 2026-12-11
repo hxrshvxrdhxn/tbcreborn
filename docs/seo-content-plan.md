@@ -18,7 +18,7 @@ Rules for every post:
 | 1 | private AI vs ChatGPT for business | Private AI vs ChatGPT: What Indian Business Owners Should Know | /industries | done 2026-12-09 private-ai-vs-chatgpt-for-indian-businesses |
 | 2 | how to build AI for my company | What to Prepare Before Building a Private AI for Your Company | /industries | done 2026-12-09 what-to-prepare-before-building-a-private-ai-for-your-company |
 | 3 | is it safe to put company data in ChatGPT | Is It Safe to Put Your Company Data Into ChatGPT? | /industries/professional-services | done 2026-12-11 is-it-safe-to-put-company-data-into-chatgpt |
-| 4 | AI for manufacturing companies India | Five Places AI Saves Time in an Indian Factory Office | /industries/manufacturing | todo |
+| 4 | AI for manufacturing companies India | Five Places AI Saves Time in an Indian Factory Office | /industries/manufacturing | done 2026-12-11 five-places-ai-saves-time-in-an-indian-factory-office |
 | 5 | AI with Tally data | Can AI Answer Questions From Your Tally Data? | /industries/distribution | todo |
 | 6 | on-premise AI India | On-Premise AI: Running Your Own Model on Your Own Server | /industries | todo |
 | 7 | AI for packaging industry | Quoting Cartons in Minutes: AI for Packaging Companies | /industries/packaging-printing | todo |
@@ -31,11 +31,11 @@ Rules for every post:
 | 14 | AI for construction companies | BOQs, Site Reports and Buyer Dues: AI for Builders | /industries/construction-real-estate | todo |
 | 15 | cost of AI implementation small business | What Decides the Cost of an AI Project (and What Does Not) | /industries | todo |
 | 16 | AI readiness assessment | Is Your Company Ready for AI? An Eight-Question Check | /industries | todo |
-| 17 | MSME digital transformation AI | AI for MSMEs: Where to Start When You Have No IT Team | /industries/manufacturing | todo |
+| 17 | MSME digital transformation AI | AI for MSMEs: Where to Start When You Have No IT Team | /industries/manufacturing | done 2026-12-11 five-places-ai-saves-time-in-an-indian-factory-office |
 | 18 | WhatsApp orders automation | From WhatsApp Orders to Dispatch Without Retyping | /industries/distribution | todo |
 | 19 | AI for law firms India | Precedent in Seconds: Private AI for Indian Law Firms | /industries/professional-services | todo |
 | 20 | AI hallucination business risk | How to Stop AI Making Things Up About Your Business | /industries | todo |
-| 21 | ERP vs AI | Do You Need a New ERP, or an AI That Reads the One You Have? | /industries/manufacturing | todo |
+| 21 | ERP vs AI | Do You Need a New ERP, or an AI That Reads the One You Have? | /industries/manufacturing | done 2026-12-11 five-places-ai-saves-time-in-an-indian-factory-office |
 | 22 | AI for service and AMC | Every Machine You Sold, One Question Away: AI for Service Teams | /industries/engineering-fabrication | todo |
 | 23 | data privacy AI DPDP India | The DPDP Act and AI: What Business Owners Need to Know | /industries/professional-services | todo |
 | 24 | AI demo for business | What a Company Brain Demo Looks Like, Step by Step | /free-ai-brain-demo | todo |
