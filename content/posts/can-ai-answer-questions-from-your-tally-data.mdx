@@ -1,0 +1,88 @@
+---
+title: "Can AI Answer Questions From Your Tally Data?"
+date: "12 December 2026"
+category: "AI"
+readTime: "6 min read"
+excerpt: "Yes. A private AI model can read the vouchers, ledgers and stock records in Tally and answer plain-language questions about customers, dues and stock, with the source entry shown. Here is how it works, what it needs and where it stops."
+status: "published"
+publishedAt: "12 December 2026"
+---
+
+Yes. A private AI model can read the sales, purchase, receipt and stock records you already keep in Tally and answer plain-language questions such as "which dealers have not paid in 60 days?" with the voucher or ledger entry behind each answer. Tally stays your books of account, and the AI sits beside it as a faster way to ask questions.
+
+The rest of this article explains how that works, what kind of questions it handles well, what it should never be trusted with, and what to check before you start.
+
+## Why do owners want to ask Tally questions in plain language?
+
+Tally holds a great deal of what a distributor or manufacturer needs to know. Who bought what, at what rate, who owes how much, and what is sitting in stock. The difficulty is getting it out.
+
+Most owners we speak to rely on one or two people who know which report to open and which filters to set. When the owner wants to know which customers have slowed down, the accountant exports a report to Excel, sorts it, and sends it back the next day. If the question changes slightly, the process starts again.
+
+An AI that has read the same data can answer the question directly, and the follow-up question too, without waiting for the one person who knows the menus.
+
+## How does an AI actually read Tally data?
+
+The AI does not log in to Tally or change anything inside it. Data is copied out on a schedule and the AI works on that copy.
+
+There are a few common ways to get the data out:
+
+- **Exports to Excel or XML.** Tally can export most reports and masters. This is the simplest starting point and works for a first trial.
+- **Tally's built-in XML interface.** Tally can be set to respond to requests over the office network, which lets a small program pull vouchers and masters on a schedule.
+- **ODBC.** Tally can share data with other software through ODBC, which some firms already use for reporting tools.
+
+Once the data is copied, it is cleaned up and joined to your other records, such as quotations, purchase orders and dispatch notes. A private AI model is then set up on that combined data, running on a server you control. Staff ask questions in plain language and the model answers with the entries it used, so anyone can open the voucher and check.
+
+## What questions can it answer from Tally?
+
+These are the kinds of questions that work well, because the answer is already in your books and only needs finding and adding up.
+
+| Area | Example question | What the AI looks at |
+|---|---|---|
+| Receivables | Which dealers have bills older than 60 days, and how much? | Sales vouchers, receipts, ledger balances |
+| Customer trends | Which customers ordered less this quarter than the same quarter last year? | Sales vouchers by party and date |
+| Pricing | What rate did we last give this customer for this item? | Sales vouchers and item lines |
+| Purchases | Which supplier did we buy this item from most often, and at what rate? | Purchase vouchers |
+| Stock | Which items have not moved in 90 days? | Stock items, stock journals, sales lines |
+| Cash planning | What receipts are due in the next two weeks based on credit terms? | Bills outstanding, party credit periods |
+
+The value grows when Tally data is combined with records that sit outside it. "Which customers have open quotations but have not ordered in three months?" needs both the quotation file and the sales vouchers. Tally alone cannot answer that.
+
+## What should an AI not do with your accounts?
+
+Accounts are where a wrong answer costs real money, so the limits matter.
+
+An AI should never post entries, change ledgers or alter rates in Tally. It should read a copy, not the live company. It should also never be the final word on statutory figures. GST returns, TDS, and anything filed with a government portal stay with your accountant and the reports Tally already produces.
+
+It should show its working. If the AI says a dealer owes a certain amount, it should list the bills that make up that figure. If it cannot find the data, it should say so rather than guess. A model that answers confidently without a source is a risk in any department, and more so in finance.
+
+Finally, access needs thought. Not everyone who can ask about stock should be able to ask about salaries or partner drawings. The AI should respect the same lines you draw in Tally today.
+
+## Why run it on your own server?
+
+Your Tally data contains customer names, rates, margins, supplier terms and outstanding balances. That is the commercial heart of the business. Pasting it into a public chatbot sends it to someone else's servers, under someone else's terms. We covered the wider risks in [Is It Safe to Put Your Company Data Into ChatGPT?](/blog/is-it-safe-to-put-company-data-into-chatgpt).
+
+A private AI model runs on a machine in your office or in a cloud account that belongs to you. The data stays where your books already are, and you decide who can ask what.
+
+## What do you need to have in place first?
+
+Most firms using Tally are closer to ready than they think. Use this checklist before you start.
+
+- [ ] Sales and purchase vouchers are entered regularly, not in a batch at month end.
+- [ ] Party names are consistent, so one dealer is not recorded under three spellings.
+- [ ] Stock items have clear names or codes that match what sales staff call them.
+- [ ] You know which Tally company files, and which financial years, the AI should read.
+- [ ] One person can decide who may ask about finance and who may only ask about stock and orders.
+- [ ] You have a short list of the questions your team asks most often each week.
+- [ ] Your accountant is comfortable with read-only copies being taken on a schedule.
+
+If several boxes are unticked, that is normal. Fixing party names and item codes usually helps your own reporting as much as it helps the AI. The [AI readiness score](/ai-readiness-score) is a two-minute check that shows which gaps to close first.
+
+## Is this different for distributors?
+
+Distribution businesses tend to get value quickly, because so much of the daily work is about the same few questions. Which dealer is slowing down, who is overdue, what rate was agreed, and what is in stock to promise. Those answers usually sit across Tally, a price list in Excel and orders that arrive on WhatsApp. Our page on [AI for distribution businesses](/industries/distribution) covers the wider set of questions a sales and accounts team can ask once those records are joined up.
+
+## Where should you start?
+
+Pick one question that your team answers by hand every week and that takes the longest. For many firms that is ageing of receivables by dealer, or customers whose orders have dropped. Take a sample of the Tally data behind it and see what a private model can do with it before committing to anything larger.
+
+We build a working demo on sample data shaped like your business, so no real data needs to leave your premises to see how it would work. [Request a free company brain demo](/free-ai-brain-demo).
