@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CallProcess from "@/components/CallProcess";
+import { CYCLE } from "@/components/page/Sections";
+import { SIGNAL } from "@/lib/colours";
 
 export const metadata: Metadata = {
   title: { absolute: "Services: Company Brain, Process Automation and Software | Turbo Bytes Consulting" },
@@ -153,22 +155,23 @@ export default function ServicesPage() {
 
       {/* ── PRACTICE AREAS ── */}
       <section className="bg-white py-s7">
-        <div className="container-tbc max-w-5xl">
+        <div className="container-tbc max-w-6xl">
           <div className="space-y-20">
-            {servicePillars.map((p) => (
+            {servicePillars.map((p, pi) => (
               <div key={p.id} id={p.id} className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 lg:gap-16 scroll-mt-28">
                 <div>
+                  <span aria-hidden="true" className="block h-2 w-16 mb-6" style={{ backgroundColor: SIGNAL[CYCLE[pi % 4]].fill }} />
                   <h2 className="font-display font-semibold text-[clamp(24px,2.4vw,30px)] text-ink leading-snug mb-3 text-balance">{p.heading}</h2>
                   <p className="text-[16px] text-mid-grey leading-relaxed text-pretty">{p.lead}</p>
                 </div>
-                <ul className="space-y-4 lg:pt-1">
-                  {p.items.map((it) => (
-                    <li key={it.href} className="text-[16px] text-mid-grey leading-relaxed">
-                      <Link prefetch={false} href={it.href} className="font-display font-semibold text-royal underline-offset-4 hover:underline">
-                        {it.title}
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-ink/15 border border-ink/15">
+                  {p.items.map((it, n) => (
+                    <li key={it.href} className="bg-paper-light">
+                      <Link prefetch={false} href={it.href} className="group flex flex-col gap-4 h-full p-5">
+                        <span aria-hidden="true" className="h-3 w-3" style={{ backgroundColor: SIGNAL[CYCLE[(pi + n) % 4]].fill }} />
+                        <span className="font-display font-semibold text-[18px] leading-snug text-ink group-hover:underline underline-offset-4">{it.title}</span>
+                        <span className="text-[14.5px] text-mid-grey leading-relaxed text-pretty">{it.blurb.charAt(0).toUpperCase() + it.blurb.slice(1)}</span>
                       </Link>
-                      {": "}
-                      {it.blurb}
                     </li>
                   ))}
                 </ul>

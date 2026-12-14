@@ -229,14 +229,55 @@ export default function ProductsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* ── HERO ── */}
-      <section className="bg-forest py-s7">
+      <section className="bg-forest pt-s7 pb-s6">
         <div className="container-tbc">
-          <h1 className="font-display font-semibold text-[clamp(34px,5vw,56px)] text-white leading-[1.05] tracking-[-0.02em] max-w-3xl mb-6 text-balance">
-            Applications that run on your company brain
+          <h1 className="font-display font-semibold text-[clamp(34px,5vw,64px)] text-white leading-[1.02] tracking-[-0.04em] max-w-4xl mb-6 text-balance">
+            Applications that run on your <span className="text-[#7B95FF]">company brain</span>
           </h1>
-          <p className="text-[19px] text-white/80 leading-relaxed max-w-2xl text-pretty">
+          <p className="text-[19px] text-white/80 leading-relaxed max-w-2xl text-pretty mb-12">
             Each tool handles one stage of your work, from enquiry to after-sales, and they share the same company data.
           </p>
+          <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-11 gap-2" aria-label="The applications">
+            {PRODUCTS.map((p) => {
+              const c = SIGNAL[productSignal(p.id)];
+              return (
+                <li key={p.id}>
+                  <a
+                    href={`#${p.id}`}
+                    className="flex items-end h-20 lg:h-28 p-3 font-display font-semibold text-[15px] tracking-[-0.02em] transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+                    style={{ backgroundColor: c.fill, color: c.ink }}
+                  >
+                    {p.name}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div aria-hidden="true" className="mt-2 h-14 bg-[#2F5BFF] flex items-center px-4 text-white font-display font-semibold text-[15px] tracking-[-0.01em]">
+            One private company brain underneath all of them
+          </div>
+        </div>
+      </section>
+
+      {/* ── STAGES AT A GLANCE ── */}
+      <section className="bg-white py-s6" aria-label="The four stages they cover">
+        <div className="container-tbc">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-ink/15 border border-ink/15">
+            {STAGES.map((stage, i) => (
+              <li key={stage.name} className="bg-paper-light p-5 md:p-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mid-grey mb-4">Stage {String(i + 1).padStart(2, "0")}</p>
+                <h2 className="font-display font-semibold text-[21px] leading-[1.1] tracking-[-0.02em] text-ink mb-5">{stage.name}</h2>
+                <ul className="space-y-2">
+                  {stage.rows.map((r) => (
+                    <li key={r.id} className="flex items-center gap-3 text-[15px]">
+                      <span aria-hidden="true" className="h-3 w-3 shrink-0" style={{ backgroundColor: SIGNAL[productSignal(r.id)].fill }} />
+                      <a href={`#${r.id}`} className="font-semibold text-ink underline-offset-4 hover:underline">{r.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

@@ -115,7 +115,7 @@ export default async function AIUseCasesIndexPage() {
                 <div key={category} className="border-b border-light-grey pb-10 last:border-b-0 last:pb-0">
                   <h2 className="font-display font-bold text-[22px] text-ink mb-6 flex items-center gap-3">
                     <span>{category}</span>
-                    <span className="text-xs font-sans font-normal text-mid-grey px-2.5 py-0.5 rounded-full bg-light-grey/40">
+                    <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.16em] text-mid-grey">
                       {grouped[category].length} {grouped[category].length === 1 ? "use case" : "use cases"}
                     </span>
                   </h2>
@@ -124,7 +124,7 @@ export default async function AIUseCasesIndexPage() {
                       <Link
                         key={entry.slug}
                         href={`/ai-use-cases/${entry.slug}`}
-                        className="block p-6 rounded-lg border border-light-grey bg-white hover:border-royal hover:shadow-md transition-all group"
+                        className="block p-6 h-full bg-paper-light border border-ink/15 border-t-4 border-t-[#2F5BFF] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 group"
                       >
                         <h3 className="font-display font-semibold text-[18px] text-ink group-hover:text-royal transition-colors mb-2">
                           {entry.title}

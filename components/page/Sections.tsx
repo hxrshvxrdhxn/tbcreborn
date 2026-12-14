@@ -3,9 +3,13 @@ import type { ReactNode } from "react";
 import { SIGNAL, type Signal } from "@/lib/colours";
 
 /*
- * Plain building blocks for service and landing pages: headings, prose, lists and one table.
- * No cards, numbered badges, eyebrows or pills. Space does the grouping.
+ * Building blocks for service and landing pages, set like frames from the Brain reel:
+ * flat colour fields, hairline grids and large type. No shadows, rounded cards, eyebrows or pills.
  */
+
+/** The four reel colours in the order a page cycles through them. */
+export const CYCLE: Signal[] = ["blue", "vermilion", "sun", "mint"];
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Breadcrumb({ trail }: { trail: { href?: string; label: string }[] }) {
   return (
@@ -144,31 +148,107 @@ export function Block({
   );
 }
 
-/** Term and description pairs, separated by space rather than boxes. */
+/** Term and description pairs, laid out on a hairline grid with a colour mark and number for each. */
 export function Items({ items }: { items: { title: string; text: ReactNode }[] }) {
   return (
-    <dl className="space-y-7">
-      {items.map((it) => (
-        <div key={it.title}>
-          <dt className="font-display font-semibold text-[18px] text-ink mb-1">{it.title}</dt>
-          <dd className="text-[16px] text-mid-grey leading-relaxed text-pretty">{it.text}</dd>
+    <dl className={`grid grid-cols-1 ${items.length > 2 ? "sm:grid-cols-2" : ""} gap-px bg-ink/15 border border-ink/15`}>
+      {items.map((it, i) => (
+        <div key={it.title} className="bg-paper-light p-6 md:p-7 flex flex-col">
+          <div className="flex items-center gap-3 mb-5" aria-hidden="true">
+            <span className="h-3 w-3" style={{ backgroundColor: SIGNAL[CYCLE[i % 4]].fill }} />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mid-grey">{pad(i + 1)}</span>
+          </div>
+          <dt className="font-display font-semibold text-[19px] leading-snug tracking-[-0.01em] text-ink mb-2">{it.title}</dt>
+          <dd className="text-[15px] text-mid-grey leading-relaxed text-pretty">{it.text}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-/** Steps where the order matters: a real ordered list. */
+/** Steps where the order matters: an ordered list with a large numeral and a colour field for each step. */
 export function Steps({ steps }: { steps: { title: string; text: ReactNode }[] }) {
   return (
-    <ol className="list-decimal pl-6 space-y-6 marker:font-display marker:font-semibold marker:text-royal">
-      {steps.map((s) => (
-        <li key={s.title} className="pl-2">
-          <h3 className="font-display font-semibold text-[18px] text-ink mb-1">{s.title}</h3>
-          <p className="text-[16px] text-mid-grey leading-relaxed text-pretty">{s.text}</p>
-        </li>
-      ))}
+    <ol className="border-t border-ink/15">
+      {steps.map((s, i) => {
+        const c = SIGNAL[CYCLE[i % 4]];
+        return (
+          <li key={s.title} className="grid grid-cols-[56px_1fr] md:grid-cols-[72px_1fr] gap-5 md:gap-6 py-6 border-b border-ink/15">
+            <span
+              aria-hidden="true"
+              className="flex items-end justify-start h-14 w-14 md:h-[72px] md:w-[72px] p-2 font-display font-semibold text-[22px] md:text-[28px] leading-none tracking-[-0.04em]"
+              style={{ backgroundColor: c.fill, color: c.ink }}
+            >
+              {pad(i + 1)}
+            </span>
+            <div className="pt-1">
+              <h3 className="font-display font-semibold text-[19px] text-ink mb-1">
+                <span className="sr-only">Step {i + 1}: </span>
+                {s.title}
+              </h3>
+              <p className="text-[15px] text-mid-grey leading-relaxed text-pretty">{s.text}</p>
+            </div>
+          </li>
+        );
+      })}
     </ol>
+  );
+}
+
+/** A row of large statements on flat ink, each over a colour bar. Use only facts the business can stand behind. */
+export function FactBand({ title, facts }: { title?: ReactNode; facts: { big: string; text: string }[] }) {
+  return (
+    <section className="bg-forest py-s6 md:py-s7">
+      <div className="container-tbc">
+        {title && (
+          <h2 className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-white leading-[1.06] tracking-[-0.035em] mb-10 max-w-3xl text-balance">{title}</h2>
+        )}
+        <ul className={`grid grid-cols-2 ${facts.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} gap-x-6 gap-y-10`}>
+          {facts.map((f, i) => (
+            <li key={f.big + f.text}>
+              <span aria-hidden="true" className="block h-2 mb-5" style={{ backgroundColor: SIGNAL[CYCLE[i % 4]].fill }} />
+              <span className="block font-display font-semibold text-white text-[clamp(30px,3.4vw,52px)] leading-[1] tracking-[-0.045em] mb-3">{f.big}</span>
+              <span className="block text-[15px] text-white/70 leading-relaxed text-pretty">{f.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** A row of solid colour tiles, as in the reel: a short label, a title and one line. */
+export function ColourTiles({ tiles, cols = 4 }: { tiles: { label?: string; title: string; text?: string; href?: string }[]; cols?: 2 | 3 | 4 }) {
+  const grid = cols === 4 ? "lg:grid-cols-4" : cols === 3 ? "lg:grid-cols-3" : "";
+  return (
+    <ul className={`grid grid-cols-1 sm:grid-cols-2 ${grid} gap-3 md:gap-4`}>
+      {tiles.map((t, i) => {
+        const c = SIGNAL[CYCLE[i % 4]];
+        const inner = (
+          <>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em]">{t.label ?? pad(i + 1)}</span>
+            <span>
+              <span className="block font-display font-semibold text-[clamp(20px,2vw,28px)] leading-[1.04] tracking-[-0.035em] mb-2">{t.title}</span>
+              {t.text && <span className={`block text-[14px] leading-snug ${t.href ? "group-hover:underline underline-offset-4" : ""}`}>{t.text}</span>}
+            </span>
+          </>
+        );
+        const cls = "group flex flex-col justify-between gap-8 h-full min-h-[200px] p-5 md:p-6";
+        return (
+          <li key={t.title}>
+            {t.href ? (
+              <Link href={t.href} prefetch={false} className={`${cls} transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0`} style={{ backgroundColor: c.fill, color: c.ink }}>
+                {inner}
+              </Link>
+            ) : (
+              <div className={cls} style={{ backgroundColor: c.fill, color: c.ink }}>
+                {inner}
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -266,4 +346,18 @@ export function CtaBand({
 
 export function jsonLd(value: unknown): string {
   return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+/** A plain list set as a hairline grid, each line marked with a small colour square. */
+export function MarkList({ items, cols = 2 }: { items: ReactNode[]; cols?: 1 | 2 }) {
+  return (
+    <ul className={`grid grid-cols-1 ${cols === 2 ? "sm:grid-cols-2" : ""} gap-x-8 border-t border-ink/15`}>
+      {items.map((it, i) => (
+        <li key={i} className="flex gap-4 py-4 border-b border-ink/15 text-[16px] text-ink leading-relaxed">
+          <span aria-hidden="true" className="mt-[7px] h-2.5 w-2.5 shrink-0" style={{ backgroundColor: SIGNAL[CYCLE[i % 4]].fill }} />
+          <span className="text-pretty">{it}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Breadcrumb, Hero, Block, Items, Steps, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
+import { Breadcrumb, Hero, Block, Steps, Faqs, CtaBand, FactBand, ColourTiles, MarkList, CYCLE, jsonLd } from "@/components/page/Sections";
+import { SIGNAL } from "@/lib/colours";
 import WhereBuyersLookDiagram from "@/components/WhereBuyersLookDiagram";
 
 export const metadata: Metadata = {
@@ -43,6 +43,54 @@ const breadcrumbSchema = {
   ],
 };
 
+const workstreams: { title: string; lead: string; items: string[] }[] = [
+  {
+    title: "Technical health",
+    lead: "A site search engines and assistants can read quickly and completely.",
+    items: ["Crawl and indexing errors fixed", "Page speed and Core Web Vitals", "Sitemaps, canonicals and redirects", "Mobile layout and accessibility checks"],
+  },
+  {
+    title: "Structured data",
+    lead: "Machine-readable facts about who you are and what you offer.",
+    items: ["Organisation, service and product schema", "FAQ and breadcrumb markup", "An llms.txt summary for AI assistants", "Consistent names, addresses and contacts"],
+  },
+  {
+    title: "Answer-first pages",
+    lead: "Pages built around the questions buyers actually ask.",
+    items: ["The 20 questions your buyers ask most", "A short answer under each heading, detail after", "Comparison and pricing pages buyers search for", "Internal links that connect related answers"],
+  },
+  {
+    title: "Mentions elsewhere",
+    lead: "Assistants trust what several independent sources say about you.",
+    items: ["Listings in the right industry directories", "Profiles kept consistent across sites", "Reviews and case pages people can verify", "Press and partner mentions where they fit"],
+  },
+  {
+    title: "AI visibility tracking",
+    lead: "A record of what ChatGPT, Gemini and Perplexity say about you.",
+    items: ["Your top questions asked every month", "Whether you are named, and in what words", "Which competitors are named instead", "Wrong facts flagged and corrected at source"],
+  },
+  {
+    title: "Monthly report",
+    lead: "One plain report on what moved and what we do next.",
+    items: ["Rankings and organic traffic", "AI mentions against the baseline", "Leads from search, where tracking allows", "Next month's priorities, agreed with you"],
+  },
+];
+
+const universityWork: { title: string; text: string }[] = [
+  { title: "Programme pages", text: "Every course page answers what students ask first: eligibility, fees, duration, intake dates and outcomes, in a short answer before the detail." },
+  { title: "Course and campus schema", text: "Course, college and event markup so search engines and assistants read programmes, campuses and admission dates correctly." },
+  { title: "Admissions questions", text: "Answer pages for the questions families search for during admissions season, kept in step with the prospectus." },
+  { title: "Consistent facts everywhere", text: "Fees, rankings, accreditations and placement figures kept the same across your site and the education directories students use." },
+  { title: "Faculty and research", text: "Faculty profiles and research pages structured so expertise is credited to your institution in AI answers." },
+  { title: "International students", text: "Pages and language versions for students abroad, with the visa, fee and intake answers they look for." },
+];
+
+const universityCycle = [
+  { title: "Before applications open", text: "Audit programme pages, fix schema and record how assistants answer the questions students ask about your courses." },
+  { title: "While applications are open", text: "Publish and update admissions answers, track enquiries from search and correct wrong facts as they appear." },
+  { title: "After results and intake", text: "Update outcomes, placements and rankings so next year's students find current, accurate figures." },
+];
+
 const faqs = [
   {
     question: "What is Generative Engine Optimisation (GEO)?",
@@ -66,7 +114,11 @@ const faqs = [
   },
   {
     question: "Who is this service designed for?",
-    answer: "Business-to-business companies, manufacturers, specialist consultancies, healthcare providers, real estate firms and established consumer brands, in India and abroad.",
+    answer: "Universities and colleges, business-to-business companies, manufacturers, specialist consultancies, healthcare providers, real estate firms and established consumer brands, in India and abroad.",
+  },
+  {
+    question: "Do you work with universities and colleges?",
+    answer: "Yes. Students now ask AI assistants which college to choose for a course, so we make programme pages, admissions answers and course schema clear enough to be cited, and we track how assistants describe your institution through the admissions season.",
   },
   {
     question: "What proof do you have that this method works?",
@@ -116,39 +168,53 @@ export default function AeoSeoGeoPage() {
         </div>
       </section>
 
-      <Block title="Three places buyers look" tone="ivory">
-        <Items
-          items={[
-            {
-              title: "Search results (SEO)",
-              text: (
-                <>
-                  Ranking on Google through a healthy, fast site and pages that match what people search for.{" "}
-                  <Link prefetch={false} href="/services/seo" className="text-royal underline underline-offset-4">SEO</Link>
-                </>
-              ),
-            },
-            {
-              title: "Direct answers (AEO)",
-              text: (
-                <>
-                  Being the short answer Google and Bing show above the results, written in 40 to 60 words under each question.{" "}
-                  <Link prefetch={false} href="/services/answer-engine-optimisation" className="text-royal underline underline-offset-4">Answer engine optimisation</Link>
-                </>
-              ),
-            },
-            {
-              title: "AI assistants (GEO)",
-              text: (
-                <>
-                  Being recommended when someone asks ChatGPT, Gemini or Perplexity for a supplier like you.{" "}
-                  <Link prefetch={false} href="/services/generative-engine-optimisation" className="text-royal underline underline-offset-4">Generative engine optimisation</Link>
-                </>
-              ),
-            },
+      <Block title="Three places buyers look" tone="ivory" intro="Each one needs different work. We cover all three in one plan, so your site, your answers and your reputation say the same thing.">
+        <ColourTiles
+          cols={3}
+          tiles={[
+            { label: "SEO", title: "Search results", text: "Ranking on Google through a healthy, fast site and pages that match what people search for.", href: "/services/seo" },
+            { label: "AEO", title: "Direct answers", text: "Being the short answer Google and Bing show above the results, in 40 to 60 words under each question.", href: "/services/answer-engine-optimisation" },
+            { label: "GEO", title: "AI assistants", text: "Being recommended when someone asks ChatGPT, Gemini or Perplexity for a supplier like you.", href: "/services/generative-engine-optimisation" },
           ]}
         />
       </Block>
+
+      <section className="bg-white py-s7" aria-labelledby="workstreams-heading">
+        <div className="container-tbc">
+          <div className="max-w-3xl mb-12">
+            <h2 id="workstreams-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
+              What we actually do, in six workstreams
+            </h2>
+            <p className="text-[16px] text-mid-grey leading-relaxed text-pretty">
+              Every engagement covers the same six areas. The audit tells us which ones need the most work on your site.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-ink/15 border border-ink/15">
+            {workstreams.map((w, i) => {
+              const c = SIGNAL[CYCLE[i % 4]];
+              return (
+                <article key={w.title} className="bg-paper-light flex flex-col">
+                  <div className="flex items-end justify-between p-5 md:p-6 min-h-[110px]" style={{ backgroundColor: c.fill, color: c.ink }}>
+                    <h3 className="font-display font-semibold text-[clamp(20px,1.8vw,26px)] leading-[1.05] tracking-[-0.03em]">{w.title}</h3>
+                    <span aria-hidden="true" className="text-[11px] font-semibold uppercase tracking-[0.16em]">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <div className="p-5 md:p-6">
+                    <p className="text-[15px] text-ink leading-relaxed mb-4 text-pretty">{w.lead}</p>
+                    <ul className="space-y-2">
+                      {w.items.map((it) => (
+                        <li key={it} className="flex gap-3 text-[14.5px] text-mid-grey leading-snug">
+                          <span aria-hidden="true" className="mt-[6px] h-2 w-2 shrink-0" style={{ backgroundColor: c.fill }} />
+                          {it}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       <Block title="How we do it">
         <Steps
@@ -162,23 +228,59 @@ export default function AeoSeoGeoPage() {
         />
       </Block>
 
-      <Block
-        title="What to expect, and when"
-        tone="ivory"
-        intro="Technical fixes and schema usually show up in two to four weeks. Rankings and AI citations build over three to six months. Nobody can guarantee a ranking or a mention, so we don't. We promise careful technical work and an honest monthly report."
-      >
-        <p className="text-[16px] text-mid-grey leading-relaxed max-w-2xl">
-          We use the same method on this website: every page has structured data, an answer under each question and a plain-text summary for AI assistants.
-        </p>
-      </Block>
+      <FactBand
+        title="What to expect, and when. Nobody can guarantee a ranking or a mention, so we don't."
+        facts={[
+          { big: "3 weeks", text: "for the audit and a baseline of what AI assistants say about you today" },
+          { big: "2 to 4 weeks", text: "before technical and schema fixes usually show in search" },
+          { big: "3 to 6 months", text: "for rankings and AI citations to build as engines recrawl your site" },
+          { big: "Monthly", text: "an honest report on rankings, traffic and where you are named" },
+        ]}
+      />
 
-      <Block title="How we work together">
-        <Items
-          items={[
-            { title: "A three-week audit", text: "Technical health, page speed, schema, and a baseline of how AI assistants answer your buyers' top 20 questions." },
-            { title: "A monthly retainer", text: "Schema updates, new answer-first content, directory listings and a monthly report on where you're named." },
+      <section id="universities" className="bg-ivory py-s7 scroll-mt-24" aria-labelledby="universities-heading">
+        <div className="container-tbc">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-16 mb-12">
+            <div>
+              <span aria-hidden="true" className="block h-2 w-20 bg-[#2F5BFF] mb-6" />
+              <h2 id="universities-heading" className="font-display font-semibold text-[clamp(30px,3.4vw,48px)] text-ink leading-[1.04] tracking-[-0.04em] text-balance">
+                <span className="block text-[#2A4FE0]">For universities and colleges.</span>
+                Students ask AI which college to choose. Make sure it names yours.
+              </h2>
+            </div>
+            <div className="text-[16px] text-mid-grey leading-relaxed space-y-4 text-pretty lg:pt-12">
+              <p>
+                Applicants and parents now ask ChatGPT, Gemini and Google&apos;s AI answers which institution is best for a course, what it costs and whether graduates get placed. The answer they read is built from your website and the directories that list you.
+              </p>
+              <p>
+                We make your programme and admissions pages clear enough to be quoted, keep your facts the same everywhere they appear, and track how assistants describe you through each admissions season.
+              </p>
+            </div>
+          </div>
+
+          <ColourTiles cols={3} tiles={universityWork.map((u) => ({ title: u.title, text: u.text }))} />
+
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-16 mt-16">
+            <div>
+              <h3 className="font-display font-semibold text-[clamp(24px,2.4vw,32px)] text-ink leading-[1.1] tracking-[-0.03em] mb-3 text-balance">Planned around the admissions year</h3>
+              <p className="text-[16px] text-mid-grey leading-relaxed text-pretty">The work follows your intake calendar, so the right answers are live when students are searching.</p>
+            </div>
+            <Steps steps={universityCycle} />
+          </div>
+        </div>
+      </section>
+
+      <Block title="How we work together" intro="Start with the audit. If the findings are worth acting on, the retainer carries the work forward month by month.">
+        <ColourTiles
+          cols={2}
+          tiles={[
+            { label: "Start here", title: "A three-week audit", text: "Technical health, page speed, schema, and a baseline of how AI assistants answer your buyers' top 20 questions." },
+            { label: "Then", title: "A monthly retainer", text: "Schema updates, new answer-first content, directory listings and a monthly report on where you're named." },
           ]}
         />
+        <div className="mt-8">
+          <MarkList cols={1} items={["We use the same method on this website: structured data on every page, an answer under each question and a plain-text summary for AI assistants."]} />
+        </div>
       </Block>
 
       <Faqs faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} tone="ivory" />

@@ -90,11 +90,15 @@ export default function IndustryPage({ params }: { params: { industry: string } 
             <h2 id="processes-heading" className="section-heading text-balance mb-4">The processes we fix most often</h2>
             <p className="text-body text-mid-grey max-w-2xl mb-10">Each one starts the same way: what it looks like today, and what it looks like once it runs in software. Not sure which costs you most? <Link href="/process-cost-calculator" className="text-royal underline underline-offset-2">Work out what one process costs a year</Link>.</p>
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-ink/15 border border-ink/15">
             {ind.processes.map((p, i) => (
               <Reveal key={p.name} delay={Math.min(i * 0.05, 0.25)}>
-                <article className="p-7 h-full flex flex-col gap-4">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug">{p.name}</h3>
+                <article className="bg-paper-light p-7 h-full flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden="true" className="h-3 w-3" style={{ backgroundColor: ["#2F5BFF", "#FF4A1C", "#FFC22E", "#1FC28B"][i % 4] }} />
+                    <span aria-hidden="true" className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mid-grey">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 className="font-display font-semibold text-[20px] text-ink leading-snug tracking-[-0.01em]">{p.name}</h3>
                   <div>
                     <p className="text-[12px] font-semibold text-mid-grey mb-1">Today</p>
                     <p className="text-[15px] text-ink/80 leading-relaxed">{p.symptom}</p>
@@ -121,8 +125,8 @@ export default function IndustryPage({ params }: { params: { industry: string } 
               </p>
             </Reveal>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-              {ind.questions.map((q) => (
-                <li key={q} className="rounded-[2px] border border-forest/20 bg-forest/5 px-6 py-5 text-[16px] text-ink leading-relaxed">
+              {ind.questions.map((q, i) => (
+                <li key={q} className="px-6 py-5 text-[16px] leading-relaxed font-display font-medium" style={{ backgroundColor: ["#2F5BFF", "#FF4A1C", "#FFC22E", "#1FC28B"][i % 4], color: i % 4 === 0 ? "#FFFFFF" : "#0B0B0C" }}>
                   &ldquo;{q}&rdquo;
                 </li>
               ))}
@@ -151,8 +155,9 @@ export default function IndustryPage({ params }: { params: { industry: string } 
               ["We learn", "Days with the people who run it, so the software fits how the work is actually done, exceptions included."],
               ["We build and stay", "We build it, deploy it, train the team and look after it through AMC and maintenance."],
             ].map(([t, d], i) => (
-              <li key={t} className="rounded-[2px] border border-light-grey p-7">
-                <p className="font-display font-bold text-royal text-[15px] mb-2">Step {i + 1}</p>
+              <li key={t} className="border border-ink/15 bg-paper-light p-7">
+                <p aria-hidden="true" className="flex items-end h-14 w-14 p-2 mb-5 font-display font-semibold text-[22px] leading-none" style={{ backgroundColor: ["#2F5BFF", "#FF4A1C", "#FFC22E", "#1FC28B"][i % 4], color: i % 4 === 0 ? "#FFFFFF" : "#0B0B0C" }}>{String(i + 1).padStart(2, "0")}</p>
+                <p className="sr-only">Step {i + 1}</p>
                 <h3 className="font-display font-bold text-[20px] text-ink mb-2">{t}</h3>
                 <p className="text-[15px] text-mid-grey leading-relaxed">{d}</p>
               </li>

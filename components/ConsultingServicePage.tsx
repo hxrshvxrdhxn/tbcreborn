@@ -1,7 +1,6 @@
-import Link from "next/link";
 import type { ConsultingService } from "@/lib/offerings";
 import { consultingLinks } from "@/lib/offerings";
-import { Breadcrumb, Hero, Block, Steps, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
+import { Breadcrumb, Hero, Block, Steps, Faqs, CtaBand, MarkList, ColourTiles, jsonLd } from "@/components/page/Sections";
 
 const SITE = "https://turbobytesconsulting.com";
 
@@ -92,11 +91,7 @@ export default function ConsultingServicePage({ s }: { s: ConsultingService }) {
         bgWord="ADVISE" title={s.title} lead={s.lead} cta={{ href: "/book-consultation", label: "Talk through your situation" }} />
 
       <Block title="What it covers">
-        <ul className="list-disc pl-5 marker:text-royal space-y-3 text-[16px] text-ink leading-relaxed">
-          {s.covers.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
+        <MarkList items={s.covers} />
       </Block>
 
       <Block title="How it runs" tone="ivory">
@@ -104,30 +99,19 @@ export default function ConsultingServicePage({ s }: { s: ConsultingService }) {
       </Block>
 
       <Block title="What you get at the end">
-        <ul className="list-disc pl-5 marker:text-royal space-y-3 text-[16px] text-ink leading-relaxed">
-          {s.deliverables.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
+        <ColourTiles cols={3} tiles={s.deliverables.map((d, n) => ({ label: `Deliverable ${String(n + 1).padStart(2, "0")}`, title: d }))} />
       </Block>
 
       <Faqs faqs={s.faqs} tone="ivory" />
 
       <Block title="Related products and services">
-        <ul className="space-y-4 text-[16px] text-mid-grey leading-relaxed">
-          {relevantProducts.map((p) => (
-            <li key={p.href}>
-              <Link href={p.href} className="font-display font-semibold text-royal underline-offset-4 hover:underline">{p.title}</Link>
-              {": "}
-              {p.blurb}
-            </li>
-          ))}
-          {others.slice(0, 3).map((o) => (
-            <li key={o.href}>
-              <Link href={o.href} className="font-display font-semibold text-royal underline-offset-4 hover:underline">{o.title}</Link>
-            </li>
-          ))}
-        </ul>
+        <ColourTiles
+          cols={2}
+          tiles={[
+            ...relevantProducts.map((p) => ({ label: "Product", title: p.title, text: p.blurb.charAt(0).toUpperCase() + p.blurb.slice(1), href: p.href })),
+            ...others.slice(0, 1).map((o) => ({ label: "Service", title: o.title, text: "See how this service runs", href: o.href })),
+          ]}
+        />
       </Block>
 
       <CtaBand title="Start with a conversation" text="Tell us what you are dealing with. We reply within one business day." cta={{ href: "/book-consultation", label: "Book a consultation" }} />

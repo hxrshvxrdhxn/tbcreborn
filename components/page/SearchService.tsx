@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Breadcrumb, Hero, Block, Items, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
+import { Breadcrumb, Hero, Block, Items, Faqs, CtaBand, ColourTiles, jsonLd } from "@/components/page/Sections";
 
 /* Shared layout for the SEO, AEO and GEO pages. */
 export default function SearchService({
@@ -58,17 +57,7 @@ export default function SearchService({
       </Block>
 
       <Block title="It works best alongside" tone="ivory">
-        <ul className="space-y-4 text-[16px] text-mid-grey leading-relaxed">
-          {related.map((r) => (
-            <li key={r.href}>
-              <Link href={r.href} className="font-display font-semibold text-royal underline-offset-4 hover:underline">
-                {r.title}
-              </Link>
-              {": "}
-              {r.text}
-            </li>
-          ))}
-        </ul>
+        <ColourTiles cols={2} tiles={related.map((r) => ({ label: "Related", title: r.title, text: r.text.charAt(0).toUpperCase() + r.text.slice(1), href: r.href }))} />
       </Block>
 
       <Faqs faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />

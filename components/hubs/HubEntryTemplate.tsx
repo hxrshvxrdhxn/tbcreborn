@@ -248,19 +248,26 @@ export default function HubEntryTemplate({
           <h1 className="font-display font-bold text-white text-[clamp(32px,4.6vw,52px)] leading-[1.1] tracking-[-0.02em] max-w-3xl mb-4">
             {entry.title}
           </h1>
-          <p className="font-sans text-sm text-mid-grey mb-6">
+          <p className="font-sans text-sm text-white/55 mb-6">
             Last reviewed {reviewedDate}
           </p>
           <p className="font-sans text-[18px] text-white/90 leading-relaxed max-w-3xl">
             {entry.summary}
           </p>
           {entry.verdict && (
-            <p className="mt-6 font-sans text-[17px] leading-relaxed text-white/95 max-w-3xl">
-              <strong className="font-semibold text-white">Our verdict:</strong> {entry.verdict}
-            </p>
+            <div className="mt-8 max-w-3xl bg-[#2F5BFF] text-white p-6 md:p-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 mb-2">Our verdict:</p>
+              <p className="font-display font-medium text-[clamp(18px,1.8vw,22px)] leading-[1.35] tracking-[-0.01em]">{entry.verdict}</p>
+            </div>
           )}
         </div>
       </section>
+      <div aria-hidden="true" className="grid grid-cols-4 h-2">
+        <span className="bg-[#2F5BFF]" />
+        <span className="bg-[#FF4A1C]" />
+        <span className="bg-[#FFC22E]" />
+        <span className="bg-[#1FC28B]" />
+      </div>
 
       {/* ── MAIN CONTENT ── */}
       <section className="bg-white py-20">
@@ -268,25 +275,19 @@ export default function HubEntryTemplate({
           <div className="mx-auto max-w-[760px]">
             {/* ── KEY FACTS TABLE ── */}
             {entry.dataPoints && entry.dataPoints.length > 0 && (
-              <div className="mb-14 overflow-x-auto">
-                <h2 className="font-display font-bold text-[20px] text-ink mb-3">Key facts</h2>
-                <table className="w-full text-left font-sans text-[15px]">
-                  <tbody className="divide-y divide-light-grey">
-                    {entry.dataPoints.map((dp, idx) => (
-                      <tr key={idx} className="hover:bg-ivory/50 transition-colors">
-                        <th
-                          scope="row"
-                          className="py-3.5 pr-6 font-semibold text-ink/80 w-1/3 align-top"
-                        >
-                          {dp.label}
-                        </th>
-                        <td className="py-3.5 text-ink align-top">
-                          {dp.value}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="mb-14">
+                <h2 className="font-display font-bold text-[20px] text-ink mb-4">Key facts</h2>
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-ink/15 border border-ink/15">
+                  {entry.dataPoints.map((dp, idx) => (
+                    <div key={idx} className="bg-paper-light p-5">
+                      <dt className="flex items-center gap-3 mb-2">
+                        <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0" style={{ backgroundColor: ["#2F5BFF", "#FF4A1C", "#FFC22E", "#1FC28B"][idx % 4] }} />
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mid-grey">{dp.label}</span>
+                      </dt>
+                      <dd className="font-display font-semibold text-[17px] text-ink leading-snug">{dp.value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             )}
 
@@ -329,14 +330,14 @@ export default function HubEntryTemplate({
             <div
               className="
                 font-sans text-[17px] text-ink leading-[1.7]
-                [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-[26px] [&_h2]:text-ink [&_h2]:leading-[1.25] [&_h2]:mt-12 [&_h2]:mb-4
+                [&_h2]:font-display [&_h2]:font-semibold [&_h2]:text-[28px] [&_h2]:tracking-[-0.03em] [&_h2]:text-ink [&_h2]:leading-[1.15] [&_h2]:mt-14 [&_h2]:mb-4 [&_h2]:pt-6 [&_h2]:border-t [&_h2]:border-ink/15
                 [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-[20px] [&_h3]:text-ink [&_h3]:leading-[1.3] [&_h3]:mt-10 [&_h3]:mb-3
                 [&_p]:mb-6
                 [&_strong]:font-semibold [&_strong]:text-ink
                 [&_a]:text-royal [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-royal-mid
-                [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ul_li]:mb-2
+                [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ul_li]:mb-2 [&_ul_li]:marker:text-[#2F5BFF]
                 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_ol_li]:mb-2
-                [&_blockquote]:pl-6 [&_blockquote]:text-[18px] [&_blockquote]:text-ink/80 [&_blockquote]:my-10
+                [&_blockquote]:bg-paper-light [&_blockquote]:border [&_blockquote]:border-ink/15 [&_blockquote]:border-t-4 [&_blockquote]:border-t-[#2F5BFF] [&_blockquote]:p-6 [&_blockquote]:text-[18px] [&_blockquote]:text-ink [&_blockquote]:my-10 [&_blockquote_p:last-child]:mb-0
                 [&_hr]:border-light-grey [&_hr]:my-10
                 [&_.table-container]:my-8 [&_.table-container]:overflow-x-auto [&_.table-container]:rounded-none [&_.table-container]:border-0 [&_.table-container]:shadow-none [&_.table-container]:bg-transparent
                 [&_table]:w-full [&_table]:border-collapse [&_table]:text-[15px]
@@ -375,19 +376,17 @@ export default function HubEntryTemplate({
                 <h2 className="font-display font-bold text-[22px] text-ink mb-5">
                   Related {hubTitle.toLowerCase()}
                 </h2>
-                <ul className="space-y-3">
-                  {visibleRelated.map((item) => {
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-ink/15 border border-ink/15">
+                  {visibleRelated.map((item, idx) => {
                     const itemHref =
                       hub === "solutions" && (item.industrySlug || entry.industrySlug)
                         ? `/solutions/${item.industrySlug || entry.industrySlug}/${item.slug}`
                         : `/${hub}/${item.slug}`;
                     return (
-                      <li key={item.slug}>
-                        <Link
-                          href={itemHref}
-                          className="font-sans text-[17px] text-royal underline-offset-4 hover:underline"
-                        >
-                          {item.title}
+                      <li key={item.slug} className="bg-paper-light">
+                        <Link href={itemHref} className="group flex flex-col gap-4 h-full p-5">
+                          <span aria-hidden="true" className="h-3 w-3" style={{ backgroundColor: ["#2F5BFF", "#FF4A1C", "#FFC22E", "#1FC28B"][idx % 4] }} />
+                          <span className="font-display font-semibold text-[17px] leading-snug text-ink group-hover:underline underline-offset-4">{item.title}</span>
                         </Link>
                       </li>
                     );
@@ -397,7 +396,7 @@ export default function HubEntryTemplate({
             )}
 
             {/* ── SERVICE CTA BOX ── */}
-            <div className="mt-20 rounded-lg bg-forest p-8 md:p-10 text-white">
+            <div className="mt-20 bg-forest p-8 md:p-10 text-white">
               <h2 className="font-display font-bold text-[26px] text-white mb-3">
                 Want this set up in your business?
               </h2>
