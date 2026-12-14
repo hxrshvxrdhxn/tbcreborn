@@ -23,7 +23,7 @@ install -m 0755 deploy/server/db-push.sh /opt/tbc/db-push.sh
 install -m 0755 deploy/server/backup.sh /opt/tbc/backup.sh
 install -m 0755 deploy/server/health.sh /opt/tbc/health.sh
 install -m 0755 deploy/server/security-scan.sh /opt/tbc/security-scan.sh
-mkdir -p /opt/tbc/logs/caddy && touch /opt/tbc/logs/caddy/access.log
+mkdir -p /opt/tbc/logs/caddy /opt/tbc/apps-caddy && touch /opt/tbc/logs/caddy/access.log
 install -m 0644 deploy/server/fail2ban/tbc-flood.conf /etc/fail2ban/filter.d/tbc-flood.conf
 install -m 0644 deploy/server/fail2ban/tbc-abuse.conf /etc/fail2ban/filter.d/tbc-abuse.conf
 install -m 0644 deploy/server/fail2ban/tbc.local /etc/fail2ban/jail.d/tbc.local

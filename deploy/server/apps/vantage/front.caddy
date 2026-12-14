@@ -1,0 +1,6 @@
+# Vantage (demo portal, no database): one Next.js container on 127.0.0.1:3200.
+vantage.turbobytesconsulting.com {
+	encode zstd gzip
+	header -Server
+	reverse_proxy 127.0.0.1:3200
+}

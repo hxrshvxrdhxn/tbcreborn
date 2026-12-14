@@ -1,0 +1,9 @@
+# Distil: the website's Caddy terminates HTTPS and hands everything to Distil's own Caddy,
+# which sends /api/* and /health to the API and the rest to the web app.
+distil.turbobytesconsulting.com, m.distil.turbobytesconsulting.com {
+	encode zstd gzip
+	request_body {
+		max_size 34MB
+	}
+	reverse_proxy 127.0.0.1:8089
+}

@@ -43,3 +43,8 @@ http://129.121.168.29 {
 turbobytesconsulting.in, www.turbobytesconsulting.in {
 	redir https://turbobytesconsulting.com{uri} permanent
 }
+
+# The other TBC apps on this server (Distil, Vantage, Sunscout). Each app's site block lives in
+# /opt/tbc/apps-caddy/<app>.caddy on the server, copied from apps/<app>/front.caddy when that app is
+# switched on (see apps/README.md). Nothing there yet means only the website is served.
+import /etc/caddy/apps/*.caddy

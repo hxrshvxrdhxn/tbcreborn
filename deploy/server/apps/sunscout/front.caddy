@@ -1,0 +1,7 @@
+# Sunscout: the website's Caddy terminates HTTPS for every Sunscout host and hands the request,
+# with its original host name, to Sunscout's own Caddy on 127.0.0.1:8443 (plain HTTP).
+sunscout.in, www.sunscout.in, api.sunscout.in,
+ornate.sunscout.in, demo.sunscout.in, greenchip.sunscout.in, tn-solar.sunscout.in, raymagic.sunscout.in, roc-energy.sunscout.in,
+help.sunscout.in, help-ornate.sunscout.in, help-tn-solar.sunscout.in, help-greenchip.sunscout.in, help-raymagic.sunscout.in {
+	reverse_proxy 127.0.0.1:8443
+}
