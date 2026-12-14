@@ -140,7 +140,7 @@ export default function EngagementPage() {
           <Reveal>
             <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-white text-[clamp(32px,4.5vw,48px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-5">
-              Structured around outcomes, not hours.
+              Structured around outcomes, not hours
             </h1>
             <p className="font-sans text-[17px] text-white/70 leading-relaxed max-w-2xl">
               We define what success looks like at the outset of every
@@ -156,7 +156,7 @@ export default function EngagementPage() {
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 id="consulting-tiers-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
-                Three ways to engage.
+                Three ways to engage
               </h2>
               <hr className="gold-rule gold-rule--center" />
             </Reveal>
@@ -232,7 +232,7 @@ export default function EngagementPage() {
         <div className="container-tbc">
           <Reveal>
             <h2 id="process-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
-              From first conversation to final outcome.
+              From first conversation to final outcome
             </h2>
             <hr className="gold-rule mb-12" />
           </Reveal>
@@ -269,7 +269,7 @@ export default function EngagementPage() {
         <div className="container-tbc">
           <Reveal>
             <h2 id="engagement-cta-heading" className="font-display font-bold text-[clamp(26px,3.5vw,40px)] text-white leading-[1.2] mb-6 text-balance">
-              Begin with a discovery call.
+              Begin with a discovery call
             </h2>
             <p className="text-body text-white/70 max-w-lg mx-auto mb-10 text-pretty">
               30 minutes. No obligation. We will tell you honestly whether and

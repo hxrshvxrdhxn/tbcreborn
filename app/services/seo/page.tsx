@@ -109,7 +109,7 @@ export default function SeoServicePage() {
           <div className="max-w-3xl">
             <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.1] mb-6 text-balance">
-              Technical and entity-driven search engine optimisation.
+              Technical and entity-driven search engine optimisation
             </h1>
             <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed text-pretty mb-8">
               Technical SEO services that growing businesses rely on to establish sustained organic visibility. We eliminate crawl roadblocks, implement semantic schema graphs, optimize Core Web Vitals, and build topical authority that earns high-intent commercial search traffic.
@@ -132,7 +132,7 @@ export default function SeoServicePage() {
         <div className="container-tbc">
           <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            What our technical SEO consulting covers.
+            What our technical SEO consulting covers
           </h2>
           <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-8">
             We fix the technical and architectural barriers that prevent search engines from understanding and ranking your high-value business pages.
@@ -179,7 +179,7 @@ export default function SeoServicePage() {
         <div className="container-tbc">
           <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            Beyond traditional search rankings.
+            Beyond traditional search rankings
           </h2>
           <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-8">
             SEO provides the foundation. Pair it with answer engine optimisation and generative AI search.
@@ -222,7 +222,7 @@ export default function SeoServicePage() {
         <div className="container-tbc max-w-4xl">
           <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            Questions about our SEO services.
+            Questions about our SEO services
           </h2>
           <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-8">
             Transparent answers regarding technical implementation, timelines, and deliverables.
@@ -249,7 +249,7 @@ export default function SeoServicePage() {
         <div className="container-tbc">
           <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-            Start with an audit of your technical search health.
+            Start with an audit of your technical search health
           </h2>
           <p className="text-body text-white/80 mb-10 text-pretty max-w-2xl mx-auto">
             Book a consultation or run our free visibility check to identify the technical roadblocks limiting your commercial search visibility.

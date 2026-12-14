@@ -227,7 +227,6 @@ export default function ProductLanding({ params }: { params: { product: string }
       <section className="bg-forest overflow-hidden border-b border-light-grey">
         <div className="container-tbc py-s6 md:py-s8 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
           <div>
-            <p className="font-display font-semibold text-[15px] text-[#7FD1A6] mb-3">{p.name} · {p.eyebrow}</p>
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.08] tracking-[-0.5px] mb-6 text-balance">{p.headline}</h1>
             <p className="text-body text-white/80 leading-relaxed max-w-2xl mb-8 text-pretty">{p.lead}</p>
             <div className="flex flex-wrap gap-4">
@@ -305,25 +304,6 @@ export default function ProductLanding({ params }: { params: { product: string }
         <div className="container-tbc">
           <ProductThreeStepFlow steps={p.steps} productName={p.name} />
 
-          {/* Folded remaining steps if any */}
-          {p.steps.length > 3 && (
-            <div className="max-w-2xl mx-auto mt-6">
-              <details className="group [&_summary::-webkit-details-marker]:hidden bg-white p-4 rounded-[8px] border border-light-grey">
-                <summary className="cursor-pointer text-[14px] font-semibold text-[#167A4E] hover:underline flex items-center justify-between select-none">
-                  <span>View all {p.steps.length} operational steps in detail</span>
-                  <span className="group-open:rotate-180 transition-transform">↓</span>
-                </summary>
-                <div className="mt-3 pt-3 border-t border-light-grey space-y-3">
-                  {p.steps.slice(3).map((s, idx) => (
-                    <div key={s.title} className="text-[13px] text-mid-grey">
-                      <span className="font-semibold text-ink">Step {idx + 4}: {s.title} — </span>
-                      <span>{s.body}</span>
-                    </div>
-                  ))}
-                </div>
-              </details>
-            </div>
-          )}
         </div>
       </section>
 
@@ -332,7 +312,7 @@ export default function ProductLanding({ params }: { params: { product: string }
         <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="watch-heading">
           <div className="container-tbc grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-14 items-center">
             <div>
-              <h2 id="watch-heading" className="section-heading text-balance mb-4">See {p.name} in action.</h2>
+              <h2 id="watch-heading" className="section-heading text-balance mb-4">See {p.name} in action</h2>
               <p className="text-[15px] text-mid-grey leading-relaxed mb-6 text-pretty">{video.description}</p>
               <a
                 href="https://www.youtube.com/channel/UCXQy14KS46mSFyu1VzEUqXw"
@@ -354,42 +334,20 @@ export default function ProductLanding({ params }: { params: { product: string }
       {/* ── WHAT IT DOES (CAPABILITIES WITH FOLDED DETAIL) ── */}
       <section id="capabilities" className="bg-ivory py-s7 border-b border-light-grey scroll-mt-24" aria-labelledby="cap-heading">
         <div className="container-tbc">
-          <div className="text-center max-w-2xl mx-auto mb-8">
+          <div className="max-w-5xl mx-auto mb-8">
             <h2 id="cap-heading" className="font-display font-semibold text-[clamp(24px,2.8vw,32px)] text-ink mb-2">
-              Core Capabilities
+              What {p.name} does
             </h2>
-            <p className="text-[15px] text-mid-grey">
-              Engineered features built around real manufacturing, trading, and engineering workflows.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {p.capabilities.slice(0, 6).map((c) => (
-              <div key={c.title} className="bg-white border border-light-grey rounded-[8px] p-5 shadow-sm hover:border-[#167A4E]/50 transition-colors">
-                <h3 className="font-display font-semibold text-[17px] text-ink mb-2">{c.title}</h3>
-                <p className="text-[13px] text-mid-grey leading-relaxed">{c.body}</p>
+          <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 max-w-5xl mx-auto">
+            {p.capabilities.map((c) => (
+              <div key={c.title} className="border-t border-light-grey pt-4">
+                <dt className="font-display font-semibold text-[17px] text-ink mb-1">{c.title}</dt>
+                <dd className="text-[15px] text-mid-grey leading-relaxed">{c.body}</dd>
               </div>
             ))}
-          </div>
-
-          {p.capabilities.length > 6 && (
-            <div className="max-w-xl mx-auto mt-6">
-              <details className="group [&_summary::-webkit-details-marker]:hidden bg-white p-4 rounded-[8px] border border-light-grey">
-                <summary className="cursor-pointer text-[14px] font-semibold text-[#167A4E] hover:underline flex items-center justify-between select-none">
-                  <span>View all {p.capabilities.length} capabilities</span>
-                  <span className="group-open:rotate-180 transition-transform">↓</span>
-                </summary>
-                <div className="mt-3 pt-3 border-t border-light-grey grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {p.capabilities.slice(6).map((c) => (
-                    <div key={c.title} className="text-[13px] text-mid-grey">
-                      <span className="font-semibold text-ink block mb-0.5">{c.title}</span>
-                      <span>{c.body}</span>
-                    </div>
-                  ))}
-                </div>
-              </details>
-            </div>
-          )}
+          </dl>
         </div>
       </section>
 
@@ -399,9 +357,8 @@ export default function ProductLanding({ params }: { params: { product: string }
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
               <h2 id="principles-heading" className="font-display font-bold text-[clamp(24px,3vw,34px)] text-white mb-1">
-                Architecture & Operating Principles
+                How it handles your data
               </h2>
-              <p className="text-white/70 text-[15px]">Zero hallucination risks, verified data sources, and client IP ownership.</p>
             </div>
           </div>
 
@@ -464,7 +421,7 @@ export default function ProductLanding({ params }: { params: { product: string }
         <div className="container-tbc max-w-3xl">
           <div className="text-center mb-8">
             <h2 id="faq-heading" className="font-display font-semibold text-[clamp(24px,2.8vw,32px)] text-ink mb-2">
-              Frequently Asked Questions
+              Frequently asked questions
             </h2>
           </div>
           <div className="space-y-3">
@@ -488,7 +445,7 @@ export default function ProductLanding({ params }: { params: { product: string }
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="font-display font-semibold text-[22px] text-ink mb-2">
-              Related Consulting & Engineering Advisory
+              Related consulting and engineering advice
             </h2>
             <p className="text-[14px] text-mid-grey">
               Need custom integrations, proprietary adaptations, or hands-on implementation? Our engineering team works directly with yours.
@@ -502,7 +459,7 @@ export default function ProductLanding({ params }: { params: { product: string }
                 className="p-5 bg-white rounded-[8px] border border-light-grey hover:border-[#167A4E] hover:shadow-sm transition-all group block"
               >
                 <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] transition-colors block mb-1">
-                  {s.title} →
+                  {s.title}
                 </span>
                 <p className="text-[13px] text-mid-grey leading-relaxed">
                   {s.blurb}
@@ -514,7 +471,7 @@ export default function ProductLanding({ params }: { params: { product: string }
               className="p-5 bg-white rounded-[8px] border border-light-grey hover:border-[#167A4E] hover:shadow-sm transition-all group block"
             >
               <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] transition-colors block mb-1">
-                Turbo Bytes Consulting Overview →
+                Turbo Bytes Consulting overview
               </span>
               <p className="text-[13px] text-mid-grey leading-relaxed">
                 Learn about our process-first approach, leadership, and full range of capabilities.

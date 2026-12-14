@@ -181,7 +181,7 @@ export default function AITrainingPage() {
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 id="curriculum-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
-                A curriculum built around your tools, your team, and your goals.
+                A curriculum built around your tools, your team, and your goals
               </h2>
               <hr className="gold-rule gold-rule--center" />
             </Reveal>
@@ -214,7 +214,7 @@ export default function AITrainingPage() {
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 id="delivery-formats-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
-                Training delivered the way your organisation works.
+                Training delivered the way your organisation works
               </h2>
               <hr className="gold-rule gold-rule--center" />
             </Reveal>
@@ -249,7 +249,7 @@ export default function AITrainingPage() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gold"></div>
               
               <h2 id="action-plan-heading" className="font-display font-bold text-[clamp(26px,3vw,32px)] text-ink mb-5 leading-[1.2] text-balance">
-                Every programme concludes with an AI Action Plan.
+                Every programme concludes with an AI Action Plan
               </h2>
               <p className="text-body text-mid-grey mb-8 text-pretty">
                 Every programme we deliver concludes with an organisation-specific

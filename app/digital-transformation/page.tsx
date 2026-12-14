@@ -102,7 +102,7 @@ export default function DigitalTransformationPage() {
 
           <div className="max-w-3xl">
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.1] mb-6 text-balance">
-              Digital transformation: from diagnostic to running systems and trained teams.
+              Digital transformation: from diagnostic to running systems and trained teams
             </h1>
             <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed text-pretty mb-8">
               We do not write advisory slide decks and walk away. We work with every team, from the MD to the interns, understand the challenges each faces, engineer software and models in-house around how your business works, reduce outside dependencies, and run systems in production.
@@ -288,7 +288,7 @@ export default function DigitalTransformationPage() {
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-            Talk to our partners about modernising your operations.
+            Talk to our partners about modernising your operations
           </h2>
           <p className="text-body text-white/80 mb-10 text-pretty max-w-2xl mx-auto">
             Book a 30-minute scoping call. We will review your current systems, calculate where manual processes cost the most, and outline a realistic transformation path.

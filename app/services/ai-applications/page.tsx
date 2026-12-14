@@ -136,7 +136,7 @@ export default function ServicePage() {
                 <Reveal delay={0}>
                   <div className="bg-white border border-light-grey rounded p-6 shadow-card hover:shadow-card-hover transition-all duration-300 h-full">
                     <span className="font-display font-bold text-[13px] text-gold tracking-widest mb-3 block">01</span>
-                    <h3 className="font-display font-bold text-[18px] text-ink leading-snug mb-3">Knowledge is locked in documents and people.</h3>
+                    <h3 className="font-display font-bold text-[18px] text-ink leading-snug mb-3">Knowledge is locked in documents and people</h3>
                     <p className="text-body text-mid-grey">Staff and customers ask questions whose answers already exist somewhere, and wait.</p>
                   </div>
                 </Reveal>
@@ -144,7 +144,7 @@ export default function ServicePage() {
                 <Reveal delay={0.1}>
                   <div className="bg-white border border-light-grey rounded p-6 shadow-card hover:shadow-card-hover transition-all duration-300 h-full">
                     <span className="font-display font-bold text-[13px] text-gold tracking-widest mb-3 block">02</span>
-                    <h3 className="font-display font-bold text-[18px] text-ink leading-snug mb-3">Paperwork is still typed by hand.</h3>
+                    <h3 className="font-display font-bold text-[18px] text-ink leading-snug mb-3">Paperwork is still typed by hand</h3>
                     <p className="text-body text-mid-grey">Invoices, purchase orders and forms are read and re-keyed by staff.</p>
                   </div>
                 </Reveal>
@@ -152,7 +152,7 @@ export default function ServicePage() {
                 <Reveal delay={0.2}>
                   <div className="bg-white border border-light-grey rounded p-6 shadow-card hover:shadow-card-hover transition-all duration-300 h-full">
                     <span className="font-display font-bold text-[13px] text-gold tracking-widest mb-3 block">03</span>
-                    <h3 className="font-display font-bold text-[18px] text-ink leading-snug mb-3">Pilots that never reach production.</h3>
+                    <h3 className="font-display font-bold text-[18px] text-ink leading-snug mb-3">Pilots that never reach production</h3>
                     <p className="text-body text-mid-grey">A demo impresses, then accuracy, security and integration problems stall it.</p>
                   </div>
                 </Reveal>
@@ -160,7 +160,7 @@ export default function ServicePage() {
                 <Reveal delay={0.30000000000000004}>
                   <div className="bg-white border border-light-grey rounded p-6 shadow-card hover:shadow-card-hover transition-all duration-300 h-full">
                     <span className="font-display font-bold text-[13px] text-gold tracking-widest mb-3 block">04</span>
-                    <h3 className="font-display font-bold text-[18px] text-ink leading-snug mb-3">Worries about data leaving the company.</h3>
+                    <h3 className="font-display font-bold text-[18px] text-ink leading-snug mb-3">Worries about data leaving the company</h3>
                     <p className="text-body text-mid-grey">Client and financial data cannot simply be pasted into public tools.</p>
                   </div>
                 </Reveal>

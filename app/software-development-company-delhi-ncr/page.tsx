@@ -117,21 +117,21 @@ export default function LocationPage() {
             
               <Reveal delay={0}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Consulting and engineering in one team.</h3>
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Consulting and engineering in one team</h3>
                   <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Most software projects fail on process, not code. Our team combines management consulting experience from firms such as Accenture with product engineering, so we fix the process before we automate it." }} />
                 </article>
               </Reveal>
             
               <Reveal delay={0.1}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Coverage.</h3>
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Coverage</h3>
                   <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Delhi (professional services, trading and distribution)<br/>Noida and Greater Noida (manufacturing, technology, education)<br/>Gurugram (services and corporate offices)<br/>Ghaziabad and Faridabad (manufacturing and engineering)" }} />
                 </article>
               </Reveal>
             
               <Reveal delay={0.2}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Services.</h3>
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Services</h3>
                   <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "<Link href=\"/services/custom-software-development\" className=\"text-gold hover:underline\">Custom software</Link><br/><Link href=\"/services/custom-software-development\" className=\"text-gold hover:underline\">Web & mobile systems</Link><br/><Link href=\"/services/ai-applications\" className=\"text-gold hover:underline\">AI applications</Link><br/><Link href=\"/services/business-automation\" className=\"text-gold hover:underline\">Business automation</Link><br/><Link href=\"/digital-transformation\" className=\"text-gold hover:underline\">Digital transformation</Link>" }} />
                 </article>
               </Reveal>

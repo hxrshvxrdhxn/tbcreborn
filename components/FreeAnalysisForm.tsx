@@ -52,7 +52,7 @@ export default function FreeAnalysisForm() {
             <Reveal>
               <hr className="gold-rule mb-6" />
               <h2 className="font-display font-bold text-[clamp(28px,3vw,40px)] text-ink leading-[1.1] mb-6 text-balance">
-                Get a custom business analysis delivered to your office.
+                Get a custom business analysis delivered to your office
               </h2>
               <p className="text-body text-mid-grey leading-relaxed mb-6 text-pretty">
                 Wondering where AI can actually reduce costs or drive revenue in your specific operations? 

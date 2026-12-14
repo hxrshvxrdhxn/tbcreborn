@@ -52,7 +52,7 @@ export default function DemoRequestForm() {
   if (status === "sent") {
     return (
       <div className="bg-white border border-light-grey rounded-[8px] p-8 text-center">
-        <h3 className="font-display font-bold text-[24px] text-ink mb-2">Request received.</h3>
+        <h3 className="font-display font-bold text-[24px] text-ink mb-2">Request received</h3>
         <p className="text-mid-grey leading-relaxed max-w-md mx-auto">
           We will call you within one working day to agree the questions and the sample data, then book a time to show you the
           working demo.

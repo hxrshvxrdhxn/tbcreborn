@@ -117,21 +117,21 @@ export default function LocationPage() {
             
               <Reveal delay={0}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Why work with a local team.</h3>
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Why work with a local team</h3>
                   <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Some decisions are best made in a room: process mapping, workshops with your managers, and go-live days on the shop floor. Being in Greater Noida means we can be with your team in person when it matters, and online the rest of the time." }} />
                 </article>
               </Reveal>
             
               <Reveal delay={0.1}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Who we work with here.</h3>
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Who we work with here</h3>
                   <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Manufacturers and engineering firms in the Ecotech and Udyog Vihar areas, distributors and logistics operators along the Eastern Peripheral and Yamuna Expressway corridors, and education institutes in Knowledge Park." }} />
                 </article>
               </Reveal>
             
               <Reveal delay={0.2}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">What we build.</h3>
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">What we build</h3>
                   <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "<Link href=\"/services/custom-software-development\" className=\"text-gold hover:underline\">Custom software</Link>, <Link href=\"/services/ai-applications\" className=\"text-gold hover:underline\">AI applications</Link>, <Link href=\"/services/business-automation\" className=\"text-gold hover:underline\">business automation</Link> and <Link href=\"/digital-transformation\" className=\"text-gold hover:underline\">digital transformation</Link>." }} />
                 </article>
               </Reveal>

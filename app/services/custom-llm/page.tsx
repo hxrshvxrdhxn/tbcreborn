@@ -4,7 +4,6 @@ import ServiceFooter from "@/components/ServiceFooter";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import SectionInk from "@/components/SectionInk";
 import CallProcess from "@/components/CallProcess";
-import LlmFlowDiagram from "@/components/LlmFlowDiagram";
 
 const TITLE = "Company Brain: Private AI Model Training on Your Company Data | Turbo Bytes Consulting";
 const DESCRIPTION =
@@ -241,42 +240,65 @@ export default function CustomLLMPage() {
 
       {/* Hero */}
       <section className="relative bg-forest overflow-hidden border-b border-light-grey">
-        <div className="container-tbc py-s6 md:py-s7 relative z-10">
-          <hr className="gold-rule mb-6" />
-          <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
-            Your company brain, trained on your own data.
-          </h1>
-          <p className="text-[18px] text-white/80 leading-relaxed max-w-3xl mb-8 text-pretty">
-            We train a private AI model on your documents, records and operating history and deploy it on your premises.
-            It becomes the brain behind your decisions, forecasts, reporting and automated processes. You own all of it.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 mb-8">
-            <Link href="/book-consultation" prefetch={false} className="btn-gold min-h-[48px] px-8 text-[16px]">
-              Book a consultation
-            </Link>
-            <Link href="#pilot" prefetch={false} className="btn-ghost-white min-h-[48px]">
-              See the pilot scope
-            </Link>
+        <div className="container-tbc py-s6 md:py-s7 relative z-10 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
+          <div>
+            <hr className="gold-rule mb-6" />
+            <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] mb-6 text-balance">
+              Your company brain, trained on your own data
+            </h1>
+            <p className="text-[18px] text-white/80 leading-relaxed max-w-2xl mb-8 text-pretty">
+              We train a private AI model on your documents, records and operating history and deploy it on your premises.
+              It becomes the brain behind your decisions, forecasts, reporting and automated processes. You own all of it.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link href="/book-consultation" prefetch={false} className="btn-gold min-h-[48px] px-8 text-[16px]">
+                Book a consultation
+              </Link>
+              <Link href="#pilot" prefetch={false} className="btn-ghost-white min-h-[48px]">
+                See the pilot scope
+              </Link>
+            </div>
           </div>
-          <ul className="flex flex-wrap gap-3 text-[13px] text-white">
-            {["Deployed on your premises", "Never trains external models", "Every answer cites its source", "Fully owned by you"].map((t) => (
-              <li key={t} className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5">{t}</li>
-            ))}
-          </ul>
+
+          {/* What using it looks like: one question, one answer, the source underneath. Illustrative, sample data. */}
+          <figure className="bg-white rounded-[10px] p-5 md:p-6 text-ink shadow-lg">
+            <figcaption className="text-[12px] font-semibold uppercase tracking-wide text-mid-grey mb-4">
+              Example, on sample data
+            </figcaption>
+            <p className="text-[13px] font-semibold text-mid-grey mb-1">Sales engineer asks</p>
+            <p className="font-display font-semibold text-[16px] leading-snug mb-4">
+              Which gasket material did we approve for the high-temperature valves we quoted last year?
+            </p>
+            <p className="text-[13px] font-semibold text-mid-grey mb-1">Company brain answers</p>
+            <p className="text-[15px] leading-relaxed mb-4">
+              Graphite with a stainless steel insert. The design team switched from PTFE after the pressure test failed at the higher temperature.
+            </p>
+            <p className="text-[13px] text-mid-grey border-t border-light-grey pt-3">
+              Source: Design review notes, page 4, and test report attached to the same job
+            </p>
+          </figure>
         </div>
       </section>
 
-      {/* Diagram */}
-      <section className="bg-white py-s6 md:py-s7 border-b border-light-grey">
+      {/* Pilot */}
+      <section id="pilot" className="bg-white py-s6 md:py-s7 border-b border-light-grey scroll-mt-24">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">How it fits together.</h2>
-            <p className="text-body text-mid-grey text-pretty">
-              Not a chatbot with your logo on it: a model that has learned how your company operates, governed by your rules and connected to your processes.
+            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">What a first pilot includes</h2>
+            <p className="text-[16px] text-mid-grey leading-relaxed">
+              Every engagement starts with one function and one measurable outcome, delivered in six to eight weeks at a fixed price
+              agreed after a scoping call. You keep everything we build.
             </p>
           </div>
-          <LlmFlowDiagram />
+          <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 max-w-5xl">
+            {pilot.map((p) => (
+              <div key={p.title} className="border-t border-light-grey pt-4">
+                <dt className="font-display font-semibold text-[17px] text-ink mb-1">{p.title}</dt>
+                <dd className="text-[15px] text-mid-grey leading-relaxed">{p.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -285,7 +307,7 @@ export default function CustomLLMPage() {
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">The problems it addresses.</h2>
+            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">The problems it addresses</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {problems.map((p) => (
@@ -304,7 +326,7 @@ export default function CustomLLMPage() {
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              Applications that run on the brain.
+              Applications that run on the brain
             </h2>
             <p className="text-body text-mid-grey text-pretty">
               Once the brain is in place, processes can be automated and pre-built applications deployed in weeks. Each of these is already in production.
@@ -336,7 +358,7 @@ export default function CustomLLMPage() {
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">What a full deployment includes.</h2>
+            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">What a full deployment includes</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {includedFeatures.map((feat) => (
@@ -359,35 +381,12 @@ export default function CustomLLMPage() {
         </div>
       </section>
 
-      {/* Pilot */}
-      <section id="pilot" className="bg-white py-s6 md:py-s7 border-b border-light-grey scroll-mt-24">
-        <div className="container-tbc">
-          <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">The company brain pilot.</h2>
-            <p className="text-[16px] text-mid-grey leading-relaxed">
-              Every engagement starts with one function and one measurable outcome, delivered in six to eight weeks at a fixed price
-              agreed after a scoping call. You keep everything we build.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {pilot.map((p, i) => (
-              <div key={p.title} className="bg-ivory border border-light-grey rounded-[8px] p-6">
-                <p className="text-[13px] font-semibold text-royal mb-2">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="font-display font-bold text-[17px] text-ink leading-snug mb-2">{p.title}</h3>
-                <p className="text-[14px] text-mid-grey leading-relaxed">{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* How we work */}
       <section className="bg-white py-s6 md:py-s7 border-b border-light-grey">
         <div className="container-tbc">
           <div className="max-w-2xl mb-s5">
             <hr className="gold-rule mb-4" />
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">How we work.</h2>
+            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">How we work</h2>
             <p className="text-body text-mid-grey text-pretty">We begin with one function, prove the outcome, then extend across the business.</p>
           </div>
           <ProcessTimeline steps={timelineSteps} />
@@ -400,7 +399,7 @@ export default function CustomLLMPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
               <hr className="gold-rule mb-6" />
-              <h2 className="font-display font-bold text-[clamp(26px,3.5vw,38px)] text-white leading-[1.15] mb-4 text-balance">Why private matters.</h2>
+              <h2 className="font-display font-bold text-[clamp(26px,3.5vw,38px)] text-white leading-[1.15] mb-4 text-balance">Why private matters</h2>
               <p className="text-body text-white/75 leading-relaxed text-pretty">
                 The alternative is sending procedures, customer data and pricing to a third-party cloud. For many organisations that is unacceptable, and it never creates an advantage of your own.
               </p>
@@ -422,7 +421,7 @@ export default function CustomLLMPage() {
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
             <hr className="gold-rule mb-4" />
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">Who it is for.</h2>
+            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">Who it is for</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {targetAudience.map((a) => (
@@ -441,7 +440,7 @@ export default function CustomLLMPage() {
         <div className="container-tbc max-w-4xl">
           <div className="mb-8">
             <hr className="gold-rule mb-4" />
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2]">Frequently asked questions.</h2>
+            <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2]">Frequently asked questions</h2>
           </div>
           <div className="space-y-3">
             {faqs.map((f) => (
@@ -464,7 +463,7 @@ export default function CustomLLMPage() {
         <div className="container-tbc">
           <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(26px,3.5vw,40px)] text-white leading-[1.2] max-w-3xl mx-auto mb-5 text-balance">
-            See what a company brain could do for your business.
+            See what a company brain could do for your business
           </h2>
           <p className="max-w-2xl mx-auto text-white/75 text-body mb-8 text-pretty">
             Book a 30-minute consultation. We will review where your organisation&apos;s knowledge sits, what a pilot would cover and

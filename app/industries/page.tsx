@@ -20,7 +20,7 @@ export default function IndustriesIndex() {
         <div className="container-tbc max-w-3xl">
           <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] mb-6 text-balance">
-            A private AI for your kind of business.
+            A private AI for your kind of business
           </h1>
           <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed text-pretty">
             Pick your industry to see the processes we fix and the questions your team could ask an AI trained on your own records.

@@ -214,6 +214,16 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                window.dispatchEvent(new Event("tbc:open-assistant"));
+              }}
+              className="font-display font-medium text-sm py-3 border-b border-white/10 text-left text-white hover:text-gold transition-colors"
+            >
+              Ask us a question
+            </button>
             <Link
               href="/book-consultation"
               prefetch={false}

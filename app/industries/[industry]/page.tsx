@@ -87,7 +87,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
       <section id="processes" className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="processes-heading">
         <div className="container-tbc">
           <Reveal>
-            <h2 id="processes-heading" className="section-heading text-balance mb-4">The processes we fix most often.</h2>
+            <h2 id="processes-heading" className="section-heading text-balance mb-4">The processes we fix most often</h2>
             <p className="text-body text-mid-grey max-w-2xl mb-10">Each one starts the same way: what it looks like today, and what it looks like once it runs in software. Not sure which costs you most? <Link href="/process-cost-calculator" className="text-royal underline underline-offset-2">Work out what one process costs a year</Link>.</p>
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -114,7 +114,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
         <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="brain-heading">
           <div className="container-tbc">
             <Reveal>
-              <h2 id="brain-heading" className="section-heading text-balance mb-4">Questions your team could ask its own AI.</h2>
+              <h2 id="brain-heading" className="section-heading text-balance mb-4">Questions your team could ask its own AI</h2>
               <p className="text-body text-mid-grey max-w-2xl mb-10">
                 We train a private AI model on your own records and run it on a server you control. Your team asks in plain
                 language and gets the answer in seconds, with the record it came from.
@@ -143,7 +143,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
       <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="how-heading">
         <div className="container-tbc">
           <Reveal>
-            <h2 id="how-heading" className="section-heading text-balance mb-10">How a project runs.</h2>
+            <h2 id="how-heading" className="section-heading text-balance mb-10">How a project runs</h2>
           </Reveal>
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -164,7 +164,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
       <section className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="faq-heading">
         <div className="container-tbc max-w-3xl">
           <Reveal>
-            <h2 id="faq-heading" className="section-heading text-balance mb-8">Questions MDs ask us.</h2>
+            <h2 id="faq-heading" className="section-heading text-balance mb-8">Questions MDs ask us</h2>
           </Reveal>
           <div className="space-y-3">
             {ind.faqs.map((f) => (

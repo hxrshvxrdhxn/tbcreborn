@@ -29,7 +29,7 @@ const productLinks = [
   { href: "/products/assay", label: "Assay QA & COAs" },
   { href: "/products/steward", label: "Steward equipment AMC" },
   { href: "/products/vantage", label: "Vantage document AI" },
-  { href: "/products", label: "All 10 products" },
+  { href: "/products", label: "All products" },
 ];
 
 const companyLinks = [

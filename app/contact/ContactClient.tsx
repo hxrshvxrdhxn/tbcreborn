@@ -105,19 +105,18 @@ export default function ContactClient() {
   return (
     <>
       {/* ── HERO ── */}
-      <section className="bg-forest py-s7 relative overflow-hidden min-h-[350px] flex items-center border-b border-light-grey">
+      <section className="bg-forest py-s5 md:py-s6 relative overflow-hidden border-b border-light-grey">
         <div className="container-tbc relative z-10">
           <Reveal>
-            <hr className="gold-rule mb-6" />
-            <h1 className="font-display font-bold text-white text-[clamp(32px,4.5vw,48px)] leading-[1.15] tracking-[-0.5px] max-w-2xl">
-              Let&rsquo;s talk.
+            <h1 className="font-display font-bold text-white text-[clamp(28px,4vw,40px)] leading-[1.15] tracking-[-0.5px] max-w-2xl">
+              Tell us what you need
             </h1>
           </Reveal>
         </div>
       </section>
 
       {/* ── MAIN ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey">
         <div className="container-tbc">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Left: Contact details */}
@@ -125,7 +124,7 @@ export default function ContactClient() {
               <Reveal>
                 <hr className="gold-rule mb-6" />
                 <h2 className="font-display font-bold text-[26px] text-ink leading-[1.25] mb-8">
-                  We respond within one business day.
+                  We respond within one business day
                 </h2>
 
                 <ul className="space-y-6 flex-1 flex flex-col">
@@ -206,7 +205,7 @@ export default function ContactClient() {
               <Reveal delay={0.20}>
                 <hr className="gold-rule mb-6" />
                 <h2 className="font-display font-bold text-[26px] text-ink leading-[1.25] mb-8">
-                  Tell us about your organisation.
+                  Tell us about your organisation
                 </h2>
 
                 {formState === "success" ? (
@@ -228,7 +227,7 @@ export default function ContactClient() {
                       </svg>
                     </div>
                     <h3 className="font-display font-bold text-[20px] text-ink mb-2">
-                      Message sent.
+                      Message sent
                     </h3>
                     <p className="font-sans text-[15px] text-mid-grey mb-6">
                       Thank you. We will be in touch within one business day.

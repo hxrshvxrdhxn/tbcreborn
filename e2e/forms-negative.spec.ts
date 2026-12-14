@@ -12,7 +12,7 @@ test.describe('Forms - Negative Testing (Security & Validation)', () => {
     // Check that error messages appeared and no success message displayed
     const alerts = page.locator('[role="alert"]');
     await expect(alerts.first()).toBeVisible();
-    await expect(page.locator('text=Message sent.')).not.toBeVisible();
+    await expect(page.locator('text=Message sent')).not.toBeVisible();
   });
 
   test('Contact Form: Invalid email address is rejected', async ({ page }) => {
@@ -29,7 +29,7 @@ test.describe('Forms - Negative Testing (Security & Validation)', () => {
     // Should show error for email field
     const emailAlert = page.locator('[role="alert"]').filter({ hasText: /valid email/i });
     await expect(emailAlert).toBeVisible();
-    await expect(page.locator('text=Message sent.')).not.toBeVisible();
+    await expect(page.locator('text=Message sent')).not.toBeVisible();
   });
 
   test('Contact Form: Script tags are safely handled and never executed', async ({ page }) => {

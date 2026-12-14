@@ -19,120 +19,6 @@ export const metadata: Metadata = {
   openGraph: { title: "Products", description: DESC, url: `${SITE}/products`, images: [{ url: "/img/og-default.png", width: 1200, height: 630 }] },
 };
 
-const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-
-const ICONS: Record<string, JSX.Element> = {
-  slate: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      {[30, 55, 80, 105].map((r, i) => <circle key={r} cx="120" cy="120" r={r} {...stroke} opacity={1 - i * 0.18} />)}
-      <circle cx="120" cy="120" r="6" fill="currentColor" />
-      <path d="M120 120 L190 78" {...stroke} />
-      <circle cx="171" cy="89" r="6" {...stroke} fill="#0C3D2A" />
-    </svg>
-  ),
-  distil: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      {[0, 1, 2, 3].map((i) => <rect key={i} x="40" y={150 - i * 34} width="160" height="22" rx="2" {...stroke} opacity={i === 3 ? 1 : 0.6} />)}
-      <path d="M100 38 L114 52 L142 24" {...stroke} strokeWidth={4} />
-    </svg>
-  ),
-  vantage: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      <rect x="40" y="30" width="110" height="160" rx="3" {...stroke} opacity={0.7} />
-      {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M58 ${58 + i * 24} H${i === 4 ? 100 : 132}`} {...stroke} opacity={0.45} />)}
-      <circle cx="150" cy="140" r="34" {...stroke} strokeWidth={3} />
-      <path d="M175 165 L205 195" {...stroke} strokeWidth={5} />
-    </svg>
-  ),
-  meridian: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      {Array.from({ length: 6 }).map((_, i) => {
-        const a = -Math.PI / 2 + (i * Math.PI) / 3;
-        const b = -Math.PI / 2 + ((i + 1) * Math.PI) / 3;
-        const p = (t: number) => [120 + 90 * Math.cos(t), 120 + 90 * Math.sin(t)];
-        const [x1, y1] = p(a), [x2, y2] = p(b);
-        return (
-          <g key={i}>
-            <path d={`M${x1} ${y1} L${x2} ${y2}`} {...stroke} opacity={0.55} />
-            <path d={`M120 120 L${x1} ${y1}`} {...stroke} opacity={0.35} />
-            <circle cx={x1} cy={y1} r="10" {...stroke} fill="#0C3D2A" />
-          </g>
-        );
-      })}
-      <circle cx="120" cy="120" r="14" {...stroke} fill="#1F8A5B" />
-    </svg>
-  ),
-  sunscout: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      <circle cx="176" cy="62" r="20" {...stroke} />
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const a = (i * Math.PI) / 4;
-        return <path key={i} d={`M${176 + 28 * Math.cos(a)} ${62 + 28 * Math.sin(a)} L${176 + 38 * Math.cos(a)} ${62 + 38 * Math.sin(a)}`} {...stroke} opacity={0.6} />;
-      })}
-      {[[34, 120, 60, 40], [104, 110, 54, 50], [40, 172, 80, 34], [132, 172, 70, 40]].map(([x, y, w, h], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} rx="2" {...stroke} fill={i === 1 ? "#1F8A5B" : "none"} opacity={i === 1 ? 1 : 0.6} />
-      ))}
-      <path d="M24 100 L170 96 L214 214 L24 214 Z" {...stroke} strokeDasharray="6 6" opacity={0.8} />
-    </svg>
-  ),
-  cadence: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      {[0, 1, 2, 3].map((i) => <rect key={i} x="30 + i * 48" y="70" width="36" height="100" rx="3" {...stroke} opacity={0.55} />)}
-      <rect x="36" y="82" width="24" height="18" rx="2" {...stroke} fill="#1F8A5B" />
-      <rect x="84" y="112" width="24" height="18" rx="2" {...stroke} />
-      <rect x="132" y="82" width="24" height="18" rx="2" {...stroke} />
-      <path d="M30 196 H210" {...stroke} />
-      <path d="M190 186 L210 196 L190 206" {...stroke} />
-    </svg>
-  ),
-  assay: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      <path d="M96 36 V100 L56 186 a14 14 0 0 0 13 20 H171 a14 14 0 0 0 13 -20 L144 100 V36" {...stroke} />
-      <path d="M86 36 H154" {...stroke} />
-      <path d="M72 160 H168" {...stroke} opacity={0.5} />
-      <path d="M100 182 L114 196 L142 168" {...stroke} strokeWidth={4} />
-    </svg>
-  ),
-  steward: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      <circle cx="120" cy="120" r="34" {...stroke} />
-      {Array.from({ length: 8 }).map((_, i) => {
-        const a = (i * Math.PI) / 4;
-        return <path key={i} d={`M${120 + 34 * Math.cos(a)} ${120 + 34 * Math.sin(a)} L${120 + 50 * Math.cos(a)} ${120 + 50 * Math.sin(a)}`} {...stroke} strokeWidth={6} />;
-      })}
-      <circle cx="120" cy="120" r="12" {...stroke} fill="#1F8A5B" />
-      <circle cx="120" cy="120" r="86" {...stroke} strokeDasharray="6 8" opacity={0.6} />
-    </svg>
-  ),
-  compass: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      <circle cx="120" cy="120" r="84" {...stroke} />
-      <circle cx="120" cy="120" r="64" {...stroke} opacity={0.4} />
-      <path d="M120 60 L136 120 L120 180 L104 120 Z" {...stroke} />
-      <path d="M120 60 L136 120 L104 120 Z" {...stroke} fill="#1F8A5B" />
-    </svg>
-  ),
-  relay: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      <circle cx="120" cy="120" r="22" {...stroke} fill="#1F8A5B" />
-      {[[50, 60], [190, 60], [40, 150], [200, 150], [120, 205]].map(([x, y], i) => (
-        <g key={i}>
-          <path d={`M120 120 L${x} ${y}`} {...stroke} opacity={0.5} />
-          <rect x={x - 14} y={y - 14} width="28" height="28" rx="3" {...stroke} fill="#0C3D2A" />
-        </g>
-      ))}
-    </svg>
-  ),
-  rapport: (
-    <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
-      <rect x="34" y="50" width="120" height="78" rx="10" {...stroke} />
-      <path d="M60 128 L54 150 L82 128" {...stroke} />
-      <rect x="96" y="110" width="110" height="70" rx="10" {...stroke} fill="#0C3D2A" />
-      <path d="M128 145 L142 159 L172 129" {...stroke} strokeWidth={4} />
-    </svg>
-  ),
-};
-
 const PRODUCTS = [
   {
     id: "slate",
@@ -268,6 +154,41 @@ const PRODUCTS = [
   },
 ];
 
+// Plain-language table for the top of the page: which tool covers which stage, and who uses it.
+const STAGES = [
+  {
+    name: "Enquiry and proposals",
+    rows: [
+      { id: "rapport", name: "Rapport", does: "One inbox for every enquiry, with an owner, a response clock and a next step.", who: "Sales and front-office teams" },
+      { id: "sunscout", name: "Sunscout", does: "Finds industrial rooftops, sizes them in kWp and ranks them by likely savings.", who: "Rooftop solar sales teams" },
+      { id: "distil", name: "Distil", does: "Builds techno-commercial proposals from your approved sections and rates.", who: "Bid and proposal teams in engineering and manufacturing" },
+    ],
+  },
+  {
+    name: "Orders, production and quality",
+    rows: [
+      { id: "cadence", name: "Cadence", does: "Tracks every order from PO to dispatch, with an owner and a date for each stage.", who: "Order and production managers" },
+      { id: "assay", name: "Assay", does: "Keeps batch records and QC results, and generates certificates of analysis from them.", who: "QC teams in food, chemical and nutraceutical plants" },
+      { id: "vantage", name: "Vantage", does: "Answers questions from your catalogues and manuals, with the page each answer came from.", who: "Engineers, sales and service staff" },
+    ],
+  },
+  {
+    name: "Dealers, service and projects",
+    rows: [
+      { id: "relay", name: "Relay", does: "Lets dealers order on their phone, with schemes and credit applied by rule.", who: "Dealers, distributors and the sales office" },
+      { id: "steward", name: "Steward", does: "Keeps one record per installed machine, with contracts, visits, renewals and spares.", who: "Service and AMC teams" },
+      { id: "compass", name: "Compass", does: "Shows each project's progress, timesheets and fee against budget on one screen.", who: "Consultancies and design firms" },
+    ],
+  },
+  {
+    name: "Across the business",
+    rows: [
+      { id: "meridian", name: "Meridian", does: "Connects the handoffs between departments so everyone sees where work is waiting.", who: "Operations heads and department leads" },
+      { id: "slate", name: "Slate", does: "Gives leadership an early view of what needs attention, from how work moves.", who: "Founders and leadership teams" },
+    ],
+  },
+];
+
 export default function ProductsPage() {
   const videos = liveVideos();
   const toolsShort = getVideoById("2Jdxao-PJuE");
@@ -310,59 +231,51 @@ export default function ProductsPage() {
       <section className="bg-forest py-s7 border-b border-light-grey">
         <div className="container-tbc">
           <h1 className="font-display font-semibold text-[clamp(34px,5vw,56px)] text-white leading-[1.05] tracking-[-0.02em] max-w-3xl mb-6 text-balance">
-            Applications that run on your company brain.
+            Applications that run on your company brain
           </h1>
-          <p className="text-[19px] text-white/80 leading-relaxed max-w-2xl text-pretty mb-8">
-            Ready-made applications that run on your company brain. Each began as a real operational problem inside a growing business, and each can run on its own or share one private model of your company.
+          <p className="text-[19px] text-white/80 leading-relaxed max-w-2xl text-pretty">
+            Each tool handles one stage of your work, from enquiry to after-sales, and they share the same company data.
           </p>
-          <nav aria-label="Products" className="flex flex-wrap gap-2.5">
-            {PRODUCTS.map((p) => (
-              <a
-                key={p.id}
-                href={`#${p.id}`}
-                className="inline-flex items-center min-h-[40px] px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 text-white text-[14px] font-medium hover:bg-white/20 hover:border-white transition-colors"
-              >
-                {p.name}
-              </a>
-            ))}
-          </nav>
         </div>
       </section>
 
-      {/* ── 3-STEP FLOW STRIP: HOW OUR PRODUCTS FIT ── */}
-      <section className="bg-ivory py-s6 border-b border-light-grey">
-        <div className="container-tbc">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="font-display font-semibold text-[clamp(22px,2.6vw,30px)] text-ink mb-2">
-              How the applications connect.
-            </h2>
-            <p className="text-[15px] text-mid-grey">
-              Tools connecting each stage of your commercial lifecycle into a unified operating layer.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div className="bg-white p-5 rounded-[8px] border border-light-grey shadow-sm">
-              <span className="text-[11px] font-bold text-[#167A4E] bg-[#167A4E]/10 px-2 py-0.5 rounded block w-fit mb-2">Stage 01</span>
-              <h3 className="font-display font-semibold text-[17px] text-ink mb-1">Enquiry & Proposals</h3>
-              <p className="text-[13px] text-mid-grey leading-relaxed">
-                Rapport, Sunscout, and Distil capturing customer leads, sizing opportunities, and generating verified bids.
-              </p>
-            </div>
-            <div className="bg-white p-5 rounded-[8px] border border-light-grey shadow-sm">
-              <span className="text-[11px] font-bold text-[#167A4E] bg-[#167A4E]/10 px-2 py-0.5 rounded block w-fit mb-2">Stage 02</span>
-              <h3 className="font-display font-semibold text-[17px] text-ink mb-1">Execution & Quality</h3>
-              <p className="text-[13px] text-mid-grey leading-relaxed">
-                Cadence, Assay, and Vantage managing live floor handoffs, lab QC compliance, and technical documentation.
-              </p>
-            </div>
-            <div className="bg-white p-5 rounded-[8px] border border-light-grey shadow-sm">
-              <span className="text-[11px] font-bold text-[#167A4E] bg-[#167A4E]/10 px-2 py-0.5 rounded block w-fit mb-2">Stage 03</span>
-              <h3 className="font-display font-semibold text-[17px] text-ink mb-1">Distribution & Retention</h3>
-              <p className="text-[13px] text-mid-grey leading-relaxed">
-                Relay, Steward, and Compass powering dealer orders, field asset tracking, and project margins.
-              </p>
-            </div>
+      {/* ── WHICH TOOL DOES WHAT ── */}
+      <section className="bg-ivory py-s6 border-b border-light-grey" aria-labelledby="connect-heading">
+        <div className="container-tbc max-w-5xl">
+          <h2 id="connect-heading" className="font-display font-semibold text-[clamp(22px,2.6vw,30px)] text-ink mb-2">
+            Which tool covers which stage
+          </h2>
+          <p className="text-[15px] text-mid-grey mb-8 max-w-2xl">
+            Use one on its own, or several together on the same company data.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[620px] text-left text-[15px] border-collapse">
+              <thead>
+                <tr className="border-b-2 border-ink/80">
+                  <th scope="col" className="py-3 pr-4 font-display font-semibold text-ink w-[18%]">Product</th>
+                  <th scope="col" className="py-3 pr-4 font-display font-semibold text-ink">What it does</th>
+                  <th scope="col" className="py-3 font-display font-semibold text-ink w-[30%]">Who uses it</th>
+                </tr>
+              </thead>
+              {STAGES.map((stage) => (
+                <tbody key={stage.name}>
+                  <tr>
+                    <th scope="colgroup" colSpan={3} className="pt-6 pb-2 text-[13px] font-semibold uppercase tracking-wide text-mid-grey">
+                      {stage.name}
+                    </th>
+                  </tr>
+                  {stage.rows.map((r) => (
+                    <tr key={r.id} className="border-b border-light-grey align-top">
+                      <th scope="row" className="py-3 pr-4 font-display font-semibold">
+                        <a href={`#${r.id}`} className="text-royal underline underline-offset-4">{r.name}</a>
+                      </th>
+                      <td className="py-3 pr-4 text-ink leading-relaxed">{r.does}</td>
+                      <td className="py-3 text-mid-grey leading-relaxed">{r.who}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
           </div>
         </div>
       </section>
@@ -373,8 +286,7 @@ export default function ProductsPage() {
           <div className="container-tbc max-w-3xl">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 items-center bg-ivory p-6 rounded-[12px] border border-light-grey">
               <div>
-                <span className="text-[12px] font-semibold text-[#167A4E] block mb-1">Video Overview</span>
-                <h3 className="font-display font-semibold text-[22px] text-ink mb-2">{toolsShort.title}</h3>
+                                <h3 className="font-display font-semibold text-[22px] text-ink mb-2">{toolsShort.title}</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
                   A short overview of seven applications, each built to remove a specific operational bottleneck.
                 </p>
@@ -407,43 +319,20 @@ export default function ProductsPage() {
               <div
                 key={p.id}
                 id={p.id}
-                className="scroll-mt-24 bg-white border border-light-grey rounded-[8px] p-6 shadow-sm flex flex-col justify-between hover:border-[#167A4E]/50 transition-colors"
+                className="scroll-mt-24 bg-white border border-light-grey rounded-[8px] p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-display font-bold text-[24px] text-ink">{p.name}</h3>
-                    <div className="w-10 h-10 text-royal flex-shrink-0">{ICONS[p.id]}</div>
-                  </div>
-                  <p className="font-display font-medium text-[15px] text-[#167A4E] leading-snug mb-2">{p.line}</p>
-                  <p className="text-[14px] text-mid-grey leading-relaxed mb-4">{p.short}</p>
+                  <h3 className="font-display font-bold text-[24px] text-ink mb-3">{p.name}</h3>
+                  <p className="font-display font-medium text-[15px] text-ink leading-snug mb-2">{p.line}</p>
+                  {p.body.map((b) => (
+                    <p key={b} className="text-[14px] text-mid-grey leading-relaxed mb-3">{b}</p>
+                  ))}
                 </div>
-
-                <div>
-                  {/* Folded full description */}
-                  <details className="group [&_summary::-webkit-details-marker]:hidden border-t border-light-grey pt-3 mb-4">
-                    <summary className="cursor-pointer text-[13px] font-semibold text-[#167A4E] hover:underline flex items-center justify-between select-none">
-                      <span>Full system overview</span>
-                      <span className="group-open:rotate-180 transition-transform">↓</span>
-                    </summary>
-                    <div className="mt-2.5 pt-2 border-t border-light-grey/80 text-[13px] text-mid-grey space-y-2">
-                      {p.body.map((b) => (
-                        <p key={b}>{b}</p>
-                      ))}
-                    </div>
-                  </details>
-
-                  <div className="flex items-center justify-between pt-2 border-t border-light-grey/60">
-                    <Link href="/book-consultation" className="text-[13px] font-semibold text-ink hover:text-[#167A4E]">
-                      Book demo
-                    </Link>
-                    {p.href && (
-                      <Link href={p.href} className="text-[13px] font-semibold text-[#167A4E] hover:underline flex items-center gap-1">
-                        <span>{p.cta}</span>
-                        <span>→</span>
-                      </Link>
-                    )}
-                  </div>
-                </div>
+                {p.href && (
+                  <Link href={p.href} className="mt-2 text-[14px] font-semibold text-royal underline underline-offset-4 self-start">
+                    {p.cta}
+                  </Link>
+                )}
               </div>
             ))}
           </div>
@@ -456,7 +345,7 @@ export default function ProductsPage() {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videos.map(videoSchema)) }} />
           <div className="container-tbc">
             <Reveal>
-              <h2 id="watch-heading" className="section-heading text-balance mb-4">See them in action.</h2>
+              <h2 id="watch-heading" className="section-heading text-balance mb-4">See them in action</h2>
               <p className="text-[17px] text-mid-grey leading-relaxed measure-68 mb-10">Short films on how our products work, from first click to finished result.</p>
             </Reveal>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -465,7 +354,7 @@ export default function ProductsPage() {
                   <YouTubeLite id={v.id} title={v.title} poster={v.poster} />
                   {v.product && (
                     <Link href={`/products/${v.product}`} className="font-display font-semibold text-royal hover:text-royal-mid">
-                      More about {v.product === "sunscout" ? "Sunscout" : "Distil"} →
+                      More about {v.product === "sunscout" ? "Sunscout" : "Distil"}
                     </Link>
                   )}
                 </div>

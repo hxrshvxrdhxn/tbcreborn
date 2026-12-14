@@ -5,7 +5,7 @@ export default function WhereBuyersLookDiagram() {
     <div className="w-full">
       <div className="text-center max-w-2xl mx-auto mb-8">
         <h3 className="font-display font-semibold text-[clamp(22px,2.6vw,30px)] text-ink mb-2">
-          Where commercial buyers look now.
+          Where commercial buyers look now
         </h3>
         <p className="text-[15px] text-mid-grey">
           Search has fragmented into three distinct channels. Winning enterprise buyers requires coverage across all three.

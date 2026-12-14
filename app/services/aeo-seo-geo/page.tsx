@@ -114,7 +114,7 @@ export default function AeoSeoGeoPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
               <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] mb-6 text-balance">
-                AEO, SEO and GEO: making your business findable in search and AI answers.
+                AEO, SEO and GEO: making your business findable in search and AI answers
               </h1>
               <p className="text-[clamp(16px,1.2vw,19px)] text-white/85 leading-relaxed text-pretty mb-8">
                 Commercial buyers worldwide increasingly ask ChatGPT, Gemini, and Perplexity for vendor recommendations. We help your business rank on Google and get cited by AI answer engines.
@@ -173,7 +173,7 @@ export default function AeoSeoGeoPage() {
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-display font-semibold text-[clamp(24px,2.8vw,34px)] text-ink mb-2">
-              Three distinct channels.
+              Three distinct channels
             </h2>
             <p className="text-[15px] text-mid-grey">
               Winning market share requires mastering traditional search rankings, direct answer summaries, and generative citations.
@@ -235,7 +235,7 @@ export default function AeoSeoGeoPage() {
         <div className="container-tbc max-w-4xl">
           <div className="bg-white border-l-4 border-[#167A4E] p-6 rounded-r-[8px] shadow-sm">
             <h3 className="font-display font-semibold text-[19px] text-ink mb-2">
-              Honest expectations: what results to expect and when.
+              Honest expectations: what results to expect and when
             </h3>
             <p className="text-[14px] text-mid-grey leading-relaxed mb-2">
               Technical crawl fixes and schema show indexation improvements in 2 to 4 weeks. Search rankings and AI model citations develop progressively over 3 to 6 months.
@@ -252,7 +252,7 @@ export default function AeoSeoGeoPage() {
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="font-display font-semibold text-[24px] text-ink mb-2">
-              Our own website as live proof.
+              Our own website as live proof
             </h2>
             <p className="text-[15px] text-mid-grey">
               We apply our exact search and AI visibility framework to our own business every day.
@@ -290,7 +290,7 @@ export default function AeoSeoGeoPage() {
           <div className="bg-white border border-light-grey rounded-[8px] p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-light-grey">
               <div>
-                <h3 className="font-display font-semibold text-[22px] text-ink mb-1">How we work together.</h3>
+                <h3 className="font-display font-semibold text-[22px] text-ink mb-1">How we work together</h3>
                 <p className="text-[14px] text-mid-grey">Two clear phases: diagnostic visibility audit followed by monthly iteration.</p>
               </div>
               <Link prefetch={false} href="/free-ai-visibility-check" className="btn-gold flex-none text-center">
@@ -323,7 +323,7 @@ export default function AeoSeoGeoPage() {
         <div className="container-tbc max-w-4xl">
           <div className="text-center mb-8">
             <h2 className="font-display font-semibold text-[clamp(24px,2.8vw,32px)] text-ink mb-2">
-              Common questions about search and AI visibility.
+              Common questions about search and AI visibility
             </h2>
             <p className="text-[15px] text-mid-grey">
               Straightforward answers about our search and artificial intelligence visibility programmes.
@@ -350,7 +350,7 @@ export default function AeoSeoGeoPage() {
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-            Find out if ChatGPT and Perplexity mention your business.
+            Find out if ChatGPT and Perplexity mention your business
           </h2>
           <p className="text-body text-white/80 mb-10 text-pretty max-w-2xl mx-auto">
             Submit your company name and website for our complimentary AI visibility check. We will run an audit of your brand presence across major AI assistants and return a diagnostic report.

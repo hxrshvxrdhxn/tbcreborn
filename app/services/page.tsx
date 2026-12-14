@@ -147,7 +147,7 @@ export default function ServicesPage() {
       <section className="relative bg-forest overflow-hidden min-h-[380px] flex items-center border-b border-light-grey">
         <div className="container-tbc py-s6 relative z-10">
           <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-3xl mb-6 text-balance">
-            How we work with you.
+            How we work with you
           </h1>
           <p className="text-body text-white/75 leading-relaxed max-w-2xl text-pretty">
             Our principal offer is the company brain: a private AI model trained on your company&apos;s data, deployed on your premises and used for decisions, forecasting, reporting and process automation.
@@ -194,7 +194,7 @@ export default function ServicesPage() {
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-display font-semibold text-[clamp(26px,3vw,36px)] text-ink mb-3">
-              Six practice areas.
+              Six practice areas
             </h2>
             <p className="text-[16px] text-mid-grey">
               Engage us for a single priority process or for a complete transformation.
@@ -269,7 +269,7 @@ export default function ServicesPage() {
         <div className="container-tbc text-center">
           <Reveal>
             <h2 className="font-display font-bold text-[clamp(26px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-              Advice and delivery from the same people.
+              Advice and delivery from the same people
             </h2>
             <p className="text-body text-white/70 max-w-2xl mx-auto text-pretty">
               We do not hand over a strategy deck and leave. We build in-house wherever we can to reduce outside dependencies: fewer third-party tools, no recurring per-seat fees, and your proprietary data stays strictly with you.

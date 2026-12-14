@@ -155,7 +155,7 @@ export default function SlatePage() {
               id="what-slate-does-heading"
               className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-12 max-w-2xl"
             >
-              Intelligence support for leaders who move at decision speed.
+              Intelligence support for leaders who move at decision speed
             </h2>
             <hr className="gold-rule mb-8" />
           </Reveal>
@@ -192,7 +192,7 @@ export default function SlatePage() {
                 id="who-slate-for-heading"
                 className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6"
               >
-                Built for the leaders whose time is the most expensive.
+                Built for the leaders whose time is the most expensive
               </h2>
               <hr className="gold-rule gold-rule--center" />
             </Reveal>

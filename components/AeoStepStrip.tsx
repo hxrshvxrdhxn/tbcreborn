@@ -45,7 +45,7 @@ export default function AeoStepStrip() {
     <div className="w-full">
       <div className="text-center max-w-2xl mx-auto mb-8">
         <h3 className="font-display font-semibold text-[clamp(22px,2.6vw,30px)] text-ink mb-2">
-          The five-step AI and search visibility method.
+          The five-step AI and search visibility method
         </h3>
         <p className="text-[15px] text-mid-grey">
           A clear process connecting website performance directly to being recommended in AI answers.

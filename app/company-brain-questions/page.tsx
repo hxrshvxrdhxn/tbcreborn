@@ -200,7 +200,7 @@ export default function CompanyBrainQuestionsPage() {
           </div>
 
           <div className="rounded-[12px] bg-forest p-8 text-white">
-            <h2 className="font-display font-bold text-[24px] mb-3 text-balance">See it answer your questions, on sample data, free.</h2>
+            <h2 className="font-display font-bold text-[24px] mb-3 text-balance">See it answer your questions, on sample data, free</h2>
             <p className="text-white/80 text-[16px] mb-6">
               Send us three questions from this list. We build a working version on sample data shaped like your business and show
               it answering them, each with its source. No real data needed.

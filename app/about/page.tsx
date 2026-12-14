@@ -160,7 +160,7 @@ export default function AboutPage() {
           <Reveal>
             <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
-              We build the company brain: a private AI model trained on your data and put to work across your business.
+              We build the company brain: a private AI model trained on your data and put to work across your business
             </h1>
             <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed max-w-2xl text-pretty">
               We work with every team, from the MD to the interns, learn how the company really works, and turn that knowledge into a private model your business owns. Clients in India, the Middle East, Asia-Pacific, the UK and the US.
@@ -176,7 +176,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
               <div className="lg:col-span-4">
                 <h2 id="who-we-are-heading" className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-6">
-                  Who we are.
+                  Who we are
                 </h2>
                 <hr className="gold-rule" />
               </div>
@@ -220,7 +220,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
               <h2 id="our-position-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6 text-balance">
-                Consulting that ends in working software, not a slide deck.
+                Consulting that ends in working software, not a slide deck
               </h2>
               <hr className="gold-rule mb-8" />
               <p className="text-body text-mid-grey leading-relaxed text-pretty">
@@ -239,7 +239,7 @@ export default function AboutPage() {
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 id="values-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-white leading-[1.2] mb-6">
-                How we work.
+                How we work
               </h2>
               <hr className="gold-rule gold-rule--center" />
             </Reveal>
@@ -270,7 +270,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <Reveal>
                 <h2 id="company-facts-heading" className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-6">
-                  The organisation behind the work.
+                  The organisation behind the work
                 </h2>
                 <hr className="gold-rule mb-8" />
               </Reveal>
@@ -321,7 +321,7 @@ export default function AboutPage() {
         <div className="container-tbc max-w-4xl">
           <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            Frequently asked questions about TBC.
+            Frequently asked questions about TBC
           </h2>
           <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-12">
             Clear facts on how we engage with enterprise clients, intellectual property ownership, and our service delivery model.
@@ -348,7 +348,7 @@ export default function AboutPage() {
         <div className="container-tbc">
           <Reveal>
             <h2 id="about-cta-heading" className="font-display font-bold text-[clamp(26px,3.5vw,40px)] text-white leading-[1.2] mb-6 text-balance">
-              Work with us.
+              Work with us
             </h2>
             <p className="text-body text-white/70 max-w-lg mx-auto mb-10 text-pretty">
               Tell us which process is costing you the most. The first

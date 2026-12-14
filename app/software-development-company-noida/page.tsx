@@ -117,14 +117,14 @@ export default function LocationPage() {
             
               <Reveal delay={0}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">What Noida businesses ask us for most.</h3>
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">What Noida businesses ask us for most</h3>
                   <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Replacing spreadsheets and WhatsApp coordination with proper workflow systems; field and sales apps for distributed teams; AI assistants on company knowledge; and integration between Tally, CRM and operations." }} />
                 </article>
               </Reveal>
             
               <Reveal delay={0.1}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">How we engage.</h3>
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">How we engage</h3>
                   <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "A discovery workshop at your office, a fixed-price first phase, and working software every two weeks." }} />
                 </article>
               </Reveal>

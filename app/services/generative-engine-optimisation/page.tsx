@@ -109,7 +109,7 @@ export default function GeoServicePage() {
           <div className="max-w-3xl">
             <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.1] mb-6 text-balance">
-              Generative Engine Optimisation: being cited in AI search.
+              Generative Engine Optimisation: being cited in AI search
             </h1>
             <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed text-pretty mb-8">
               Generative engine optimisation GEO consulting for B2B enterprises worldwide, including clients in India, the Middle East, Asia-Pacific, the UK and the US. When your target buyers prompt ChatGPT, Perplexity, or Gemini for trusted suppliers and partners, our GEO framework ensures your business is cited as an authoritative answer.
@@ -132,7 +132,7 @@ export default function GeoServicePage() {
         <div className="container-tbc">
           <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            How conversational AI models evaluate your brand.
+            How conversational AI models evaluate your brand
           </h2>
           <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-8">
             Large language models do not look at keywords. They evaluate entity consistency, external verification, and semantic clarity.
@@ -214,7 +214,7 @@ export default function GeoServicePage() {
         <div className="container-tbc max-w-4xl">
           <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            Questions about Generative Engine Optimisation.
+            Questions about Generative Engine Optimisation
           </h2>
           <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-8">
             How to prepare your enterprise for the shift toward conversational search.

@@ -38,7 +38,7 @@ export default function FreeAiVisibilityCheckPage() {
           <div className="max-w-3xl">
             <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] mb-6 text-balance">
-              Find out if your company appears in AI search answers.
+              Find out if your company appears in AI search answers
             </h1>
             <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed text-pretty">
               When prospective enterprise buyers ask ChatGPT, Google Gemini, or Perplexity for vendors in your sector, does your company get cited? We test your domain against actual buyer queries and deliver a straightforward diagnostic report.
@@ -53,7 +53,7 @@ export default function FreeAiVisibilityCheckPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
               <h2 className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink mb-6">
-                What you receive in your diagnostic report.
+                What you receive in your diagnostic report
               </h2>
               <div className="space-y-6 text-body text-mid-grey leading-relaxed">
                 <div className="border-l-2 border-forest pl-4">

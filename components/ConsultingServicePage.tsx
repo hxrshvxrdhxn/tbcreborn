@@ -287,7 +287,7 @@ export default function ConsultingServicePage({ s }: { s: ConsultingService }) {
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
           <h2 className="font-display font-semibold text-[clamp(24px,3vw,34px)] text-white leading-tight mb-4 text-balance">
-            Start with a conversation.
+            Start with a conversation
           </h2>
           <p className="text-white/80 text-[17px] mb-8 max-w-xl mx-auto">We will respond within one business day.</p>
           <Link href="/book-consultation" className="btn-gold">Request a consultation</Link>

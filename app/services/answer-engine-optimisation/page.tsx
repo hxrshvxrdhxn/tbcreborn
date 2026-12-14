@@ -109,7 +109,7 @@ export default function AeoServicePage() {
           <div className="max-w-3xl">
             <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.1] mb-6 text-balance">
-              Answer Engine Optimisation: winning the direct answer.
+              Answer Engine Optimisation: winning the direct answer
             </h1>
             <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed text-pretty mb-8">
               Answer engine optimisation AEO transforms how search engines present your enterprise expertise. We re-architect your technical knowledge into answer-first content blocks engineered to secure featured snippets, People Also Ask carousels, and voice search recommendations across Google and Bing.
@@ -132,7 +132,7 @@ export default function AeoServicePage() {
         <div className="container-tbc">
           <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            The anatomy of a high-converting answer box.
+            The anatomy of a high-converting answer box
           </h2>
           <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-8">
             How we structure your knowledge assets to win position zero on search engine result pages.
@@ -206,7 +206,7 @@ export default function AeoServicePage() {
         <div className="container-tbc max-w-4xl">
           <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            Questions about Answer Engine Optimisation.
+            Questions about Answer Engine Optimisation
           </h2>
           <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-8">
             How AEO fits into your digital marketing and search visibility strategy.
@@ -233,7 +233,7 @@ export default function AeoServicePage() {
         <div className="container-tbc">
           <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-            Find out if your content qualifies for answer boxes.
+            Find out if your content qualifies for answer boxes
           </h2>
           <p className="text-body text-white/80 mb-10 text-pretty max-w-2xl mx-auto">
             Request our free visibility check to see how your site performs in featured snippets and conversational answers.

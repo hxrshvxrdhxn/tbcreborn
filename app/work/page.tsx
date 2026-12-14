@@ -222,7 +222,7 @@ export default function WorkPage() {
           <Reveal>
             <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-ink leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6">
-              Outcomes, documented.
+              Outcomes, documented
             </h1>
             <p className="font-sans text-[18px] text-mid-grey leading-relaxed max-w-3xl">
               Selected client engagements. Names are anonymised where confidentiality is preserved by mandate. Every outcome below is measured and verifiable on request.
@@ -392,7 +392,7 @@ export default function WorkPage() {
           <Reveal>
             <hr className="gold-rule gold-rule--center mb-8" />
             <h2 className="font-display font-bold text-[clamp(26px,3.5vw,40px)] text-white leading-[1.2] max-w-3xl mx-auto mb-6">
-              Every engagement begins with a defined outcome.
+              Every engagement begins with a defined outcome
             </h2>
             <div className="max-w-2xl mx-auto text-white/70 font-sans text-[16px] leading-relaxed space-y-4 mb-10">
               <p>
