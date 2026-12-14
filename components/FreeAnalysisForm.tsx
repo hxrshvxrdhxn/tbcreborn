@@ -102,8 +102,8 @@ export default function FreeAnalysisForm() {
                           href="/work"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-royal group-hover:underline">Client case studies</span>
-                          <span className="text-mid-grey text-xs">See problems we solve and results</span>
+                          <span className="font-semibold block text-royal group-hover:underline">What we have built</span>
+                          <span className="text-mid-grey text-xs">The problems and what we built for each</span>
                         </Link>
                       </div>
                     </div>

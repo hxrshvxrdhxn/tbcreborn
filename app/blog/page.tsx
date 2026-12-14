@@ -134,7 +134,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               {currentPage > 1 ? (
                 <Link
                   href={currentPage === 2 ? "/blog" : `/blog?page=${currentPage - 1}`}
-                  className="px-4 py-2.5 text-[14px] font-medium text-ink bg-white border border-light-grey rounded-[6px] hover:border-[#2F5BFF] transition-colors shadow-xs"
+                  className="px-4 py-2.5 text-[14px] font-medium text-ink bg-white border border-light-grey rounded-[6px] hover:border-[#13563A] transition-colors shadow-xs"
                 >
                   &larr; Previous
                 </Link>
@@ -151,7 +151,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               {currentPage < totalPages ? (
                 <Link
                   href={`/blog?page=${currentPage + 1}`}
-                  className="px-4 py-2.5 text-[14px] font-medium text-ink bg-white border border-light-grey rounded-[6px] hover:border-[#2F5BFF] transition-colors shadow-xs"
+                  className="px-4 py-2.5 text-[14px] font-medium text-ink bg-white border border-light-grey rounded-[6px] hover:border-[#13563A] transition-colors shadow-xs"
                 >
                   Next
                 </Link>

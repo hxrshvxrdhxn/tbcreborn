@@ -88,7 +88,7 @@ export default function ServicePage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "AI applications" }]} />
 
       <Hero
-        accent="blue"
+        accent="green"
         label="AI applications"
         bgWord="APPS"
         title="AI applications that answer from your own data"

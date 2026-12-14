@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /*
- * The dot sphere from The Brain reel: points on a slowly turning globe with a blue core.
+ * The dot sphere from The Brain reel: points on a slowly turning globe with a green core.
  * Drawn on a canvas, paused when off screen, and still (one frame) for reduced motion.
  */
 export default function BrainSphere({ className = "", label = "The Brain" }: { className?: string; label?: string }) {
@@ -51,9 +51,9 @@ export default function BrainSphere({ className = "", label = "The Brain" }: { c
       const R = Math.min(w, h) * 0.4;
 
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.75);
-      g.addColorStop(0, "rgba(47, 91, 255, 0.95)");
-      g.addColorStop(0.35, "rgba(47, 91, 255, 0.45)");
-      g.addColorStop(1, "rgba(47, 91, 255, 0)");
+      g.addColorStop(0, "rgba(30, 122, 84, 0.95)");
+      g.addColorStop(0.35, "rgba(30, 122, 84, 0.45)");
+      g.addColorStop(1, "rgba(30, 122, 84, 0)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(cx, cy, R * 0.75, 0, Math.PI * 2);
@@ -65,7 +65,7 @@ export default function BrainSphere({ className = "", label = "The Brain" }: { c
       const tilt = 0.35;
       const ct = Math.cos(tilt);
       const st = Math.sin(tilt);
-      const SIG = ["#2F5BFF", "#FF4A1C", "#FFC22E", "#1FC28B"];
+      const SIG = ["#8FD3AE", "#FF4A1C", "#FFC22E", "#1FC28B"];
       for (let i = 0; i < pts.length; i++) {
         const [px, py, pz] = pts[i];
         const x = px * ca + pz * sa;

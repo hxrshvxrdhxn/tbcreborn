@@ -9,25 +9,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Palette from the TBC Brain reel: warm paper, near-black ink, one electric blue.
+        // Palette from the TBC Brain reel: warm paper, near-black ink, the TBC green from the logo and business cards.
         royal: {
-          DEFAULT: "#2A4FE0",
-          mid: "#2F5BFF",
-          light: "#DFE4F7",
+          DEFAULT: "#13563A",
+          mid: "#13563A",
+          light: "#DCEBE3",
         },
         gold: {
           DEFAULT: "rgb(var(--accent) / <alpha-value>)",
           bright: "rgb(var(--accent-bright) / <alpha-value>)",
-          light: "#DFE4F7",
+          light: "#DCEBE3",
         },
-        blue: { DEFAULT: "#2F5BFF", text: "#2A4FE0", ondark: "#7B95FF" },
+        brand: { DEFAULT: "#13563A", text: "#13563A", ondark: "#8FD3AE" },
         paper: { DEFAULT: "#EDEBE6", deep: "#E3E0D9", light: "#F6F5F1" },
         forest: "#0B0B0C",
         tbc: {
           emerald: {
-            DEFAULT: "#2A4FE0",
-            mid: "#2F5BFF",
-            light: "#DFE4F7",
+            DEFAULT: "#13563A",
+            mid: "#13563A",
+            light: "#DCEBE3",
           },
         },
         ink: "#0B0B0C",

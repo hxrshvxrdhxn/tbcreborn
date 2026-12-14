@@ -122,7 +122,7 @@ export default function CustomSoftwarePage() {
         cta={{ href: "/book-consultation", label: "Talk through your project" }}
       />
 
-      <Block title="What changes for your team" intro="What most of our clients have before we start, and what they have after.">
+      <Block title="What changes for your team" intro="What a team usually runs on before we start, and what it runs on after.">
         <BeforeAfter rows={beforeAfter} />
       </Block>
 

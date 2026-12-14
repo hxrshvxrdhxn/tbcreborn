@@ -4,14 +4,14 @@
 // in globals.css.
 
 const FOREST = "#0B0B0C";
-const ACCENT = "#2F5BFF";
+const ACCENT = "#13563A";
 const PALE = "#E3E0D9";
 const PALER = "#F6F5F1";
 const s = { fill: "none", stroke: FOREST, strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
 // Dark versions (on forest backgrounds), matching PracticeArt.
 const DLINE = "#D3D0C9";
-const DACCENT = "#7B95FF";
+const DACCENT = "#8FD3AE";
 const ds = { ...s, stroke: DLINE, strokeWidth: 1.5 };
 
 /* ── Small building blocks ─────────────────────────────── */
@@ -220,7 +220,7 @@ function DarkFrame({ id, label, children }: { id: string; label: string; childre
       <defs>
         <linearGradient id={`g-${id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#161618" />
-          <stop offset="1" stopColor="#2A4FE0" />
+          <stop offset="1" stopColor="#13563A" />
         </linearGradient>
         <pattern id={`d-${id}`} width="18" height="18" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.9" fill="#FFFFFF" opacity="0.07" />

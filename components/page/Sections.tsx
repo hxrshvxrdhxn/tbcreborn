@@ -63,7 +63,7 @@ export function Hero({
   /** The page's colour: tints the background word and fills the bar under the hero. */
   accent?: Signal;
 }) {
-  const colour = SIGNAL[accent ?? "blue"];
+  const colour = SIGNAL[accent ?? "green"];
   return (
     <section className="bg-forest overflow-hidden">
       {bgWord && (

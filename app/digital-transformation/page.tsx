@@ -59,12 +59,8 @@ const faqs = [
     a: "You do. Repositories, database designs and automation scripts sit in your accounts from the first day. At hand-over your team gets the documentation and the training to run it.",
   },
   {
-    q: "How much can it change the size of team a process needs?",
-    a: "In pilot engagements we have taken work that needed a 40-person technology team and run it with four people plus software. That comes from removing double entry, connecting hand-overs and automating the repetitive steps.",
-  },
-  {
     q: "Where do you work?",
-    a: "We are based in Greater Noida and work with companies across India, and with clients in the Middle East, Asia-Pacific, the UK and the US.",
+    a: "We are based in Greater Noida and work with companies in India and abroad, on site or remotely.",
   },
 ];
 
@@ -135,7 +131,7 @@ export default function DigitalTransformationPage() {
 
       <Block
         title="Five phases, each with something you can use"
-        intro="In pilot engagements we have taken work that needed a 40-person technology team and run it with four people plus software."
+        intro="Every phase ends with something your team can use, so you can stop after any one of them and still keep what was built."
       >
         <Steps steps={phases} />
       </Block>

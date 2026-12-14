@@ -273,7 +273,7 @@ export default function ProductLanding({ params }: { params: { product: string }
                       </g>
                     );
                   })}
-                  <circle cx="120" cy="120" r="14" fill="#2F5BFF" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="120" cy="120" r="14" fill="#13563A" stroke="currentColor" strokeWidth="2" />
                 </svg>
               </div>
             ) : art === "distil" ? (
@@ -323,7 +323,7 @@ export default function ProductLanding({ params }: { params: { product: string }
                 href="https://www.youtube.com/channel/UCXQy14KS46mSFyu1VzEUqXw"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-display font-semibold text-[#2F5BFF] hover:underline"
+                className="inline-flex items-center gap-2 font-display font-semibold text-[#13563A] hover:underline"
               >
                 More product videos on YouTube
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -386,7 +386,7 @@ export default function ProductLanding({ params }: { params: { product: string }
             <ul className="space-y-3">
               {p.forWho.map((w) => (
                 <li key={w} className="flex gap-3 text-[15px] text-ink leading-relaxed">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#2F5BFF] shrink-0" aria-hidden="true" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#13563A] shrink-0" aria-hidden="true" />
                   {w}
                 </li>
               ))}
@@ -405,15 +405,15 @@ export default function ProductLanding({ params }: { params: { product: string }
             )}
             <ul className="mt-6 space-y-2 text-[13px] text-mid-grey">
               <li className="flex items-center gap-2">
-                <span className="text-[#2F5BFF] font-bold">✓</span>
+                <span className="text-[#13563A] font-bold">✓</span>
                 <span>30-day evaluation trial with full capabilities</span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#2F5BFF] font-bold">✓</span>
+                <span className="text-[#13563A] font-bold">✓</span>
                 <span>Deployed on your own infrastructure or private cloud</span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#2F5BFF] font-bold">✓</span>
+                <span className="text-[#13563A] font-bold">✓</span>
                 <span>No upfront setup fees or vendor lock-in</span>
               </li>
             </ul>

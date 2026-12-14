@@ -58,7 +58,7 @@ export default function SlatePage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "Slate" }]} />
 
       <Hero
-        accent="blue"
+        accent="green"
         label="Slate"
         bgWord="SLATE"
         title="Slate, an AI executive assistant for the people running the company"

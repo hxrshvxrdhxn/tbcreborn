@@ -14,8 +14,8 @@ export default function WhereBuyersLookDiagram() {
 
       <div className="max-w-4xl mx-auto">
         {/* Top Trigger: Buyer Enquiry */}
-        <div className="bg-white border border-[#2F5BFF]/30 rounded-[2px] p-4 text-center max-w-md mx-auto mb-6 shadow-xs">
-          <span className="text-[12px] font-semibold text-[#2F5BFF] block mb-0.5">Commercial buyer query</span>
+        <div className="bg-white border border-[#13563A]/30 rounded-[2px] p-4 text-center max-w-md mx-auto mb-6 shadow-xs">
+          <span className="text-[12px] font-semibold text-[#13563A] block mb-0.5">Commercial buyer query</span>
           <p className="text-[14px] font-medium text-ink italic">
             &ldquo;Which firms handle enterprise process automation and custom software?&rdquo;
           </p>
@@ -27,21 +27,21 @@ export default function WhereBuyersLookDiagram() {
             <path
               d="M150 0 L150 12 L50 12 L50 32"
               fill="none"
-              stroke="#2F5BFF"
+              stroke="#13563A"
               strokeWidth="2"
               strokeDasharray="4 4"
             />
             <path
               d="M150 0 L150 32"
               fill="none"
-              stroke="#2F5BFF"
+              stroke="#13563A"
               strokeWidth="2"
               strokeDasharray="4 4"
             />
             <path
               d="M150 0 L150 12 L250 12 L250 32"
               fill="none"
-              stroke="#2F5BFF"
+              stroke="#13563A"
               strokeWidth="2"
               strokeDasharray="4 4"
             />
@@ -64,7 +64,7 @@ export default function WhereBuyersLookDiagram() {
                 Crawl architecture, core web vitals, and topical relevance earning first-page organic clicks.
               </p>
             </div>
-            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#2F5BFF] font-medium">
+            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#13563A] font-medium">
               Evaluates: Technical health and clear site structure
             </div>
           </div>
@@ -83,7 +83,7 @@ export default function WhereBuyersLookDiagram() {
                 Featured snippets, direct answer boxes, and voice search summaries extracted directly.
               </p>
             </div>
-            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#2F5BFF] font-medium">
+            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#13563A] font-medium">
               Evaluates: 40–60w concise answer blocks
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function WhereBuyersLookDiagram() {
                 Direct conversational brand citations when buyers ask LLMs for vetted recommendations.
               </p>
             </div>
-            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#2F5BFF] font-medium">
+            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#13563A] font-medium">
               Evaluates: Factual verification across the web and llms.txt
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function WhereBuyersLookDiagram() {
         {/* Bottom Unification */}
         <div className="mt-6 pt-4 border-t border-light-grey/80 text-center">
           <p className="text-[13px] font-medium text-ink">
-            <span className="text-[#2F5BFF] font-semibold">TBC Unified Result:</span> Your firm is recommended when buyers type, click, or prompt.
+            <span className="text-[#13563A] font-semibold">TBC Unified Result:</span> Your firm is recommended when buyers type, click, or prompt.
           </p>
         </div>
       </div>

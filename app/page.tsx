@@ -109,7 +109,7 @@ const ALSO = [
 ];
 
 const FLOORS: { n: string; title: string; text: string; href: string; signal: Signal }[] = [
-  { n: "01 Manufacturing", title: "Factory", text: "Quotes, orders to dispatch, stock and batch records", href: "/industries/manufacturing", signal: "blue" },
+  { n: "01 Manufacturing", title: "Factory", text: "Quotes, orders to dispatch, stock and batch records", href: "/industries/manufacturing", signal: "green" },
   { n: "02 Packaging", title: "Packaging line", text: "Quotations, job tracking, artwork approvals and wastage", href: "/industries/packaging-printing", signal: "vermilion" },
   { n: "03 Distribution", title: "Distribution", text: "Orders from WhatsApp, price lists and receivables", href: "/industries/distribution", signal: "sun" },
   { n: "04 Engineering", title: "Service desk", text: "Enquiry to quote, technical proposals, spares and service", href: "/industries/engineering-fabrication", signal: "mint" },
@@ -151,7 +151,7 @@ export default function HomePage() {
           <div>
             <h1 className="hero-1 font-display font-semibold text-white text-[clamp(38px,5.6vw,74px)] leading-[1.02] tracking-[-0.04em] mb-8 text-balance">
               Private AI for manufacturers and engineering firms,{" "}
-              <span className="headline-muted">trained on your own documents and running on <span className="text-[#7B95FF]">your servers</span></span>
+              <span className="headline-muted">trained on your own documents and running on <span className="text-[#8FD3AE]">your servers</span></span>
             </h1>
             <p className="hero-2 font-sans text-[19px] text-white/75 leading-relaxed mb-10 max-w-[560px] text-pretty">
               Your team asks a question and gets the answer with the source page attached. Proposals, order follow-ups and reports run on the same system.
@@ -370,27 +370,27 @@ export default function HomePage() {
                 <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
                   <svg viewBox="0 0 280 150" className="w-full h-full text-white" aria-hidden="true">
                     {/* Central Meridian Hub */}
-                    <circle cx="140" cy="75" r="32" fill="#0B0B0C" stroke="#7B95FF" strokeWidth="2" />
+                    <circle cx="140" cy="75" r="32" fill="#0B0B0C" stroke="#8FD3AE" strokeWidth="2" />
                     <text x="140" y="72" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="bold">Meridian</text>
-                    <text x="140" y="85" textAnchor="middle" fill="#7B95FF" fontSize="8">Core Brain</text>
+                    <text x="140" y="85" textAnchor="middle" fill="#8FD3AE" fontSize="8">Core Brain</text>
                     
                     {/* Orbiting nodes */}
                     {/* Orders (Cadence) */}
                     <circle cx="45" cy="45" r="22" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
                     <text x="45" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="600">Orders</text>
-                    <text x="45" y="53" textAnchor="middle" fill="#7B95FF" fontSize="7">Cadence</text>
-                    <line x1="67" y1="52" x2="110" y2="67" stroke="#7B95FF" strokeWidth="1" strokeDasharray="3 3" />
+                    <text x="45" y="53" textAnchor="middle" fill="#8FD3AE" fontSize="7">Cadence</text>
+                    <line x1="67" y1="52" x2="110" y2="67" stroke="#8FD3AE" strokeWidth="1" strokeDasharray="3 3" />
                     
                     {/* QA Certs (Assay) */}
                     <circle cx="235" cy="45" r="22" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
                     <text x="235" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="600">Lab QA</text>
-                    <text x="235" y="53" textAnchor="middle" fill="#7B95FF" fontSize="7">Assay</text>
-                    <line x1="213" y1="52" x2="170" y2="67" stroke="#7B95FF" strokeWidth="1" strokeDasharray="3 3" />
+                    <text x="235" y="53" textAnchor="middle" fill="#8FD3AE" fontSize="7">Assay</text>
+                    <line x1="213" y1="52" x2="170" y2="67" stroke="#8FD3AE" strokeWidth="1" strokeDasharray="3 3" />
                     
                     {/* Service (Steward) */}
                     <circle cx="140" cy="132" r="16" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
-                    <text x="140" y="135" textAnchor="middle" fill="#7B95FF" fontSize="7">Steward</text>
-                    <line x1="140" y1="107" x2="140" y2="116" stroke="#7B95FF" strokeWidth="1" strokeDasharray="3 3" />
+                    <text x="140" y="135" textAnchor="middle" fill="#8FD3AE" fontSize="7">Steward</text>
+                    <line x1="140" y1="107" x2="140" y2="116" stroke="#8FD3AE" strokeWidth="1" strokeDasharray="3 3" />
                   </svg>
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Meridian</h3>

@@ -30,13 +30,13 @@ const values = [
     icon: "process" as const,
     title: "Process first",
     description:
-      "We learn how the work is actually done before we write a line of code. Software built on a misunderstood process just makes the mistake faster.",
+      "We learn how the work is actually done before we write a line of code. Software built on a misunderstood process only makes the mistake faster.",
   },
   {
     icon: "ai" as const,
     title: "Useful AI",
     description:
-      "Machine learning models and neural networks go in where they earn their place. Where a simple rule or a clean form does the job better, we use that instead.",
+      "AI goes in where it earns its place. Where a fixed rule or a clean form does the job better, that is what you get.",
   },
   {
     icon: "end" as const,
@@ -48,13 +48,13 @@ const values = [
     icon: "value" as const,
     title: "Business value",
     description:
-      "We measure the work by hours saved, errors removed and decisions made faster, not by features shipped.",
+      "We judge the work by hours saved, errors removed and decisions made faster. Features shipped do not count.",
   },
   {
     icon: "plain" as const,
     title: "Plain dealing",
     description:
-      "Clear scope, clear timelines, and a written proposal before any work begins. If we are not the right fit, we will say so.",
+      "A written scope, a fixed timeline and a price before any work begins. If we are not the right fit, we say so on the first call.",
   },
 ];
 
@@ -96,7 +96,7 @@ const companyFacts = [
 const faqs = [
   {
     question: "What kind of organisation is Turbo Bytes Consulting?",
-    answer: "TBC is a technology consultancy. We work with every team, from the MD to the interns, understand the challenges each faces, then fix the processes that cost the most: with process automation, custom software, and full digital transformation. We build in-house wherever we can to reduce outside dependencies, meaning fewer third-party tools and your data stays with you. We also help companies establish authoritative visibility in search and AI answers, with clients in India, the Middle East, Asia-Pacific, the UK and the US."
+    answer: "TBC is a technology consultancy. We work with every team, from the MD to the interns, understand the challenges each faces, then fix the processes that cost the most: with process automation, custom software, and full digital transformation. We build in-house wherever we can to reduce outside dependencies, meaning fewer third-party tools and your data stays with you. We also make companies the answer buyers find in search and in AI tools."
   },
   {
     question: "How do you work with client teams?",
@@ -107,8 +107,8 @@ const faqs = [
     answer: "No. If your accounts system works, we build around it. Invoices, tax and ledgers stay in Tally or your ERP, and the workflow, quality and tracking tools we build keep in sync with it both ways."
   },
   {
-    question: "What results have you shown?",
-    answer: "In pilot engagements we have taken work that needed a 40-person technology team and run it with four people plus software. We did it by removing repeated data entry, joining up the handoffs between departments and automating the high-volume manual work."
+    question: "What have you built?",
+    answer: "Eleven applications of our own on one company brain, covering enquiries, proposals, orders, quality, dealers, service and projects. A proposal system for a process plant engineering firm, matched line by line to proposals it had already issued, where AI never touches equipment, prices or guarantees. Website assistants for universities. And this website, which we rebuilt and run on our own server. Each one is on our Work page."
   },
   {
     question: "Who owns the software and intellectual property created during an engagement?",
@@ -165,8 +165,8 @@ export default function AboutPage() {
         accent="vermilion"
         label="About"
         bgWord="TBC"
-        title="We learn how your company works, then build the software and AI that run it"
-        lead="Turbo Bytes Consulting is a technology consultancy in Greater Noida. We talk to every team, from the managing director to the interns, fix the processes that cost the most, and keep running what we build."
+        title="We learn how your company runs. Then we build the software and AI that run it."
+        lead="Turbo Bytes Consulting is a technology consultancy in Greater Noida. We sit with every team, from the managing director to the interns, find the process that costs you most, and replace it with software we build, run and answer for."
         cta={{ href: "/book-consultation", label: "Book a first call" }}
       />
 

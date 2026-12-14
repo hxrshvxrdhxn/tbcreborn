@@ -118,7 +118,7 @@ export default function LocationPage() {
               <Reveal delay={0}>
                 <article className="h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Consulting and engineering in one team</h3>
-                  <p className="text-body text-mid-grey leading-relaxed">Most software projects fail on process, not code. Our team combines management consulting experience from firms such as Accenture with product engineering, so we fix the process before we automate it.</p>
+                  <p className="text-body text-mid-grey leading-relaxed">Most software projects fail on process, not code. We work as process consultants first and engineers second, so the process is fixed before anything is automated.</p>
                 </article>
               </Reveal>
             

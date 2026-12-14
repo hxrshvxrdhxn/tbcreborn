@@ -34,7 +34,7 @@ const productLinks = [
 
 const companyLinks = [
   { href: "/about", label: "About" },
-  { href: "/work", label: "Work & case studies" },
+  { href: "/work", label: "Work" },
   { href: "/blog", label: "Insight & thinking" },
   { href: "/how-to", label: "How-to guides" },
   { href: "/free-ai-brain-demo", label: "Free AI brain demo" },

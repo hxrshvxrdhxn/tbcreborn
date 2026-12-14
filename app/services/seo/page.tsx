@@ -26,7 +26,7 @@ const serviceSchema = {
     "@id": "https://turbobytesconsulting.com/#organization",
   },
   url: "https://turbobytesconsulting.com/services/seo",
-  description: "Enterprise technical SEO, canonical architecture, schema markup, and Core Web Vitals optimisation for B2B companies worldwide, including clients in India, the Middle East, Asia-Pacific, the UK and the US.",
+  description: "Enterprise technical SEO, canonical architecture, schema markup, and Core Web Vitals optimisation for B2B companies in India and abroad.",
   areaServed: ["Worldwide", "IN", "GB", "US", "AE", "SA", "SG", "AU"],
   serviceType: "Search Engine Optimisation Consulting"
 };
