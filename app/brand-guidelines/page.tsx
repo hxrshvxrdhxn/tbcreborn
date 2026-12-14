@@ -137,7 +137,7 @@ export default function BrandGuidelinesPage() {
             </div>
 
             <h3 className="font-display text-xl font-semibold text-ink mb-2">TBC green</h3>
-            <p className="text-mid-grey mb-6 max-w-2xl">The green from the logo and business cards. Kept for the places people reach us: booking buttons, the closing call to action and the contact page.</p>
+            <p className="text-mid-grey mb-6 max-w-2xl">The green from the logo and business cards. Kept for the places people reach us: the closing call to action and the contact page.</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
               <ColorSwatch name="TBC green" hex="#13563A" className="bg-[#13563A]" />
               <ColorSwatch name="Green on black" hex="#8FD3AE" className="bg-[#8FD3AE]" textColor="text-ink" />

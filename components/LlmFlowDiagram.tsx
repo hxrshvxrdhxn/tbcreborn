@@ -1,76 +1,78 @@
+import { SIGNAL, type Signal } from "@/lib/colours";
+
 /**
- * The company brain in one picture: your company data -> your private model -> decisions, reports and automation.
- * Pure SVG in the site palette; stacks vertically on phones. No client-side JavaScript.
+ * The company brain in one picture, set like a frame from the Brain reel:
+ * what goes in, the private model, and what comes out, on flat ink.
+ * Three numbered columns that stack on phones. No client-side JavaScript.
  */
 
-const SOURCES = ["Documents & SOPs", "Emails & chats", "Orders & ERP", "Spreadsheets", "Past proposals"];
-const OUTPUTS = ["Decision support", "Forecasts & predictions", "Dashboards & reports", "Automated processes"];
+const SOURCES: { label: string; signal: Signal }[] = [
+  { label: "Documents and SOPs", signal: "blue" },
+  { label: "Emails and chats", signal: "vermilion" },
+  { label: "Orders and ERP records", signal: "sun" },
+  { label: "Spreadsheets and registers", signal: "mint" },
+  { label: "Past proposals and drawings", signal: "blue" },
+];
 
-function Column({ title, items, tone }: { title: string; items: string[]; tone: "light" | "dark" }) {
-  const dark = tone === "dark";
-  return (
-    <div
-      className={`rounded-[2px] border p-5 flex flex-col gap-2.5 ${
-        dark ? "bg-forest border-forest text-white" : "bg-white border-light-grey text-ink"
-      }`}
-    >
-      <p className={`font-display font-bold text-[15px] mb-1 ${dark ? "text-white" : "text-ink"}`}>{title}</p>
-      {items.map((item) => (
-        <span
-          key={item}
-          className={`text-[13px] rounded-[6px] px-3 py-2 border ${
-            dark ? "bg-white/10 border-white/20 text-white" : "bg-ivory border-light-grey text-mid-grey"
-          }`}
-        >
-          {item}
-        </span>
-      ))}
-    </div>
-  );
-}
+const OUTPUTS: { title: string; text: string; signal: Signal }[] = [
+  { title: "Decisions", text: "Answers with the source attached", signal: "blue" },
+  { title: "Forecasts", text: "Demand, cash and delays ahead", signal: "vermilion" },
+  { title: "Reports", text: "Dashboards built for you", signal: "sun" },
+  { title: "Automation", text: "Routine processes run end to end", signal: "mint" },
+];
 
-function Arrow() {
+function StepLabel({ n, children }: { n: string; children: string }) {
   return (
-    <div className="flex items-center justify-center text-royal" aria-hidden="true">
-      <svg className="hidden md:block" width="44" height="24" viewBox="0 0 44 24" fill="none">
-        <path d="M2 12h36m0 0l-8-8m8 8l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <svg className="md:hidden" width="24" height="32" viewBox="0 0 24 32" fill="none">
-        <path d="M12 2v24m0 0l-8-8m8 8l8-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </div>
+    <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+      <span className="text-white">{n}</span>
+      <span className="ml-3">{children}</span>
+    </p>
   );
 }
 
 export default function LlmFlowDiagram() {
   return (
     <figure className="w-full">
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1.1fr_auto_1fr] gap-4 md:gap-3 items-stretch">
-        <Column title="1. Your company data" items={SOURCES} tone="light" />
-        <Arrow />
-        <div className="rounded-[2px] bg-forest text-white p-6 flex flex-col items-center justify-center text-center gap-3 shadow-card">
-          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-            <circle cx="28" cy="28" r="26" stroke="#7B95FF" strokeWidth="2" />
-            <circle cx="28" cy="28" r="6" fill="#7B95FF" />
-            {[0, 60, 120, 180, 240, 300].map((deg) => {
-              const r = (deg * Math.PI) / 180;
-              const x = 28 + Math.cos(r) * 17;
-              const y = 28 + Math.sin(r) * 17;
-              return (
-                <g key={deg}>
-                  <line x1="28" y1="28" x2={x} y2={y} stroke="#7B95FF" strokeOpacity="0.6" strokeWidth="1.5" />
-                  <circle cx={x} cy={y} r="3.5" fill="#FFFFFF" />
-                </g>
-              );
-            })}
-          </svg>
-          <p className="font-display font-bold text-[18px]">2. Your company brain</p>
-          <p className="text-[13px] text-white/80 leading-relaxed max-w-[220px]">
-            A private AI model trained on your data and deployed on your premises. No external model learns from it.
-          </p>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-12 items-stretch">
+        <div>
+          <StepLabel n="01">What goes in</StepLabel>
+          <ul className="border-t border-white/15">
+            {SOURCES.map((s) => (
+              <li key={s.label} className="flex items-center gap-4 border-b border-white/15 py-4 text-[16px] text-white">
+                <span aria-hidden="true" className="h-3 w-3 shrink-0" style={{ backgroundColor: SIGNAL[s.signal].fill }} />
+                {s.label}
+              </li>
+            ))}
+          </ul>
         </div>
-        <Arrow />
-        <Column title="3. What it delivers" items={OUTPUTS} tone="light" />
+
+        <div className="flex flex-col">
+          <StepLabel n="02">Your company brain</StepLabel>
+          <div className="flex flex-1 flex-col justify-between p-7 md:p-8 min-h-[280px]" style={{ backgroundColor: SIGNAL.blue.fill, color: SIGNAL.blue.ink }}>
+            <p className="font-display font-semibold text-[clamp(30px,3vw,44px)] leading-[1.02] tracking-[-0.04em]">
+              One private model that knows your business.
+            </p>
+            <p className="mt-6 text-[15px] leading-relaxed text-white/85">
+              Trained on your records and deployed on your own servers or private cloud. No outside model learns from it, and you own it.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <StepLabel n="03">What comes out</StepLabel>
+          <ul className="grid grid-cols-2 gap-3">
+            {OUTPUTS.map((o) => (
+              <li
+                key={o.title}
+                className="flex aspect-square flex-col justify-end p-4 md:p-5"
+                style={{ backgroundColor: SIGNAL[o.signal].fill, color: SIGNAL[o.signal].ink }}
+              >
+                <span className="block font-display font-semibold text-[clamp(18px,1.6vw,22px)] leading-[1.05] tracking-[-0.03em] mb-1">{o.title}</span>
+                <span className="block text-[13px] leading-snug">{o.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <figcaption className="sr-only">
         Your company data trains a private AI model deployed on your premises. It becomes the company brain that supports

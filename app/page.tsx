@@ -46,7 +46,17 @@ const faqs = [
   {
     question: "How does an engagement start?",
     answer:
-      "With a fixed-scope pilot covering one function: its data, a private model in production, one priority process automated end to end and a live management dashboard, typically delivered in six to eight weeks. The pilot is fixed-price, quoted after a scoping call. Once it has proved its value, we extend the brain to further teams and processes.",
+      "With a pilot covering one function: its data, a private model in production, one priority process automated end to end and a live management dashboard. The pilot has a fixed scope and a fixed price, agreed after a scoping call. Once it has proved its value, we extend the brain to further teams and processes.",
+  },
+  {
+    question: "Can we see it working before we commit?",
+    answer:
+      "Yes. We set up a free demo of a company brain on sample data, so your team can ask it the questions they ask every day before any engagement starts. You can request it from the free AI brain demo page.",
+  },
+  {
+    question: "Which industries do you build for?",
+    answer:
+      "Manufacturers, packaging and printing firms, distributors, engineering and fabrication companies, chemicals and pharma, construction, logistics, and professional firms such as CA and legal practices. The approach works wherever a company's knowledge sits in documents, registers and a few people's heads.",
   },
   {
     question: "Do we need to buy servers or GPUs?",
@@ -113,6 +123,10 @@ const FLOORS: { n: string; title: string; text: string; href: string; signal: Si
   { n: "02 Packaging", title: "Packaging line", text: "Quotations, job tracking, artwork approvals and wastage", href: "/industries/packaging-printing", signal: "vermilion" },
   { n: "03 Distribution", title: "Distribution", text: "Orders from WhatsApp, price lists and receivables", href: "/industries/distribution", signal: "sun" },
   { n: "04 Engineering", title: "Service desk", text: "Enquiry to quote, technical proposals, spares and service", href: "/industries/engineering-fabrication", signal: "mint" },
+  { n: "05 Chemicals and pharma", title: "Lab and QA", text: "Batch records, COAs, customer specs and audit files", href: "/industries/chemicals-pharma", signal: "sun" },
+  { n: "06 Construction", title: "Project site", text: "Estimates, site progress, material and buyer dues", href: "/industries/construction-real-estate", signal: "mint" },
+  { n: "07 Logistics", title: "Fleet and lanes", text: "Rate quotes, consignment status and freight invoices", href: "/industries/logistics", signal: "blue" },
+  { n: "08 Professional services", title: "CA and legal firm", text: "Precedents, first drafts, notices and filing dates", href: "/industries/professional-services", signal: "vermilion" },
 ];
 
 const heroVideoSchema = {
@@ -147,13 +161,13 @@ export default function HomePage() {
         <div className="container-tbc pt-8 md:pt-10">
           <PosterMeta right="The Brain, company memory" className="text-white/60" />
         </div>
-        <div className="container-tbc pt-s6 pb-s6 md:pt-[96px] md:pb-s7 grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-16 items-center">
+        <div className="container-tbc pt-s6 pb-s6 md:pt-14 md:pb-16 grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-16 items-center">
           <div>
-            <h1 className="hero-1 font-display font-semibold text-white text-[clamp(38px,5.6vw,74px)] leading-[1.02] tracking-[-0.04em] mb-8 text-balance">
+            <h1 className="hero-1 font-display font-semibold text-white text-[clamp(36px,4.1vw,60px)] leading-[1.04] tracking-[-0.04em] mb-6 text-balance">
               Private AI for manufacturers and engineering firms,{" "}
               <span className="headline-muted">trained on your own documents and running on <span className="text-[#7B95FF]">your servers</span></span>
             </h1>
-            <p className="hero-2 font-sans text-[19px] text-white/75 leading-relaxed mb-10 max-w-[560px] text-pretty">
+            <p className="hero-2 font-sans text-[18px] text-white/75 leading-relaxed mb-8 max-w-[560px] text-pretty">
               Your team asks a question and gets the answer with the source page attached. Proposals, order follow-ups and reports run on the same system.
             </p>
             <div className="hero-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
@@ -165,7 +179,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="hero-4 w-full max-w-[460px] mx-auto">
+          <div className="hero-4 w-full max-w-[min(420px,50svh)] mx-auto">
             <BrainSphere label="The Brain: your company's documents and decisions as one private model" />
             <p className="mt-2 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Intelligence. Precision. Growth.</p>
           </div>
@@ -231,8 +245,9 @@ export default function HomePage() {
       {/* ── 1c. ONE BRAIN, ANY FLOOR: the reel's colour tiles ── */}
       <section className="bg-white py-s6 md:py-s7" aria-labelledby="floors-heading">
         <div className="container-tbc">
-          <h2 id="floors-heading" className="font-display font-semibold text-[clamp(30px,3.6vw,52px)] text-ink leading-[1.04] tracking-[-0.04em] mb-10 max-w-3xl text-balance">
-            Factory. Packaging line. Distribution. Service desk. <span className="text-royal">One brain.</span>
+          <h2 id="floors-heading" className="font-display font-semibold text-[clamp(28px,2.9vw,42px)] text-ink leading-[1.08] tracking-[-0.035em] mb-10 text-balance lg:text-wrap">
+            <span className="lg:whitespace-nowrap">Factory. Packaging line. Distribution. Service desk.</span>
+            <span className="block text-royal">One brain.</span>
           </h2>
           <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
             {FLOORS.map((f) => (
@@ -240,12 +255,12 @@ export default function HomePage() {
                 <Link
                   href={f.href}
                   prefetch={false}
-                  className="group flex flex-col justify-between aspect-square p-5 md:p-6 transition-transform duration-200 ease-tbc hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+                  className="group flex flex-col justify-between gap-6 h-full min-h-[190px] md:min-h-0 md:aspect-[5/4] p-5 md:p-6 transition-transform duration-200 ease-tbc hover:-translate-y-1 motion-reduce:hover:translate-y-0"
                   style={{ backgroundColor: SIGNAL[f.signal].fill, color: SIGNAL[f.signal].ink }}
                 >
                   <span className="text-[11px] font-semibold uppercase tracking-[0.16em] ">{f.n}</span>
                   <span>
-                    <span className="block font-display font-semibold text-[clamp(22px,2.4vw,32px)] leading-[1.02] tracking-[-0.035em] mb-2">{f.title}</span>
+                    <span className="block font-display font-semibold text-[clamp(20px,2vw,28px)] leading-[1.04] tracking-[-0.035em] mb-2">{f.title}</span>
                     <span className="block text-[14px] leading-snug group-hover:underline underline-offset-4">{f.text}</span>
                   </span>
                 </Link>
@@ -256,14 +271,14 @@ export default function HomePage() {
       </section>
 
       {/* ── 2. DATA TO BRAIN ── */}
-      <section id="how-it-works" className="bg-white py-s6 md:py-s7 scroll-mt-24" aria-labelledby="llm-heading">
+      <section id="how-it-works" className="bg-forest py-s6 md:py-s7 scroll-mt-24" aria-labelledby="llm-heading">
         <div className="container-tbc">
-          <div className="max-w-2xl mb-8">
-                        <h2 id="llm-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              From company data to company brain
+          <div className="max-w-3xl mb-12">
+            <h2 id="llm-heading" className="font-display font-semibold text-[clamp(30px,3.6vw,52px)] text-white leading-[1.04] tracking-[-0.04em] mb-4 text-balance">
+              From company data <span className="text-[#7B95FF]">to company brain</span>
             </h2>
-            <p className="text-body text-mid-grey text-pretty">
-              A private model trained on your records, connected to your systems and put to work on decisions and processes.
+            <p className="text-body text-white/70 text-pretty max-w-2xl">
+              The records your teams already keep become one private model, and that model is put to work on decisions and daily processes.
             </p>
           </div>
 
