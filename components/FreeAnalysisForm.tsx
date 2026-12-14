@@ -74,7 +74,7 @@ export default function FreeAnalysisForm() {
 
           <div className="lg:col-span-7">
             <Reveal delay={0.2}>
-              <div className="bg-white border border-light-grey rounded-[8px] p-8 shadow-card">
+              <div className="bg-white border border-light-grey rounded-[2px] p-8 shadow-card">
                 {status === "success" ? (
                   <div className="text-center py-8">
                     <div className="w-16 h-16 bg-ivory rounded-full flex items-center justify-center mx-auto mb-6 success-badge-pop">
@@ -95,14 +95,14 @@ export default function FreeAnalysisForm() {
                           href="/products"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Explore our products</span>
+                          <span className="font-semibold block text-royal group-hover:underline">Explore our products</span>
                           <span className="text-mid-grey text-xs">Software built for founder-led firms</span>
                         </Link>
                         <Link
                           href="/work"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Client case studies</span>
+                          <span className="font-semibold block text-royal group-hover:underline">Client case studies</span>
                           <span className="text-mid-grey text-xs">See problems we solve and results</span>
                         </Link>
                       </div>

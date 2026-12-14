@@ -162,6 +162,8 @@ export default function AboutPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "About" }]} />
 
       <Hero
+        label="About"
+        bgWord="TBC"
         title="We learn how your company works, then build the software and AI that run it"
         lead="Turbo Bytes Consulting is a technology consultancy in Greater Noida. We talk to every team, from the managing director to the interns, fix the processes that cost the most, and keep running what we build."
         cta={{ href: "/book-consultation", label: "Book a first call" }}

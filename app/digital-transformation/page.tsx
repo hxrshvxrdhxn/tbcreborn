@@ -124,6 +124,8 @@ export default function DigitalTransformationPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "Digital transformation" }]} />
 
       <Hero
+        label="Transformation"
+        bgWord="CHANGE"
         title="Digital transformation, from diagnosis to systems your team runs every day"
         lead="We don't write a strategy document and walk away. We talk to every team, build the software and models in-house around how your business works, and run them in production until your team is ready to take over."
         cta={{ href: "/book-consultation", label: "Book a consultation" }}

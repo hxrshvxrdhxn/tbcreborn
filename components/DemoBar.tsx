@@ -35,7 +35,7 @@ export default function DemoBar() {
   };
 
   return (
-    <div className="bg-[#0d3b28] text-white text-[14px]">
+    <div className="bg-[#0B0B0C] text-white text-[14px]">
       <div className="container-tbc flex items-center justify-center gap-3 py-2 relative pr-10">
         <p className="text-center leading-snug mr-8 sm:mr-0">
           <span className="sm:hidden">Free AI brain demo for your company. </span>

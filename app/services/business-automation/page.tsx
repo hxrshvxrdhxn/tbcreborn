@@ -125,6 +125,8 @@ export default function BusinessAutomationPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "Business automation" }]} />
 
       <Hero
+        label="Automation"
+        bgWord="FLOW"
         title="Automate the work that slows your business down"
         lead="We replace re-typing, chasing and waiting with connected systems: sales and order tools, approvals, dashboards and links to the software you already use."
         cta={{ href: "/book-consultation", label: "Find what to automate first" }}

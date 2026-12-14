@@ -9,28 +9,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Palette from the TBC Brain reel: warm paper, near-black ink, one electric blue.
         royal: {
-          DEFAULT: "#167A4E",
-          mid: "#1F8A5B",
-          light: "#E6F4EC",
+          DEFAULT: "#2A4FE0",
+          mid: "#2F5BFF",
+          light: "#DFE4F7",
         },
         gold: {
           DEFAULT: "rgb(var(--accent) / <alpha-value>)",
           bright: "rgb(var(--accent-bright) / <alpha-value>)",
-          light: "#E6F4EC",
+          light: "#DFE4F7",
         },
-        forest: "#13563A",
+        blue: { DEFAULT: "#2F5BFF", text: "#2A4FE0", ondark: "#7B95FF" },
+        paper: { DEFAULT: "#EDEBE6", deep: "#E3E0D9", light: "#F6F5F1" },
+        forest: "#0B0B0C",
         tbc: {
           emerald: {
-            DEFAULT: "#1A5C3A",
-            mid: "#247A4E",
-            light: "#E8F5EE",
+            DEFAULT: "#2A4FE0",
+            mid: "#2F5BFF",
+            light: "#DFE4F7",
           },
         },
-        ink: "#0B1A12",
-        ivory: "#F5F6F5",
-        "mid-grey": "#5B6B61",
-        "light-grey": "#E3EEE7",
+        ink: "#0B0B0C",
+        ivory: "#E3E0D9",
+        "mid-grey": "#64625E",
+        "light-grey": "#D3D0C9",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Arial", "sans-serif"],
@@ -63,13 +66,18 @@ const config: Config = {
         "s8": "144px",
       },
       borderRadius: {
-        sm: "4px",
-        DEFAULT: "8px",
-        lg: "12px",
+        // Poster edges: near-square corners everywhere except true circles.
+        sm: "2px",
+        DEFAULT: "2px",
+        md: "3px",
+        lg: "4px",
+        xl: "4px",
+        "2xl": "6px",
+        "3xl": "8px",
       },
       boxShadow: {
         card: "none",
-        "card-hover": "0 8px 24px rgba(11,26,18,0.06)",
+        "card-hover": "none",
       },
       transitionTimingFunction: {
         tbc: "cubic-bezier(0.22, 0.61, 0.36, 1)",

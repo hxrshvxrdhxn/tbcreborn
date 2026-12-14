@@ -97,7 +97,7 @@ export default function ContactClient() {
   };
 
   const inputBase =
-    "w-full font-sans text-[15px] text-ink bg-white border border-light-grey rounded-[8px] px-4 py-3 placeholder-mid-grey/60 outline-none transition-colors duration-150 focus:border-royal focus:ring-2 focus:ring-royal/10 shadow-sm";
+    "w-full font-sans text-[15px] text-ink bg-white border border-light-grey rounded-[2px] px-4 py-3 placeholder-mid-grey/60 outline-none transition-colors duration-150 focus:border-royal focus:ring-2 focus:ring-royal/10 shadow-sm";
   const inputError =
     "border-red-400 focus:border-red-400 focus:ring-red-100";
   const labelBase =
@@ -217,14 +217,14 @@ export default function ContactClient() {
                 </h2>
 
                 {formState === "success" ? (
-                  <div className="bg-white border border-light-grey rounded-[8px] shadow-card p-8 text-center">
+                  <div className="bg-white border border-light-grey rounded-[2px] shadow-card p-8 text-center">
                     <div className="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center mx-auto mb-4 success-badge-pop">
                       <svg
                         width="24"
                         height="24"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#1F8A5B"
+                        stroke="#2F5BFF"
                         strokeWidth="2.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -249,14 +249,14 @@ export default function ContactClient() {
                           href="/products"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Explore our products</span>
+                          <span className="font-semibold block text-royal group-hover:underline">Explore our products</span>
                           <span className="text-mid-grey text-xs">Software built for founder-led firms</span>
                         </Link>
                         <Link
                           href="/work"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Client case studies</span>
+                          <span className="font-semibold block text-royal group-hover:underline">Client case studies</span>
                           <span className="text-mid-grey text-xs">See problems we solve and results</span>
                         </Link>
                       </div>
@@ -272,7 +272,7 @@ export default function ContactClient() {
                   <form
                     onSubmit={handleSubmit(onSubmit)}
                     noValidate
-                    className="bg-white border border-light-grey rounded-[8px] shadow-card p-7 space-y-5"
+                    className="bg-white border border-light-grey rounded-[2px] shadow-card p-7 space-y-5"
                   >
                     {/* Honeypot field (hidden from real users) */}
                     <div style={{ display: "none" }} aria-hidden="true">

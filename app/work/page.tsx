@@ -222,7 +222,7 @@ export default function WorkPage() {
           {caseStudies.map((study) => (
             <article key={study.number} id={`case-${study.number}`} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 scroll-mt-28">
               <div className="lg:col-span-4">
-                <div className="relative aspect-[16/10] rounded-[8px] overflow-hidden mb-6">
+                <div className="relative aspect-[16/10] rounded-[2px] overflow-hidden mb-6">
                   <CaseArt kind={study.art} />
                 </div>
                 <h2 className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink leading-[1.2] mb-2">{study.title}</h2>
@@ -245,7 +245,7 @@ export default function WorkPage() {
                 {confirmedCases.has(study.number) && (
                   <div>
                     <h3 className="font-display font-semibold text-[18px] text-ink mb-3">What changed</h3>
-                    <ul className="list-disc pl-5 marker:text-forest space-y-2 text-[16px] text-ink leading-relaxed">
+                    <ul className="list-disc pl-5 marker:text-royal space-y-2 text-[16px] text-ink leading-relaxed">
                       {study.outcomes.map((o) => (
                         <li key={o}>{o.replace("→", "to")}</li>
                       ))}

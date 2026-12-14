@@ -66,7 +66,7 @@ export default function ExitOffer() {
         >
           ×
         </button>
-        <p className="text-[13px] font-semibold text-forest">Before you go</p>
+        <p className="text-[13px] font-semibold text-royal">Before you go</p>
         <h2 id="exit-offer-title" className="mt-1 font-display text-[24px] leading-tight font-bold text-ink text-balance">
           Is your company ready for its own private AI?
         </h2>

@@ -1,8 +1,8 @@
 // Crisp vector artwork for the "Three ways we work with you" cards.
 // Drawn in a 400×250 frame (16:10) and centred, so nothing is cropped at any width.
 
-const LINE = "#CFE8DA";
-const ACCENT = "#7FD1A6";
+const LINE = "#D3D0C9";
+const ACCENT = "#7B95FF";
 const s = { fill: "none", stroke: LINE, strokeWidth: 1.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, vectorEffect: "non-scaling-stroke" as const };
 
 function Frame({ id, children }: { id: string; children: React.ReactNode }) {
@@ -10,8 +10,8 @@ function Frame({ id, children }: { id: string; children: React.ReactNode }) {
     <svg viewBox="0 0 400 250" className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs>
         <linearGradient id={`bg-${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0E3F2A" />
-          <stop offset="1" stopColor="#17603F" />
+          <stop offset="0" stopColor="#161618" />
+          <stop offset="1" stopColor="#2A4FE0" />
         </linearGradient>
         <pattern id={`dots-${id}`} width="16" height="16" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.8" fill="#FFFFFF" opacity="0.07" />
@@ -47,7 +47,7 @@ function NeuralNet() {
       {lines}
       <polyline points={path.map((p) => p.join(",")).join(" ")} {...s} stroke={ACCENT} strokeWidth={2} />
       {layers.map((col, li) =>
-        col.map((y) => <circle key={`${li}-${y}`} cx={xs[li]} cy={y} r="6" {...s} fill="#0E3F2A" />)
+        col.map((y) => <circle key={`${li}-${y}`} cx={xs[li]} cy={y} r="6" {...s} fill="#161618" />)
       )}
       {path.map(([x, y]) => <circle key={`p${x}`} cx={x} cy={y} r="6" fill={ACCENT} stroke="none" />)}
     </Frame>
@@ -75,7 +75,7 @@ function Analysis() {
 function ProductSet() {
   const tile = (x: number, children: React.ReactNode, label: string) => (
     <g key={label} transform={`translate(${x},80)`}>
-      <rect width="66" height="66" rx="12" {...s} fill="#0E3F2A" opacity={0.9} />
+      <rect width="66" height="66" rx="2" {...s} fill="#161618" opacity={0.9} />
       {children}
       <text x="33" y="90" textAnchor="middle" fill={LINE} opacity={0.8} fontSize="11" fontFamily="Inter, system-ui, sans-serif" letterSpacing="0.5">{label}</text>
     </g>
@@ -104,7 +104,7 @@ function ProductSet() {
           return (
             <g key={i}>
               <line x1="33" y1="33" x2={x} y2={y} {...s} opacity={0.45} />
-              <circle cx={x} cy={y} r="3.5" {...s} fill="#0E3F2A" />
+              <circle cx={x} cy={y} r="3.5" {...s} fill="#161618" />
             </g>
           );
         })}

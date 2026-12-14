@@ -26,7 +26,7 @@ export default function YouTubeLite({
   if (isShort) {
     return (
       <div
-        className={`relative aspect-[9/16] w-full max-w-[320px] mx-auto overflow-hidden rounded-[8px] bg-forest ring-1 ring-black/10 shadow-[0_16px_40px_-16px_rgba(11,26,18,0.3)] ${className}`}
+        className={`relative aspect-[9/16] w-full max-w-[320px] mx-auto overflow-hidden rounded-[2px] bg-forest ring-1 ring-black/10 shadow-[0_16px_40px_-16px_rgba(11, 11, 12,0.3)] ${className}`}
       >
         {playing ? (
           <iframe
@@ -74,7 +74,7 @@ export default function YouTubeLite({
 
   return (
     <div
-      className={`relative aspect-video w-full max-w-full overflow-hidden rounded-[8px] bg-forest ring-1 ring-black/5 shadow-[0_20px_50px_-20px_rgba(11,26,18,0.35)] ${className}`}
+      className={`relative aspect-video w-full max-w-full overflow-hidden rounded-[2px] bg-forest ring-1 ring-black/5 shadow-[0_20px_50px_-20px_rgba(11, 11, 12,0.35)] ${className}`}
     >
       {playing ? (
         <iframe

@@ -74,7 +74,7 @@ export default function Footer() {
 
           {/* Col 2 — Services */}
           <div>
-            <h3 className="font-display font-semibold text-[15px] text-gold mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
               Services
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -94,7 +94,7 @@ export default function Footer() {
 
           {/* Col 3 — Products */}
           <div>
-            <h3 className="font-display font-semibold text-[15px] text-gold mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
               Products
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -114,7 +114,7 @@ export default function Footer() {
 
           {/* Col 4 — Company */}
           <div>
-            <h3 className="font-display font-semibold text-[15px] text-gold mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
               Company
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -134,7 +134,7 @@ export default function Footer() {
 
           {/* Col 5 — Contact & Locations */}
           <div>
-            <h3 className="font-display font-semibold text-[15px] text-gold mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
               Contact
             </h3>
             <ul className="space-y-2.5 text-sm text-white/75">

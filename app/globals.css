@@ -3,58 +3,46 @@
 @tailwind utilities;
 
 @layer base {
-  :root { --accent: 22 122 78; --accent-bright: 15 106 67; --on-accent: 255 255 255; }
-  .bg-forest, .bg-royal, .from-forest { --accent: 167 235 200; --accent-bright: 204 245 223; --on-accent: 11 26 18; }
-  .bg-forest .text-mid-grey, .bg-royal .text-mid-grey { color: rgb(226 242 233 / 0.82); }
-  .bg-forest .btn-primary { background-color: #A7EBC8; color: #0B1A12; }
-  .bg-forest .btn-primary:hover { background-color: #CCF5DF; }
-  /* light panels inside a green band (header dropdown, white cards) go back to the light-surface palette */
-  :is(.bg-forest, .bg-royal, .from-forest) :is(.bg-white, .bg-ivory) { --accent: 22 122 78; --accent-bright: 15 106 67; --on-accent: 255 255 255; }
-  :is(.bg-forest, .bg-royal) :is(.bg-white, .bg-ivory) .text-mid-grey { color: #5B6B61; }
-  :is(.bg-forest, .bg-royal) :is(.bg-white, .bg-ivory) .btn-primary { background-color: rgb(var(--accent)); color: #fff; }
-  /* depth: darker green on the big green bands, black for the closing CTA */
-  section.bg-forest { background-color: #0C3D2A; }
-  section.bg-royal { background-color: #0B1A12; --accent: 167 235 200; --accent-bright: 204 245 223; --on-accent: 11 26 18; }
+  /* TBC Brain reel palette: paper #EDEBE6, ink #0B0B0C, one electric blue #2F5BFF.
+     --accent is the blue used for text and fills on paper; dark bands switch it to a lighter blue. */
+  :root { --accent: 42 79 224; --accent-bright: 47 91 255; --on-accent: 255 255 255; }
+  .bg-forest, .bg-royal, .from-forest { --accent: 123 149 255; --accent-bright: 160 178 255; --on-accent: 11 11 12; }
+  .bg-forest .text-mid-grey, .bg-royal .text-mid-grey { color: #A8A6A1; }
+  /* Buttons stay the reel's solid blue on black, with white type. */
+  :is(.bg-forest, .bg-royal) :is(.btn-primary, .btn-gold) { background-color: #2F5BFF; color: #FFFFFF; }
+  :is(.bg-forest, .bg-royal) :is(.btn-primary, .btn-gold):hover { background-color: #4A70FF; }
+  /* light panels inside a dark band go back to the paper palette */
+  :is(.bg-forest, .bg-royal, .from-forest) :is(.bg-white, .bg-ivory) { --accent: 42 79 224; --accent-bright: 47 91 255; --on-accent: 255 255 255; }
+  :is(.bg-forest, .bg-royal) :is(.bg-white, .bg-ivory) .text-mid-grey { color: #64625E; }
 
-  /* Dark bands: a soft gradient instead of a flat fill or a glow, with a very faint
-     grain on top so the gradient doesn't look flat and digital. */
-  section.bg-forest, section.bg-royal { position: relative; isolation: isolate; }
-  section.bg-forest {
-    background-image:
-      radial-gradient(110% 90% at 100% 0%, rgba(74, 168, 120, 0.20) 0%, rgba(74, 168, 120, 0) 55%),
-      linear-gradient(170deg, #0F4632 0%, #0C3D2A 45%, #0A3423 100%);
-  }
-  section.bg-royal {
-    background-image:
-      radial-gradient(90% 120% at 50% 0%, rgba(33, 120, 80, 0.22) 0%, rgba(33, 120, 80, 0) 60%),
-      linear-gradient(180deg, #0D2118 0%, #0B1A12 100%);
-  }
+  /* Dark bands are flat ink, as in the reel, with the same faint film grain on top. */
+  section.bg-forest, section.bg-royal { position: relative; isolation: isolate; background-color: #0B0B0C; background-image: none; }
   section.bg-forest::before, section.bg-royal::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.07;
+    opacity: 0.09;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     background-size: 160px 160px;
   }
-  footer.bg-forest { background-color: #0C3122; }
+  footer.bg-forest { background-color: #0B0B0C; }
 
   :root {
-    --background: #FFFFFF;
-    --foreground: #0B1A12;
+    --background: #EDEBE6;
+    --foreground: #0B0B0C;
   }
 
   html {
-    background-color: #FFFFFF;
-    color: #0B1A12;
+    background-color: #EDEBE6;
+    color: #0B0B0C;
   }
 
   body {
     font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    background-color: #FFFFFF;
-    color: #0B1A12;
+    background-color: #EDEBE6;
+    color: #0B0B0C;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -64,9 +52,15 @@
     font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   }
 
-  /* Inter at display sizes reads best slightly tighter and a touch lighter, as on Apple's site */
-  h1, h2 { letter-spacing: -0.02em; }
-  h1.font-bold, h2.font-bold { font-weight: 650; }
+  /* Poster type, as in the reel: big, tight and semibold, never heavy. */
+  h1, h2 { letter-spacing: -0.035em; font-feature-settings: "ss01", "cv11"; }
+  h1 { line-height: 1.02; }
+  h1.font-bold, h2.font-bold { font-weight: 600; }
+  h3 { letter-spacing: -0.015em; }
+
+  /* Form fields sit a shade lighter than the paper so they read as places to type. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { background-color: #F6F5F1; }
+  ::selection { background: #2F5BFF; color: #FFFFFF; }
 
   * {
     box-sizing: border-box;
@@ -119,7 +113,7 @@
     font-size: clamp(28px, 3.2vw, 40px);
     line-height: 1.12;
     letter-spacing: -0.022em;
-    color: #0B1A12;
+    color: #0B0B0C;
     max-width: 760px;
   }
 
@@ -127,14 +121,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #167A4E;
+    background-color: #2F5BFF;
     color: #FFFFFF;
     font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     font-weight: 600;
     font-size: 15px;
     letter-spacing: 0.3px;
     padding: 14px 28px;
-    border-radius: 8px;
+    border-radius: 2px;
     border: none;
     cursor: pointer;
     text-decoration: none;
@@ -142,9 +136,9 @@
   }
 
   .btn-primary:hover {
-    background-color: #0F6A43;
+    background-color: #2A4FE0;
     transform: translateY(-1.5px);
-    box-shadow: 0 4px 14px -2px rgba(22, 122, 78, 0.28);
+    box-shadow: 0 4px 14px -2px rgba(47, 91, 255, 0.30);
   }
 
   .btn-primary:active {
@@ -163,7 +157,7 @@
     font-size: 15px;
     letter-spacing: 0.3px;
     padding: 14px 28px;
-    border-radius: 8px;
+    border-radius: 2px;
     border: none;
     cursor: pointer;
     text-decoration: none;
@@ -173,7 +167,7 @@
   .btn-gold:hover {
     background-color: rgb(var(--accent-bright));
     transform: translateY(-1.5px);
-    box-shadow: 0 4px 14px -2px rgba(11, 26, 18, 0.16);
+    box-shadow: 0 4px 14px -2px rgba(11, 11, 12, 0.16);
   }
 
   .btn-gold:active {
@@ -192,7 +186,7 @@
     font-size: 15px;
     letter-spacing: 0.3px;
     padding: 13px 27px;
-    border-radius: 8px;
+    border-radius: 2px;
     border: 1px solid rgb(var(--accent));
     cursor: pointer;
     text-decoration: none;
@@ -221,7 +215,7 @@
     font-size: 15px;
     letter-spacing: 0.3px;
     padding: 13px 27px;
-    border-radius: 8px;
+    border-radius: 2px;
     border: 1px solid rgba(255, 255, 255, 0.55);
     cursor: pointer;
     text-decoration: none;
@@ -241,7 +235,7 @@
   }
 
   .btn-ghost-white:focus-visible, .btn-ghost-gold:focus-visible, .btn-gold:focus-visible {
-    outline: 2px solid #A7EBC8;
+    outline: 2px solid #2F5BFF;
     outline-offset: 2px;
   }
   /* Card depth on hover */
@@ -250,7 +244,7 @@
   }
   .card-depth:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 28px -6px rgba(11, 26, 18, 0.09);
+    box-shadow: 0 10px 28px -6px rgba(11, 11, 12, 0.09);
   }
 
   /* Hit area expansion for small icons and links */
@@ -318,22 +312,22 @@
   }
 
   .table-container thead {
-    border-bottom: 1px solid rgba(11, 26, 18, 0.15);
+    border-bottom: 1px solid rgba(11, 11, 12, 0.15);
   }
 
   .table-container th {
     padding: 12px 16px;
     font-weight: 600;
-    color: #0B1A12;
+    color: #0B0B0C;
     font-size: 14px;
     letter-spacing: 0.01em;
-    border-bottom: 1px solid #E3EEE7;
+    border-bottom: 1px solid #D3D0C9;
   }
 
   .table-container td {
     padding: 12px 16px;
-    color: #0B1A12;
-    border-bottom: 1px solid #E3EEE7;
+    color: #0B0B0C;
+    border-bottom: 1px solid #D3D0C9;
     vertical-align: top;
   }
 
@@ -432,3 +426,53 @@ main h1 ~ * ~ * ~ * { animation-delay: 440ms; }
 
 /* The illustrations used to carry moving dots. They added motion without meaning, so they stay hidden. */
 .tbc-flow { display: none; }
+
+/* ── TBC Brain reel look ──
+   Sections that were white now sit on the reel's warm paper. Later in the file than the
+   Tailwind utilities, so it wins over .bg-white without touching text-white. */
+.bg-white { background-color: #EDEBE6; }
+.bg-ivory { background-color: #E3E0D9; }
+
+/* Poster frame: the small uppercase line with a hairline that opens and closes each reel frame. */
+.poster-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.poster-meta > * { opacity: 0.9; }
+
+/* Giant word set behind a dark band, as in the reel's ORDER, LOCAL and BRAIN frames. */
+.poster-bgword {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  white-space: nowrap;
+  color: #18181B;
+}
+
+/* Second half of a headline in grey, the reel's two-tone line. */
+.headline-muted { color: #8D8B86; }
+.bg-white .headline-muted, .bg-ivory .headline-muted { color: #8A8781; }
+
+/* Word-by-word rise for headlines that opt in, timed like the reel's captions. Off for reduced motion. */
+@keyframes wordRise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+.words-rise > span { display: inline-block; animation: wordRise 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .words-rise > span { animation: none !important; } }
+
+/* Blue text inside a black band uses the lighter blue so it stays readable. */
+:is(.bg-forest, .bg-royal) :is(.text-royal, .text-royal-mid, .text-gold) { color: #7B95FF; }
+:is(.bg-forest, .bg-royal) :is(.bg-white, .bg-ivory) :is(.text-royal, .text-gold) { color: #2A4FE0; }

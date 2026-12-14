@@ -43,8 +43,8 @@ export default function CookieBanner() {
       aria-label="Cookie consent banner"
       className="fixed bottom-0 inset-x-0 z-[99999] p-3 sm:p-4 text-ivory flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xl"
       style={{
-        background: "#13563A",
-        borderTop: "1px solid #A7EBC8",
+        background: "#0B0B0C",
+        borderTop: "1px solid #7B95FF",
         fontFamily: "var(--font-inter, sans-serif)",
       }}
     >
@@ -64,7 +64,7 @@ export default function CookieBanner() {
           type="button"
           onClick={onAccept}
           aria-label="Accept All"
-          className="flex-1 sm:flex-initial text-center px-4 py-2 text-[14px] font-semibold text-[#0B1A12] bg-[#A7EBC8] rounded-[6px] hover:bg-[#8ee0b4] transition-colors"
+          className="flex-1 sm:flex-initial text-center px-4 py-2 text-[14px] font-semibold text-[#0B0B0C] bg-[#7B95FF] rounded-[6px] hover:bg-[#7B95FF] transition-colors"
         >
           Accept All
         </button>

@@ -101,6 +101,8 @@ export default function AeoSeoGeoPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "SEO, AEO and GEO" }]} />
 
       <Hero
+        label="Search and AI visibility"
+        bgWord="FOUND"
         title="Get found on Google and named in AI answers"
         lead="More buyers now ask ChatGPT, Gemini and Perplexity which supplier to use. We help your business rank in search and get cited when those assistants answer."
         cta={{ href: "/free-ai-visibility-check", label: "Check your AI visibility for free" }}

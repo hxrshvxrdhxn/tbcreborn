@@ -14,8 +14,8 @@ export default function WhereBuyersLookDiagram() {
 
       <div className="max-w-4xl mx-auto">
         {/* Top Trigger: Buyer Enquiry */}
-        <div className="bg-white border border-[#167A4E]/30 rounded-[8px] p-4 text-center max-w-md mx-auto mb-6 shadow-xs">
-          <span className="text-[12px] font-semibold text-[#167A4E] block mb-0.5">Commercial buyer query</span>
+        <div className="bg-white border border-[#2F5BFF]/30 rounded-[2px] p-4 text-center max-w-md mx-auto mb-6 shadow-xs">
+          <span className="text-[12px] font-semibold text-[#2F5BFF] block mb-0.5">Commercial buyer query</span>
           <p className="text-[14px] font-medium text-ink italic">
             &ldquo;Which firms handle enterprise process automation and custom software?&rdquo;
           </p>
@@ -27,21 +27,21 @@ export default function WhereBuyersLookDiagram() {
             <path
               d="M150 0 L150 12 L50 12 L50 32"
               fill="none"
-              stroke="#167A4E"
+              stroke="#2F5BFF"
               strokeWidth="2"
               strokeDasharray="4 4"
             />
             <path
               d="M150 0 L150 32"
               fill="none"
-              stroke="#167A4E"
+              stroke="#2F5BFF"
               strokeWidth="2"
               strokeDasharray="4 4"
             />
             <path
               d="M150 0 L150 12 L250 12 L250 32"
               fill="none"
-              stroke="#167A4E"
+              stroke="#2F5BFF"
               strokeWidth="2"
               strokeDasharray="4 4"
             />
@@ -54,7 +54,7 @@ export default function WhereBuyersLookDiagram() {
           <div className="flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-bold text-[#0C3D2A] bg-[#0C3D2A]/10 px-2 py-0.5 rounded">SEO</span>
+                <span className="text-[11px] font-bold text-[#0B0B0C] bg-[#0B0B0C]/10 px-2 py-0.5 rounded">SEO</span>
                 <span className="text-[12px] text-mid-grey">Search Results</span>
               </div>
               <h4 className="font-display font-semibold text-[16px] text-ink mb-1.5">
@@ -64,7 +64,7 @@ export default function WhereBuyersLookDiagram() {
                 Crawl architecture, core web vitals, and topical relevance earning first-page organic clicks.
               </p>
             </div>
-            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#167A4E] font-medium">
+            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#2F5BFF] font-medium">
               Evaluates: Technical health and clear site structure
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function WhereBuyersLookDiagram() {
           <div className="flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-bold text-[#0C3D2A] bg-[#0C3D2A]/10 px-2 py-0.5 rounded">AEO</span>
+                <span className="text-[11px] font-bold text-[#0B0B0C] bg-[#0B0B0C]/10 px-2 py-0.5 rounded">AEO</span>
                 <span className="text-[12px] text-mid-grey">Answer Engines</span>
               </div>
               <h4 className="font-display font-semibold text-[16px] text-ink mb-1.5">
@@ -83,7 +83,7 @@ export default function WhereBuyersLookDiagram() {
                 Featured snippets, direct answer boxes, and voice search summaries extracted directly.
               </p>
             </div>
-            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#167A4E] font-medium">
+            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#2F5BFF] font-medium">
               Evaluates: 40–60w concise answer blocks
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function WhereBuyersLookDiagram() {
           <div className="flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-bold text-[#0C3D2A] bg-[#0C3D2A]/10 px-2 py-0.5 rounded">GEO</span>
+                <span className="text-[11px] font-bold text-[#0B0B0C] bg-[#0B0B0C]/10 px-2 py-0.5 rounded">GEO</span>
                 <span className="text-[12px] text-mid-grey">Generative Models</span>
               </div>
               <h4 className="font-display font-semibold text-[16px] text-ink mb-1.5">
@@ -102,7 +102,7 @@ export default function WhereBuyersLookDiagram() {
                 Direct conversational brand citations when buyers ask LLMs for vetted recommendations.
               </p>
             </div>
-            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#167A4E] font-medium">
+            <div className="pt-2.5 border-t border-light-grey text-[12px] text-[#2F5BFF] font-medium">
               Evaluates: Factual verification across the web and llms.txt
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function WhereBuyersLookDiagram() {
         {/* Bottom Unification */}
         <div className="mt-6 pt-4 border-t border-light-grey/80 text-center">
           <p className="text-[13px] font-medium text-ink">
-            <span className="text-[#167A4E] font-semibold">TBC Unified Result:</span> Your firm is recommended when buyers type, click, or prompt.
+            <span className="text-[#2F5BFF] font-semibold">TBC Unified Result:</span> Your firm is recommended when buyers type, click, or prompt.
           </p>
         </div>
       </div>

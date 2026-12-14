@@ -114,7 +114,7 @@ export default function BrainAssistant() {
                     <Link
                       href={m.entry.href}
                       onClick={() => track("assistant_source_click", { topic: m.entry?.id })}
-                      className="mt-1.5 inline-block text-[12px] font-semibold text-forest underline underline-offset-2"
+                      className="mt-1.5 inline-block text-[12px] font-semibold text-royal underline underline-offset-2"
                     >
                       Source: {m.entry.label}
                     </Link>
@@ -125,7 +125,7 @@ export default function BrainAssistant() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => track("click_whatsapp", { location: "assistant" })}
-                      className="mt-1.5 inline-block text-[12px] font-semibold text-forest underline underline-offset-2"
+                      className="mt-1.5 inline-block text-[12px] font-semibold text-royal underline underline-offset-2"
                     >
                       Ask on WhatsApp
                     </a>
@@ -173,7 +173,7 @@ export default function BrainAssistant() {
           <Link
             href="/free-ai-brain-demo"
             onClick={() => track("assistant_demo_click")}
-            className="block text-center text-[12px] py-2 bg-ivory text-forest font-semibold"
+            className="block text-center text-[12px] py-2 bg-ivory text-royal font-semibold"
           >
             Want one of these trained on your company&rsquo;s data? Free demo
           </Link>

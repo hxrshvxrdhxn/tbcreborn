@@ -180,7 +180,7 @@ export default async function HowToGuidePage({ params }: { params: { slug: strin
             [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-ink [&_th]:text-[14px] [&_th]:border-b [&_th]:border-light-grey
             [&_td]:px-4 [&_td]:py-3 [&_td]:text-ink/90 [&_td]:border-b [&_td]:border-light-grey/60 [&_td]:align-top
             [&_tbody_tr:last-child_td]:border-b-0
-            [&_tbody_tr:nth-child(even)]:bg-[#FAFAF8]
+            [&_tbody_tr:nth-child(even)]:bg-[#F6F5F1]
             [&_tbody_tr:hover]:bg-ivory/60
           "
           dangerouslySetInnerHTML={{ __html: wrappedHtml }} 

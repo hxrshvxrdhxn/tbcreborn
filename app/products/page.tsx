@@ -286,9 +286,9 @@ export default function ProductsPage() {
           <div className="container-tbc max-w-3xl">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 items-center">
               <div>
-                                <h3 className="font-display font-semibold text-[22px] text-ink mb-2">{toolsShort.title}</h3>
+                                <h3 className="font-display font-semibold text-[22px] text-ink mb-2">A one-minute tour of seven of them</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  A short overview of seven applications, each built to remove a specific operational bottleneck.
+                  The short film covers seven of the {PRODUCTS.length} applications, each built to remove one operational bottleneck.
                 </p>
                 <Link href="/book-consultation" className="btn-primary inline-flex text-[14px] py-2 px-4">
                   Request a live walkthrough
@@ -319,7 +319,7 @@ export default function ProductsPage() {
               <div
                 key={p.id}
                 id={p.id}
-                className="scroll-mt-24 bg-white border border-light-grey rounded-[8px] p-6 flex flex-col justify-between"
+                className="scroll-mt-24 bg-white border border-light-grey rounded-[2px] p-6 flex flex-col justify-between"
               >
                 <div>
                   <h3 className="font-display font-bold text-[24px] text-ink mb-3">{p.name}</h3>

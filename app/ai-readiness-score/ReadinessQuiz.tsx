@@ -61,13 +61,13 @@ export default function ReadinessQuiz() {
   };
 
   const inputClass =
-    "w-full text-[15px] text-ink bg-white border border-light-grey rounded-[8px] px-4 py-3 outline-none focus:border-royal focus:ring-2 focus:ring-royal/10";
+    "w-full text-[15px] text-ink bg-white border border-light-grey rounded-[2px] px-4 py-3 outline-none focus:border-royal focus:ring-2 focus:ring-royal/10";
 
   return (
     <div className="space-y-8">
       <ol className="space-y-6">
         {readinessQuestions.map((q, qi) => (
-          <li key={q.id} className="bg-white border border-light-grey rounded-[8px] p-6 sm:p-7">
+          <li key={q.id} className="bg-white border border-light-grey rounded-[2px] p-6 sm:p-7">
             <fieldset>
               <legend className="font-display font-bold text-[18px] text-ink leading-snug mb-4">
                 <span className="text-royal mr-2">{qi + 1}.</span>
@@ -79,14 +79,14 @@ export default function ReadinessQuiz() {
                   return (
                     <label
                       key={o.label}
-                      className={`flex items-start gap-3 cursor-pointer rounded-[8px] border px-4 py-3 text-[15px] leading-snug transition-colors ${
+                      className={`flex items-start gap-3 cursor-pointer rounded-[2px] border px-4 py-3 text-[15px] leading-snug transition-colors ${
                         checked ? "border-forest bg-forest/5 text-ink" : "border-light-grey text-ink/80 hover:border-forest/40"
                       }`}
                     >
                       <input
                         type="radio"
                         name={q.id}
-                        className="mt-1 accent-[#13563A]"
+                        className="mt-1 accent-[#0B0B0C]"
                         checked={checked}
                         onChange={() => setAnswers((a) => ({ ...a, [q.id]: oi }))}
                       />
@@ -110,7 +110,7 @@ export default function ReadinessQuiz() {
       </div>
 
       {showResult && answered === total && (
-        <section id="readiness-result" className="bg-forest text-white rounded-[8px] p-7 sm:p-10 scroll-mt-28" aria-live="polite">
+        <section id="readiness-result" className="bg-forest text-white rounded-[2px] p-7 sm:p-10 scroll-mt-28" aria-live="polite">
           <p className="text-white/70 text-[14px] font-semibold mb-2">Your AI readiness score</p>
           <p className="font-display font-bold text-[56px] leading-none mb-4">
             {result.percent}
@@ -125,7 +125,7 @@ export default function ReadinessQuiz() {
             ))}
           </ol>
 
-          <div className="bg-white text-ink rounded-[8px] p-6 sm:p-8">
+          <div className="bg-white text-ink rounded-[2px] p-6 sm:p-8">
             {status === "sent" ? (
               <div>
                 <h3 className="font-display font-bold text-[20px] mb-2">Sent. We will be in touch within one working day.</h3>

@@ -48,7 +48,7 @@ export default function CallProcess({
           What happens on the call
         </h2>
 
-        <ol className="list-decimal pl-6 space-y-5 mb-10 marker:font-display marker:font-semibold marker:text-forest">
+        <ol className="list-decimal pl-6 space-y-5 mb-10 marker:font-display marker:font-semibold marker:text-royal">
           {CALL_PROCESS_STEPS.map((step) => (
             <li key={step.number} className="pl-2">
               <h3 className="font-display font-bold text-[16px] text-ink leading-snug mb-1">
@@ -71,7 +71,7 @@ export default function CallProcess({
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-ink leading-[1.2]">
             What happens on the call
           </h2>
-          <ol className="list-decimal pl-6 space-y-6 marker:font-display marker:font-semibold marker:text-forest">
+          <ol className="list-decimal pl-6 space-y-6 marker:font-display marker:font-semibold marker:text-royal">
             {CALL_PROCESS_STEPS.map((step) => (
               <li key={step.number} className="pl-2">
                 <h3 className="font-display font-semibold text-[17px] text-ink leading-snug mb-1">

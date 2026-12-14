@@ -76,13 +76,13 @@ export default function AiVisibilityForm() {
     }
   };
 
-  const inputClass = "w-full font-sans text-[15px] text-ink bg-white border border-light-grey rounded-[8px] px-4 py-3 placeholder-mid-grey/60 outline-none transition-colors duration-150 focus:border-royal focus:ring-2 focus:ring-royal/10 shadow-sm";
+  const inputClass = "w-full font-sans text-[15px] text-ink bg-white border border-light-grey rounded-[2px] px-4 py-3 placeholder-mid-grey/60 outline-none transition-colors duration-150 focus:border-royal focus:ring-2 focus:ring-royal/10 shadow-sm";
   const labelClass = "block text-[14px] font-semibold text-ink mb-1.5";
 
   if (status === "success") {
     return (
-      <div className="bg-white border border-light-grey rounded-[8px] p-8 shadow-card text-center">
-        <div className="w-12 h-12 bg-forest/10 rounded-full flex items-center justify-center mx-auto mb-4 text-forest">
+      <div className="bg-white border border-light-grey rounded-[2px] p-8 shadow-card text-center">
+        <div className="w-12 h-12 bg-forest/10 rounded-full flex items-center justify-center mx-auto mb-4 text-royal">
           <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
@@ -101,7 +101,7 @@ export default function AiVisibilityForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border border-light-grey rounded-[8px] p-6 sm:p-8 shadow-card">
+    <form onSubmit={handleSubmit} className="bg-white border border-light-grey rounded-[2px] p-6 sm:p-8 shadow-card">
       {status === "error" && (
         <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 text-[14px] rounded-[6px]">
           {errorMessage}

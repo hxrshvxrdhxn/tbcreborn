@@ -78,6 +78,8 @@ export default function EngagementPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "How we work" }]} />
 
       <Hero
+        label="How we work"
+        bgWord="WORK"
         title="We agree what success looks like before we start, then work to it"
         lead="You pay for a result we've both written down, not for hours. Here are the three ways most clients start."
         cta={{ href: "/book-consultation", label: "Book a first call" }}

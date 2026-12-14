@@ -54,9 +54,9 @@ export default function Navigation() {
   return (
     <header className="sticky top-0 z-50">
       <div
-        className={`bg-forest border-b-2 border-gold transition-[margin,border-radius,box-shadow,transform,max-width] duration-300 ease-out ${
+        className={`bg-forest border-b border-white/15 transition-[margin,border-radius,box-shadow,transform,max-width] duration-300 ease-out ${
           floating
-            ? "lg:mx-auto lg:max-w-[1232px] lg:rounded-[8px] lg:border-b-0 lg:translate-y-3 lg:shadow-[0_12px_32px_rgba(8,38,24,0.28)]"
+            ? "lg:mx-auto lg:max-w-[1232px] lg:rounded-[2px] lg:border-b-0 lg:translate-y-3 lg:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
             : "lg:max-w-full"
         }`}
       >
@@ -95,7 +95,7 @@ export default function Navigation() {
                 {/* Services Dropdown */}
                 {link.label === "Services" && (
                   <div className="absolute top-full left-0 hidden group-hover:block z-50 min-w-[240px] pt-1">
-                    <div className="bg-white border border-light-grey rounded-[8px] shadow-lg p-6 grid grid-cols-3 gap-8 w-[720px]">
+                    <div className="bg-white border border-light-grey rounded-[2px] shadow-lg p-6 grid grid-cols-3 gap-8 w-[720px]">
                       {[
                         {
                           heading: "Consulting & Automation",
@@ -148,7 +148,7 @@ export default function Navigation() {
                 {/* Insights Dropdown */}
                 {link.label === "Insights" && (
                   <div className="absolute top-full left-0 hidden group-hover:block z-50 min-w-[200px] pt-1">
-                    <div className="bg-white border border-light-grey rounded-[8px] shadow-lg p-4 w-[240px]">
+                    <div className="bg-white border border-light-grey rounded-[2px] shadow-lg p-4 w-[240px]">
                       <p className="text-[12px] font-semibold text-mid-grey mb-2">Knowledge Base</p>
                       <ul className="flex flex-col gap-1">
                         <li>
