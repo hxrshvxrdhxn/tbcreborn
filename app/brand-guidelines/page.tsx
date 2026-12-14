@@ -114,14 +114,14 @@ export default function BrandGuidelinesPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
               <ColorSwatch name="Ink" hex="#0B0B0C" className="bg-forest" />
               <ColorSwatch name="Paper" hex="#EDEBE6" className="bg-paper border border-light-grey" textColor="text-ink" />
-              <ColorSwatch name="TBC green" hex="#13563A" className="bg-brand" />
+              <ColorSwatch name="Signal Blue" hex="#2F5BFF" className="bg-blue" />
               <ColorSwatch name="Grey" hex="#64625E" className="bg-mid-grey" />
             </div>
 
             <h3 className="font-display text-xl font-semibold text-ink mb-2">Colour set</h3>
             <p className="text-mid-grey mb-6 max-w-2xl">Used as solid fields with ink type on them, or as accents on black. Never as gradients, and never as small text on paper. Each product family keeps one colour.</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-              <ColorSwatch name="TBC green" hex="#13563A" className="bg-brand" />
+              <ColorSwatch name="Signal blue" hex="#2F5BFF" className="bg-blue" />
               <ColorSwatch name="Vermilion" hex="#FF4A1C" className="bg-[#FF4A1C]" textColor="text-ink" />
               <ColorSwatch name="Sun" hex="#FFC22E" className="bg-[#FFC22E]" textColor="text-ink" />
               <ColorSwatch name="Mint" hex="#1FC28B" className="bg-[#1FC28B]" textColor="text-ink" />
@@ -130,10 +130,17 @@ export default function BrandGuidelinesPage() {
             {/* Accents */}
             <h3 className="font-display text-xl font-semibold text-ink mb-6">Supporting tones</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-              <ColorSwatch name="Green for text" hex="#13563A" className="bg-royal" />
-              <ColorSwatch name="Green on black" hex="#8FD3AE" className="bg-brand-ondark" textColor="text-ink" />
+              <ColorSwatch name="Blue for text" hex="#2A4FE0" className="bg-royal" />
+              <ColorSwatch name="Blue on black" hex="#7B95FF" className="bg-blue-ondark" textColor="text-ink" />
               <ColorSwatch name="Deep paper" hex="#E3E0D9" className="bg-paper-deep border border-light-grey" textColor="text-ink" />
               <ColorSwatch name="Hairline" hex="#D3D0C9" className="bg-light-grey" textColor="text-mid-grey" />
+            </div>
+
+            <h3 className="font-display text-xl font-semibold text-ink mb-2">TBC green</h3>
+            <p className="text-mid-grey mb-6 max-w-2xl">The green from the logo and business cards. Kept for the places people reach us: booking buttons, the closing call to action and the contact page.</p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+              <ColorSwatch name="TBC green" hex="#13563A" className="bg-[#13563A]" />
+              <ColorSwatch name="Green on black" hex="#8FD3AE" className="bg-[#8FD3AE]" textColor="text-ink" />
             </div>
           </section>
         </Reveal>

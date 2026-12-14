@@ -2,7 +2,7 @@
 // Drawn in a 400×250 frame (16:10) and centred, so nothing is cropped at any width.
 
 const LINE = "#D3D0C9";
-const ACCENT = "#8FD3AE";
+const ACCENT = "#7B95FF";
 const s = { fill: "none", stroke: LINE, strokeWidth: 1.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, vectorEffect: "non-scaling-stroke" as const };
 
 function Frame({ id, children }: { id: string; children: React.ReactNode }) {
@@ -11,7 +11,7 @@ function Frame({ id, children }: { id: string; children: React.ReactNode }) {
       <defs>
         <linearGradient id={`bg-${id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#161618" />
-          <stop offset="1" stopColor="#13563A" />
+          <stop offset="1" stopColor="#2A4FE0" />
         </linearGradient>
         <pattern id={`dots-${id}`} width="16" height="16" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.8" fill="#FFFFFF" opacity="0.07" />
