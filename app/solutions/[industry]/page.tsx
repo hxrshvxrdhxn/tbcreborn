@@ -153,7 +153,7 @@ export default async function IndustrySolutionsPage({ params }: IndustryPageProp
                 <Link
                   key={entry.slug}
                   href={`/solutions/${params.industry}/${entry.slug}`}
-                  className="block p-6 rounded-lg border border-light-grey bg-white hover:border-royal hover:shadow-md transition-all group"
+                  className="block p-6 h-full bg-paper-light border border-ink/15 border-t-4 border-t-[#2F5BFF] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 group"
                 >
                   <h3 className="font-display font-semibold text-[18px] text-ink group-hover:text-royal transition-colors mb-2">
                     {entry.title}

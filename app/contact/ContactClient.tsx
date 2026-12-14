@@ -107,13 +107,31 @@ export default function ContactClient() {
   return (
     <div className="tone-contact">
       {/* ── HERO ── */}
-      <section className="bg-forest py-s5 md:py-s6 relative overflow-hidden">
+      <section className="bg-forest pt-s6 pb-s6 md:pt-s7 relative overflow-hidden">
         <div className="container-tbc relative z-10">
           <Reveal>
-            <h1 className="font-display font-bold text-white text-[clamp(28px,4vw,40px)] leading-[1.15] tracking-[-0.5px] max-w-2xl">
-              Tell us what you need
+            <h1 className="font-display font-semibold text-white text-[clamp(34px,5vw,64px)] leading-[1.02] tracking-[-0.04em] max-w-3xl mb-6 text-balance">
+              Tell us what you <span className="text-[#8FD3AE]">need</span>
             </h1>
+            <p className="text-[19px] text-white/75 leading-relaxed max-w-2xl text-pretty mb-12">
+              Write to us, call or send a WhatsApp message. A person reads every enquiry and replies within one business day.
+            </p>
           </Reveal>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4" aria-label="What happens after you write">
+            {[
+              { n: "01", t: "We reply within one business day", d: "A person reads your message and answers it, usually the same day.", bg: "#13563A", ink: "#FFFFFF" },
+              { n: "02", t: "A 30-minute call", d: "We ask how the work runs today and where it costs you most.", bg: "#1FC28B", ink: "#0B0B0C" },
+              { n: "03", t: "A written scope and price", d: "If we can help, you get the scope, timeline and price in writing before any work begins.", bg: "#EDEBE6", ink: "#0B0B0C" },
+            ].map((step) => (
+              <li key={step.n} className="flex flex-col justify-between gap-8 min-h-[180px] p-5 md:p-6" style={{ backgroundColor: step.bg, color: step.ink }}>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em]">Step {step.n}</span>
+                <span>
+                  <span className="block font-display font-semibold text-[clamp(20px,2vw,26px)] leading-[1.06] tracking-[-0.03em] mb-2">{step.t}</span>
+                  <span className="block text-[14px] leading-snug opacity-80">{step.d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -130,39 +148,26 @@ export default function ContactClient() {
 
                 <ul className="space-y-6 flex-1 flex flex-col">
                   <li>
-                    <p className="font-display font-semibold text-[14px] text-mid-grey mb-1.5">
-                      Phone
-                    </p>
-                    <a
-                      href="tel:+919354784377"
-                      className="font-sans text-[16px] text-ink hover:text-royal transition-colors duration-150 underline underline-offset-2"
-                    >
-                      +91 93547 84377
-                    </a>
-                  </li>
-                  <li>
-                    <p className="font-display font-semibold text-[14px] text-mid-grey mb-1.5">
-                      Email
-                    </p>
-                    <a
-                      href="mailto:info@turbobytesconsulting.com"
-                      className="font-sans text-[16px] text-ink hover:text-royal transition-colors duration-150 underline underline-offset-2"
-                    >
-                      info@turbobytesconsulting.com
-                    </a>
-                  </li>
-                  <li>
-                    <p className="font-display font-semibold text-[14px] text-mid-grey mb-1.5">
-                      WhatsApp
-                    </p>
-                    <a
-                      href="https://wa.me/919354784377"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-sans text-[16px] text-ink hover:text-royal transition-colors duration-150 underline underline-offset-2"
-                    >
-                      +91 93547 84377
-                    </a>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-ink/15 border border-ink/15">
+                      {[
+                        { label: "Email", value: "info@turbobytesconsulting.com", href: "mailto:info@turbobytesconsulting.com", wide: true },
+                        { label: "Phone", value: "+91 93547 84377", href: "tel:+919354784377" },
+                        { label: "WhatsApp", value: "+91 93547 84377", href: "https://wa.me/919354784377", external: true },
+                      ].map((c, n) => (
+                        <a
+                          key={c.label}
+                          href={c.href}
+                          {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          className={`group bg-paper-light p-5 flex flex-col gap-4 hover:bg-white transition-colors duration-150 ${c.wide ? "sm:col-span-2" : ""}`}
+                        >
+                          <span className="flex items-center gap-3">
+                            <span aria-hidden="true" className="h-3 w-3" style={{ backgroundColor: n === 0 ? "#13563A" : "#1FC28B" }} />
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mid-grey">{c.label}</span>
+                          </span>
+                          <span className="font-sans text-[15px] text-ink break-words underline underline-offset-2 decoration-ink/30 group-hover:decoration-ink">{c.value}</span>
+                        </a>
+                      ))}
+                    </div>
                   </li>
                   <li className="flex-1 flex flex-col">
                     <p className="font-display font-semibold text-[14px] text-mid-grey mb-1.5">

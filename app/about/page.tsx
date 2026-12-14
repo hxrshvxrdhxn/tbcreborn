@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { Breadcrumb, Hero, Block, Items, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
+import Link from "next/link";
+import { Breadcrumb, Hero, Block, Items, Faqs, CtaBand, FactBand, ColourTiles, CYCLE, jsonLd } from "@/components/page/Sections";
+import { SIGNAL } from "@/lib/colours";
+import { industries } from "@/lib/industries";
 import { BothHalves, ProcessToday, ProcessWithSoftware } from "@/components/Illustrations";
 
 export const metadata: Metadata = {
@@ -170,15 +173,33 @@ export default function AboutPage() {
         cta={{ href: "/book-consultation", label: "Book a first call" }}
       />
 
-      <Block title="What we do">
-        <div className="space-y-5 text-[17px] text-mid-grey leading-relaxed max-w-3xl">
+      <FactBand
+        title="TBC, in facts we can stand behind"
+        facts={[
+          { big: "2022", text: "Business started on 4 March 2022" },
+          { big: "11", text: "applications built in-house, all running on one company brain" },
+          { big: `${industries.length}`, text: "industries we build for, from factories to professional firms" },
+          { big: "Greater Noida", text: "where we are based, working with clients in India and abroad" },
+        ]}
+      />
+
+      <Block title="What we do" intro="One team covers the whole path, from the first conversation to software running in your business.">
+        <div className="space-y-5 text-[17px] text-mid-grey leading-relaxed max-w-3xl mb-10">
           <p>
             We train private AI models on a company&apos;s own documents, records and history, and run them on the client&apos;s own servers or private cloud. That model becomes the company brain: it answers questions, prepares reports and forecasts, and runs routine processes. It never trains anyone else&apos;s model, and the client owns it.
           </p>
-          <p>
-            On top of it we automate processes and switch on ready-made applications for proposals, technical questions, orders, quality and service. The same team builds custom software, leads digital transformation and handles search and AI visibility. We build in-house where we can, so fewer outside tools touch client data.
-          </p>
         </div>
+        <ColourTiles
+          cols={2}
+          tiles={[
+            { label: "Practice 01", title: "Company brain", text: "A private model trained on your own data, on your servers", href: "/services/custom-llm" },
+            { label: "Practice 02", title: "Ready-made applications", text: "Proposals, orders, quality, service and more, on the same brain", href: "/products" },
+            { label: "Practice 03", title: "Process automation", text: "Routine work taken off people's desks, end to end", href: "/services/business-automation" },
+            { label: "Practice 04", title: "Custom software", text: "Software built around how your business already works", href: "/services/custom-software-development" },
+            { label: "Practice 05", title: "Digital transformation", text: "A planned move off paper, spreadsheets and inboxes", href: "/digital-transformation" },
+            { label: "Practice 06", title: "Search and AI visibility", text: "Found on Google and named in AI answers", href: "/services/aeo-seo-geo" },
+          ]}
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
           <figure>
             <ProcessToday />
@@ -188,6 +209,27 @@ export default function AboutPage() {
           </figure>
         </div>
       </Block>
+
+      <section className="bg-ivory py-s7" aria-labelledby="industries-heading">
+        <div className="container-tbc">
+          <h2 id="industries-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 max-w-3xl text-balance">
+            The industries we build for
+          </h2>
+          <p className="text-[16px] text-mid-grey leading-relaxed max-w-2xl mb-10 text-pretty">
+            Each one has its own page on the processes that usually cost the most, and what we do about them.
+          </p>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-ink/15 border border-ink/15">
+            {industries.map((ind, n) => (
+              <li key={ind.slug} className="bg-paper-light">
+                <Link href={`/industries/${ind.slug}`} prefetch={false} className="group flex flex-col justify-between gap-6 h-full min-h-[130px] p-5">
+                  <span aria-hidden="true" className="h-3 w-3" style={{ backgroundColor: SIGNAL[CYCLE[n % 4]].fill }} />
+                  <span className="font-display font-semibold text-[18px] leading-snug text-ink group-hover:underline underline-offset-4">{ind.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {founderNote.length > 0 && (
         <Block title="Who runs TBC" tone="ivory">
@@ -208,11 +250,11 @@ export default function AboutPage() {
       </Block>
 
       <Block title="Company details" tone="ivory">
-        <dl className="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-x-8 gap-y-4 text-[16px] max-w-3xl">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-ink/15 border border-ink/15">
           {companyFacts.map((fact) => (
-            <div key={fact.label} className="contents">
-              <dt className="font-display font-semibold text-ink">{fact.label}</dt>
-              <dd className="text-mid-grey">
+            <div key={fact.label} className="bg-paper-light p-5">
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mid-grey mb-2">{fact.label}</dt>
+              <dd className="text-[16px] text-ink leading-snug">
                 {fact.href ? (
                   <a
                     href={fact.href}

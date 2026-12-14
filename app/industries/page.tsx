@@ -28,15 +28,16 @@ export default function IndustriesIndex() {
       </section>
       <section className="bg-ivory py-s6 md:py-s7">
         <div className="container-tbc grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {industries.map((i) => (
+          {industries.map((i, n) => (
             <Link
               key={i.slug}
               href={`/industries/${i.slug}`}
-              className="group bg-white border border-light-grey rounded-[2px] p-7 flex flex-col gap-3 hover:border-forest/50 transition-colors"
+              className="group bg-paper-light border border-ink/15 p-7 flex flex-col gap-3 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200"
+              style={{ borderTop: `8px solid ${["#2F5BFF", "#FF4A1C", "#FFC22E", "#1FC28B"][n % 4]}` }}
             >
               <h2 className="font-display font-bold text-[20px] text-ink">{i.name}</h2>
               <p className="text-[15px] text-mid-grey leading-relaxed">{i.headline}</p>
-              {i.questions?.[0] && <p className="text-[14px] text-royal italic mt-auto">&ldquo;{i.questions[0]}&rdquo;</p>}
+              {i.questions?.[0] && <p className="text-[14px] text-ink mt-auto">&ldquo;{i.questions[0]}&rdquo;</p>}
               <span className="text-royal font-semibold text-[14px] group-hover:underline">See the page</span>
             </Link>
           ))}

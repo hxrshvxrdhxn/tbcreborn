@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import CallProcess from "@/components/CallProcess";
-import { Breadcrumb, Hero, Block, Items, Steps, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
+import { Breadcrumb, Hero, Block, Items, Steps, Faqs, CtaBand, FactBand, ColourTiles, jsonLd } from "@/components/page/Sections";
+import LlmFlowDiagram from "@/components/LlmFlowDiagram";
 import ServiceFooter from "@/components/ServiceFooter";
 
 const TITLE = "Company Brain: Private AI Model Training on Your Company Data | Turbo Bytes Consulting";
@@ -223,6 +223,15 @@ export default function CustomLLMPage() {
         }
       />
 
+      <section className="bg-forest py-s6 md:py-s7" aria-labelledby="flow-heading">
+        <div className="container-tbc">
+          <h2 id="flow-heading" className="font-display font-semibold text-[clamp(28px,3.2vw,46px)] text-white leading-[1.04] tracking-[-0.04em] mb-12 max-w-3xl text-balance">
+            How your records <span className="text-[#7B95FF]">become a brain</span>
+          </h2>
+          <LlmFlowDiagram />
+        </div>
+      </section>
+
       <Block
         id="pilot"
         title="What the first pilot covers"
@@ -230,6 +239,16 @@ export default function CustomLLMPage() {
       >
         <Items items={pilot} />
       </Block>
+
+      <FactBand
+        title="The pilot, in plain numbers"
+        facts={[
+          { big: "1", text: "function and one measurable result to start, chosen with you" },
+          { big: "3", text: "data sources connected, cleaned and indexed in the pilot" },
+          { big: "100+", text: "real business questions used to test accuracy before go-live" },
+          { big: "30 days", text: "of hands-on support after launch, then a review against the agreed measures" },
+        ]}
+      />
 
       <Block title="The problems it deals with" tone="ivory">
         <Items items={problems.map((p) => ({ title: p.title, text: p.description }))} />
@@ -240,19 +259,7 @@ export default function CustomLLMPage() {
         title="Applications that run on it"
         intro="Once the brain is in place, these applications can be switched on in weeks. Each one is already built."
       >
-        <Items
-          items={agents.map((a) => ({
-            title: a.title,
-            text: (
-              <>
-                {a.text}{" "}
-                <Link href={a.href} prefetch={false} className="text-royal underline underline-offset-4">
-                  See {a.product}
-                </Link>
-              </>
-            ),
-          }))}
-        />
+        <ColourTiles cols={2} tiles={agents.map((a) => ({ label: a.product, title: a.title, text: a.text, href: a.href }))} />
       </Block>
 
       <Block title="What a full deployment includes" tone="ivory">

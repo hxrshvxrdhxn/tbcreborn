@@ -121,7 +121,7 @@ export default async function SolutionsIndexPage() {
                     <div className="flex items-center justify-between mb-6">
                       <h2 className="font-display font-bold text-[22px] text-ink flex items-center gap-3">
                         <span>{industry}</span>
-                        <span className="text-xs font-sans font-normal text-mid-grey px-2.5 py-0.5 rounded-full bg-light-grey/40">
+                        <span className="text-[11px] font-sans font-semibold uppercase tracking-[0.16em] text-mid-grey">
                           {group.items.length} {group.items.length === 1 ? "solution" : "solutions"}
                         </span>
                       </h2>
@@ -137,7 +137,7 @@ export default async function SolutionsIndexPage() {
                         <Link
                           key={entry.slug}
                           href={`/solutions/${entry.industrySlug || group.industrySlug}/${entry.slug}`}
-                          className="block p-6 rounded-lg border border-light-grey bg-white hover:border-royal hover:shadow-md transition-all group"
+                          className="block p-6 h-full bg-paper-light border border-ink/15 border-t-4 border-t-[#2F5BFF] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 group"
                         >
                           <h3 className="font-display font-semibold text-[18px] text-ink group-hover:text-royal transition-colors mb-2">
                             {entry.title}

@@ -73,13 +73,14 @@ export default async function HowToLanding() {
             All step-by-step guides
           </h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {guides.map((guide) => (
+            {guides.map((guide, n) => (
               <li key={guide.id}>
                 <Link
                   href={`/how-to/${guide.slug}`}
-                  className="block h-full group"
+                  className="block h-full group bg-paper-light border border-ink/15 p-6 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200"
+                  style={{ borderTop: `4px solid ${["#2F5BFF", "#FF4A1C", "#FFC22E", "#1FC28B"][n % 4]}` }}
                 >
-                  <div className="text-xs text-royal font-semibold mb-2">
+                  <div className="text-[11px] uppercase tracking-[0.16em] text-mid-grey font-semibold mb-3">
                     {guide.category}
                   </div>
                   <h3 className="font-display font-bold text-[18px] text-ink group-hover:text-royal leading-tight">
