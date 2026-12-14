@@ -65,7 +65,9 @@ export default function BrainSphere({ className = "", label = "The Brain" }: { c
       const tilt = 0.35;
       const ct = Math.cos(tilt);
       const st = Math.sin(tilt);
-      for (const [px, py, pz] of pts) {
+      const SIG = ["#2F5BFF", "#FF4A1C", "#FFC22E", "#1FC28B"];
+      for (let i = 0; i < pts.length; i++) {
+        const [px, py, pz] = pts[i];
         const x = px * ca + pz * sa;
         const z = -px * sa + pz * ca;
         const y = py * ct - z * st;
@@ -73,9 +75,9 @@ export default function BrainSphere({ className = "", label = "The Brain" }: { c
         const depth = (z2 + 1) / 2; // 0 back, 1 front
         const s = 0.75 + depth * 0.6;
         ctx.globalAlpha = 0.18 + depth * 0.82;
-        ctx.fillStyle = "#F0EEE8";
+        ctx.fillStyle = i % 9 === 0 ? SIG[(i / 9) % 4] : "#F0EEE8";
         ctx.beginPath();
-        ctx.arc(cx + x * R, cy + y * R, s * (R / 190), 0, Math.PI * 2);
+        ctx.arc(cx + x * R, cy + y * R, s * (R / 190) * (i % 9 === 0 ? 1.5 : 1), 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;

@@ -200,6 +200,7 @@ export default function CustomLLMPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "Company brain" }]} />
 
       <Hero
+        accent="blue"
         label="The Brain"
         bgWord="BRAIN"
         title="Your company brain, trained on your own data"

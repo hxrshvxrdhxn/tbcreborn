@@ -124,6 +124,7 @@ export default function DigitalTransformationPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "Digital transformation" }]} />
 
       <Hero
+        accent="sun"
         label="Transformation"
         bgWord="CHANGE"
         title="Digital transformation, from diagnosis to systems your team runs every day"

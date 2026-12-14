@@ -87,6 +87,7 @@ export default function ConsultingServicePage({ s }: { s: ConsultingService }) {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: s.short }]} />
 
       <Hero
+        accent="sun"
         label="Consulting"
         bgWord="ADVISE" title={s.title} lead={s.lead} cta={{ href: "/book-consultation", label: "Talk through your situation" }} />
 

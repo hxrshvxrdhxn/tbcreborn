@@ -101,6 +101,7 @@ export default function AeoSeoGeoPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "SEO, AEO and GEO" }]} />
 
       <Hero
+        accent="vermilion"
         label="Search and AI visibility"
         bgWord="FOUND"
         title="Get found on Google and named in AI answers"

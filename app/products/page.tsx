@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SIGNAL, productSignal } from "@/lib/colours";
 import Reveal from "@/components/Reveal";
 import YouTubeLite from "@/components/YouTubeLite";
 import { liveVideos, videoSchema } from "@/lib/social";
@@ -261,6 +262,7 @@ export default function ProductsPage() {
                 <tbody key={stage.name}>
                   <tr>
                     <th scope="colgroup" colSpan={3} className="pt-6 pb-2 text-[13px] font-semibold uppercase tracking-wide text-mid-grey">
+                      <span aria-hidden="true" className="inline-block w-3 h-3 mr-2 align-[-1px]" style={{ backgroundColor: SIGNAL[productSignal(stage.rows[0].id)].fill }} />
                       {stage.name}
                     </th>
                   </tr>
@@ -319,17 +321,23 @@ export default function ProductsPage() {
               <div
                 key={p.id}
                 id={p.id}
-                className="scroll-mt-24 bg-white border border-light-grey rounded-[2px] p-6 flex flex-col justify-between"
+                className="scroll-mt-24 bg-white border border-light-grey rounded-[2px] flex flex-col justify-between overflow-hidden"
               >
-                <div>
-                  <h3 className="font-display font-bold text-[24px] text-ink mb-3">{p.name}</h3>
+                <div
+                  className="px-6 pt-5 pb-4 flex items-end justify-between"
+                  style={{ backgroundColor: SIGNAL[productSignal(p.id)].fill, color: SIGNAL[productSignal(p.id)].ink }}
+                >
+                  <h3 className="font-display font-semibold text-[34px] leading-none tracking-[-0.04em]">{p.name}</h3>
+                  <span aria-hidden="true" className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-80">By TBC</span>
+                </div>
+                <div className="px-6 pt-5">
                   <p className="font-display font-medium text-[15px] text-ink leading-snug mb-2">{p.line}</p>
                   {p.body.map((b) => (
                     <p key={b} className="text-[14px] text-mid-grey leading-relaxed mb-3">{b}</p>
                   ))}
                 </div>
                 {p.href && (
-                  <Link href={p.href} className="mt-2 text-[14px] font-semibold text-royal underline underline-offset-4 self-start">
+                  <Link href={p.href} className="mx-6 mb-6 mt-2 text-[14px] font-semibold text-royal underline underline-offset-4 self-start">
                     {p.cta}
                   </Link>
                 )}

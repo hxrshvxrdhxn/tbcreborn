@@ -125,6 +125,7 @@ export default function BusinessAutomationPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "Business automation" }]} />
 
       <Hero
+        accent="mint"
         label="Automation"
         bgWord="FLOW"
         title="Automate the work that slows your business down"

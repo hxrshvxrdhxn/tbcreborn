@@ -73,6 +73,7 @@ export default function AITrainingPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "AI training" }]} />
 
       <Hero
+        accent="sun"
         label="Training"
         bgWord="TRAIN"
         title="AI training for business teams, built around your own work"

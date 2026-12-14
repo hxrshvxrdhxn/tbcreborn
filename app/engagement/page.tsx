@@ -78,6 +78,7 @@ export default function EngagementPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "How we work" }]} />
 
       <Hero
+        accent="sun"
         label="How we work"
         bgWord="WORK"
         title="We agree what success looks like before we start, then work to it"

@@ -49,6 +49,7 @@ const companyLinks = [
 export default function Footer() {
   return (
     <footer className="bg-forest text-white">
+      <div className="signal-strip" aria-hidden="true"><span /><span /><span /><span /></div>
       <div className="container-tbc pt-16 pb-28 md:pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
 

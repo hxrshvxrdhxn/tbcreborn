@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BrainSphere from "@/components/BrainSphere";
+import { SIGNAL, type Signal } from "@/lib/colours";
 import { PosterMeta } from "@/components/page/Sections";
 import YouTubeLite from "@/components/YouTubeLite";
 import LlmFlowDiagram from "@/components/LlmFlowDiagram";
@@ -107,6 +108,13 @@ const ALSO = [
   { href: "/digital-transformation", title: "Digital transformation", text: "from diagnosis to systems in production and trained teams" },
 ];
 
+const FLOORS: { n: string; title: string; text: string; href: string; signal: Signal }[] = [
+  { n: "01 Manufacturing", title: "Factory", text: "Quotes, orders to dispatch, stock and batch records", href: "/industries/manufacturing", signal: "blue" },
+  { n: "02 Packaging", title: "Packaging line", text: "Quotations, job tracking, artwork approvals and wastage", href: "/industries/packaging-printing", signal: "vermilion" },
+  { n: "03 Distribution", title: "Distribution", text: "Orders from WhatsApp, price lists and receivables", href: "/industries/distribution", signal: "sun" },
+  { n: "04 Engineering", title: "Service desk", text: "Enquiry to quote, technical proposals, spares and service", href: "/industries/engineering-fabrication", signal: "mint" },
+];
+
 const heroVideoSchema = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
@@ -162,6 +170,7 @@ export default function HomePage() {
             <p className="mt-2 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Intelligence. Precision. Growth.</p>
           </div>
         </div>
+        <div className="signal-strip" aria-hidden="true"><span /><span /><span /><span /></div>
       </section>
 
       {/* ── 1a. WHAT WE DO, IN 30 SECONDS ── */}
@@ -216,6 +225,33 @@ export default function HomePage() {
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      {/* ── 1c. ONE BRAIN, ANY FLOOR: the reel's colour tiles ── */}
+      <section className="bg-white py-s6 md:py-s7" aria-labelledby="floors-heading">
+        <div className="container-tbc">
+          <h2 id="floors-heading" className="font-display font-semibold text-[clamp(30px,3.6vw,52px)] text-ink leading-[1.04] tracking-[-0.04em] mb-10 max-w-3xl text-balance">
+            Factory. Packaging line. Distribution. Service desk. <span className="text-royal">One brain.</span>
+          </h2>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+            {FLOORS.map((f) => (
+              <li key={f.href}>
+                <Link
+                  href={f.href}
+                  prefetch={false}
+                  className="group flex flex-col justify-between aspect-square p-5 md:p-6 transition-transform duration-200 ease-tbc hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+                  style={{ backgroundColor: SIGNAL[f.signal].fill, color: SIGNAL[f.signal].ink }}
+                >
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] ">{f.n}</span>
+                  <span>
+                    <span className="block font-display font-semibold text-[clamp(22px,2.4vw,32px)] leading-[1.02] tracking-[-0.035em] mb-2">{f.title}</span>
+                    <span className="block text-[14px] leading-snug group-hover:underline underline-offset-4">{f.text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -439,19 +475,19 @@ export default function HomePage() {
       </section>
 
       {/* ── 9. CTA BAND ── */}
-      <section className="bg-royal py-s7 text-center">
+      <section className="cta-field py-s7 text-center">
         <div className="container-tbc">
-                    <h2 className="font-display font-bold text-[clamp(28px,3.6vw,44px)] text-white leading-[1.12] mb-4 text-balance">
+          <h2 className="font-display font-semibold text-[clamp(32px,4.4vw,60px)] text-white leading-[1.04] tracking-[-0.04em] mb-5 text-balance max-w-4xl mx-auto">
             See what a company brain could do for your business
           </h2>
-          <p className="text-body text-white/80 mb-8 text-pretty max-w-2xl mx-auto">
+          <p className="text-body text-white mb-8 text-pretty max-w-2xl mx-auto">
             Book a 30-minute consultation. We will review where your organisation&apos;s knowledge sits and outline what a private model could deliver in a first pilot.
           </p>
           <div className="flex flex-col items-center justify-center gap-3">
-            <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[56px] px-10 text-[17px]">
+            <Link prefetch={false} href="/book-consultation" className="btn-ink min-h-[56px] px-10 text-[17px]">
               Book a consultation
             </Link>
-            <Link prefetch={false} href="/free-ai-visibility-check" className="text-white/80 hover:text-white text-[14px] underline underline-offset-4 transition-colors">
+            <Link prefetch={false} href="/free-ai-visibility-check" className="text-white text-[14px] underline underline-offset-4 decoration-white/50 hover:decoration-white transition-colors">
               Or request a free AI visibility check
             </Link>
           </div>

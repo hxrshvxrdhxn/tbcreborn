@@ -476,3 +476,24 @@ main h1 ~ * ~ * ~ * { animation-delay: 440ms; }
 /* Blue text inside a black band uses the lighter blue so it stays readable. */
 :is(.bg-forest, .bg-royal) :is(.text-royal, .text-royal-mid, .text-gold) { color: #7B95FF; }
 :is(.bg-forest, .bg-royal) :is(.bg-white, .bg-ivory) :is(.text-royal, .text-gold) { color: #2A4FE0; }
+
+/* ── Colour set: blue, vermilion, sun and mint, always as solid fields ── */
+.cta-field { position: relative; isolation: isolate; background-color: #2F5BFF; color: #FFFFFF; --accent: 255 255 255; --on-accent: 11 11 12; }
+.cta-field .text-mid-grey { color: #FFFFFF; }
+.btn-ink {
+  display: inline-flex; align-items: center; justify-content: center;
+  background-color: #0B0B0C; color: #FFFFFF;
+  font-weight: 600; font-size: 15px; letter-spacing: 0.3px;
+  padding: 14px 28px; border-radius: 2px; text-decoration: none;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-ink:hover { background-color: #26262A; transform: translateY(-1.5px); }
+.btn-ink:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .btn-ink:hover { transform: none !important; } }
+
+/* The four colours side by side, as a solid strip: the site's signature, top of the footer. */
+.signal-strip { display: grid; grid-template-columns: repeat(4, 1fr); height: 8px; }
+.signal-strip > span:nth-child(1) { background: #2F5BFF; }
+.signal-strip > span:nth-child(2) { background: #FF4A1C; }
+.signal-strip > span:nth-child(3) { background: #FFC22E; }
+.signal-strip > span:nth-child(4) { background: #1FC28B; }

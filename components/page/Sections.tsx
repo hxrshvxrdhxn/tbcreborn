@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SIGNAL, type Signal } from "@/lib/colours";
 
 /*
  * Plain building blocks for service and landing pages: headings, prose, lists and one table.
@@ -46,6 +47,7 @@ export function Hero({
   aside,
   label,
   bgWord,
+  accent,
 }: {
   title: ReactNode;
   /** Optional second part of the headline, set in grey on its own line, as in the reel. */
@@ -58,11 +60,14 @@ export function Hero({
   label?: string;
   /** A large word set faintly behind the hero, as in the reel's dark frames. */
   bgWord?: string;
+  /** The page's colour: tints the background word and fills the bar under the hero. */
+  accent?: Signal;
 }) {
+  const colour = SIGNAL[accent ?? "blue"];
   return (
     <section className="bg-forest overflow-hidden">
       {bgWord && (
-        <span aria-hidden="true" className="poster-bgword bottom-[-0.08em] right-[-0.04em] text-[clamp(120px,22vw,340px)]">
+        <span aria-hidden="true" className="poster-bgword bottom-[-0.08em] right-[-0.04em] text-[clamp(120px,22vw,340px)]" style={{ color: colour.fill, opacity: 0.16 }}>
           {bgWord}
         </span>
       )}
@@ -102,6 +107,7 @@ export function Hero({
         </div>
         {aside}
       </div>
+      <div aria-hidden="true" className="h-2" style={{ backgroundColor: colour.fill }} />
     </section>
   );
 }
@@ -233,12 +239,12 @@ export function CtaBand({
   whatsapp?: boolean;
 }) {
   return (
-    <section className="bg-royal pt-s7 pb-10 text-center overflow-hidden">
+    <section className="cta-field pt-s7 pb-10 text-center overflow-hidden">
       <div className="container-tbc max-w-3xl">
         <h2 className="font-display font-semibold text-[clamp(32px,4.4vw,56px)] text-white leading-[1.04] tracking-[-0.04em] mb-5 text-balance">{title}</h2>
-        {text && <p className="text-[17px] text-white/80 leading-relaxed mb-10 text-pretty">{text}</p>}
+        {text && <p className="text-[17px] text-white leading-relaxed mb-10 text-pretty">{text}</p>}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-          <Link href={cta.href} prefetch={false} className="btn-gold min-h-[56px] px-10 text-[17px]">{cta.label}</Link>
+          <Link href={cta.href} prefetch={false} className="btn-ink min-h-[56px] px-10 text-[17px]">{cta.label}</Link>
           {whatsapp && (
             <a
               href="https://wa.me/919354784377"
@@ -252,7 +258,7 @@ export function CtaBand({
         </div>
       </div>
       <div className="container-tbc mt-s7">
-        <PosterMeta left="The Brain, private intelligence" className="text-white/50 border-white/20 !border-b-0 border-t pt-3 pb-0" />
+        <PosterMeta left="The Brain, private intelligence" className="text-white/70 border-white/30 !border-b-0 border-t pt-3 pb-0" />
       </div>
     </section>
   );

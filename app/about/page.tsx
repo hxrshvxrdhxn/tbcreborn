@@ -162,6 +162,7 @@ export default function AboutPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "About" }]} />
 
       <Hero
+        accent="vermilion"
         label="About"
         bgWord="TBC"
         title="We learn how your company works, then build the software and AI that run it"

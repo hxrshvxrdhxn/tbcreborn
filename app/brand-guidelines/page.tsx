@@ -118,6 +118,15 @@ export default function BrandGuidelinesPage() {
               <ColorSwatch name="Grey" hex="#64625E" className="bg-mid-grey" />
             </div>
 
+            <h3 className="font-display text-xl font-semibold text-ink mb-2">Colour set</h3>
+            <p className="text-mid-grey mb-6 max-w-2xl">Used as solid fields with ink type on them, or as accents on black. Never as gradients, and never as small text on paper. Each product family keeps one colour.</p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+              <ColorSwatch name="Signal blue" hex="#2F5BFF" className="bg-blue" />
+              <ColorSwatch name="Vermilion" hex="#FF4A1C" className="bg-[#FF4A1C]" textColor="text-ink" />
+              <ColorSwatch name="Sun" hex="#FFC22E" className="bg-[#FFC22E]" textColor="text-ink" />
+              <ColorSwatch name="Mint" hex="#1FC28B" className="bg-[#1FC28B]" textColor="text-ink" />
+            </div>
+
             {/* Accents */}
             <h3 className="font-display text-xl font-semibold text-ink mb-6">Supporting tones</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">

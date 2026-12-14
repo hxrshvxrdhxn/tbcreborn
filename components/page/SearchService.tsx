@@ -44,6 +44,7 @@ export default function SearchService({
       />
 
       <Hero
+        accent="vermilion"
         label="Search and AI visibility"
         bgWord="FOUND"
         title={title}

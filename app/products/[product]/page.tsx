@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Block, Faqs, jsonLd, PosterMeta } from "@/components/page/Sections";
+import { SIGNAL, productSignal } from "@/lib/colours";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import SectionInk from "@/components/SectionInk";
@@ -226,9 +227,10 @@ export default function ProductLanding({ params }: { params: { product: string }
 
       {/* Hero */}
       <section className="bg-forest overflow-hidden">
-        <span aria-hidden="true" className="poster-bgword bottom-[-0.1em] right-[-0.03em] text-[clamp(120px,20vw,320px)]">{p.name.toUpperCase()}</span>
+        <span aria-hidden="true" className="poster-bgword bottom-[-0.1em] right-[-0.03em] text-[clamp(120px,20vw,320px)]" style={{ color: SIGNAL[productSignal(p.slug)].fill, opacity: 0.18 }}>{p.name.toUpperCase()}</span>
         <div className="container-tbc pt-8 md:pt-10">
           <PosterMeta right={`${p.name}, by TBC`} className="text-white/60" />
+          <span aria-hidden="true" className="mt-6 block w-10 h-10" style={{ backgroundColor: SIGNAL[productSignal(p.slug)].fill }} />
         </div>
         <div className="container-tbc pt-s6 pb-s6 md:pt-[96px] md:pb-s8 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
           <div>
@@ -299,6 +301,7 @@ export default function ProductLanding({ params }: { params: { product: string }
             )}
           </div>
         </div>
+        <div aria-hidden="true" className="h-2" style={{ backgroundColor: SIGNAL[productSignal(p.slug)].fill }} />
       </section>
 
       {/* ── 3-STEP FLOW: HOW IT WORKS ── */}
