@@ -116,7 +116,7 @@ export default function BrainAssistant() {
                       onClick={() => track("assistant_source_click", { topic: m.entry?.id })}
                       className="mt-1.5 inline-block text-[12px] font-semibold text-forest underline underline-offset-2"
                     >
-                      Source: {m.entry.label} →
+                      Source: {m.entry.label}
                     </Link>
                   )}
                   {m.entry === null && (
@@ -127,7 +127,7 @@ export default function BrainAssistant() {
                       onClick={() => track("click_whatsapp", { location: "assistant" })}
                       className="mt-1.5 inline-block text-[12px] font-semibold text-forest underline underline-offset-2"
                     >
-                      Ask on WhatsApp →
+                      Ask on WhatsApp
                     </a>
                   )}
                 </div>
@@ -175,7 +175,7 @@ export default function BrainAssistant() {
             onClick={() => track("assistant_demo_click")}
             className="block text-center text-[12px] py-2 bg-ivory text-forest font-semibold"
           >
-            Want one of these trained on your company&rsquo;s data? Free demo →
+            Want one of these trained on your company&rsquo;s data? Free demo
           </Link>
         </div>
       )}

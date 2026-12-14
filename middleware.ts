@@ -20,10 +20,12 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(`https://turbobytesconsulting.com${url.pathname}${url.search}`, 301);
   }
 
-  // Bypass if it's a public API route or static asset
+  // Bypass static assets. Admin paths are never bypassed, even with a dot in
+  // them (a post slug like "v2.0" must not skip the login check).
+  const isAdminPath = /^\/(api\/)?(admin|blog-admin)(\/|$)/.test(url.pathname);
   if (
-    url.pathname.startsWith('/_next') || 
-    url.pathname.includes('.')
+    url.pathname.startsWith('/_next') ||
+    (url.pathname.includes('.') && !isAdminPath)
   ) {
     return NextResponse.next();
   }

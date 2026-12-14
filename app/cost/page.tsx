@@ -121,7 +121,7 @@ export default async function CostIndexPage() {
               href="/software-cost-calculator"
               className="inline-flex items-center justify-center px-6 py-3 bg-royal text-white font-sans font-semibold text-[15px] rounded hover:bg-royal/90 transition-colors whitespace-nowrap self-start md:self-center"
             >
-              Try the cost calculator →
+              Try the cost calculator
             </Link>
           </div>
 
@@ -155,7 +155,7 @@ export default async function CostIndexPage() {
                           {entry.summary}
                         </p>
                         <span className="font-sans text-[13px] text-royal font-medium flex items-center gap-1 group-hover:underline">
-                          View cost breakdown →
+                          View cost breakdown
                         </span>
                       </Link>
                     ))}

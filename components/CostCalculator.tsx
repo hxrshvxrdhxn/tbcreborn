@@ -428,7 +428,7 @@ export default function CostCalculator({
                 href={`/cost/${estimate.matchingCostGuideSlug}`}
                 className="text-royal font-medium hover:underline inline-flex items-center gap-1"
               >
-                Read our {estimate.projectTypeLabel.toLowerCase()} cost guide →
+                Read our {estimate.projectTypeLabel.toLowerCase()} cost guide
               </Link>
             </div>
           )}

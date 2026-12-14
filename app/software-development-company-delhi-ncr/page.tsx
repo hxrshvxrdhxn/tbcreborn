@@ -118,21 +118,21 @@ export default function LocationPage() {
               <Reveal delay={0}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Consulting and engineering in one team</h3>
-                  <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Most software projects fail on process, not code. Our team combines management consulting experience from firms such as Accenture with product engineering, so we fix the process before we automate it." }} />
+                  <p className="text-body text-mid-grey leading-relaxed">Most software projects fail on process, not code. Our team combines management consulting experience from firms such as Accenture with product engineering, so we fix the process before we automate it.</p>
                 </article>
               </Reveal>
             
               <Reveal delay={0.1}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Coverage</h3>
-                  <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Delhi (professional services, trading and distribution)<br/>Noida and Greater Noida (manufacturing, technology, education)<br/>Gurugram (services and corporate offices)<br/>Ghaziabad and Faridabad (manufacturing and engineering)" }} />
+                  <p className="text-body text-mid-grey leading-relaxed">Delhi (professional services, trading and distribution)<br/>Noida and Greater Noida (manufacturing, technology, education)<br/>Gurugram (services and corporate offices)<br/>Ghaziabad and Faridabad (manufacturing and engineering)</p>
                 </article>
               </Reveal>
             
               <Reveal delay={0.2}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Services</h3>
-                  <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "<Link href=\"/services/custom-software-development\" className=\"text-gold hover:underline\">Custom software</Link><br/><Link href=\"/services/custom-software-development\" className=\"text-gold hover:underline\">Web & mobile systems</Link><br/><Link href=\"/services/ai-applications\" className=\"text-gold hover:underline\">AI applications</Link><br/><Link href=\"/services/business-automation\" className=\"text-gold hover:underline\">Business automation</Link><br/><Link href=\"/digital-transformation\" className=\"text-gold hover:underline\">Digital transformation</Link>" }} />
+                  <p className="text-body text-mid-grey leading-relaxed"><Link href="/services/custom-software-development" className="text-gold hover:underline">Custom software</Link><br/><Link href="/services/custom-software-development" className="text-gold hover:underline">Web & mobile systems</Link><br/><Link href="/services/ai-applications" className="text-gold hover:underline">AI applications</Link><br/><Link href="/services/business-automation" className="text-gold hover:underline">Business automation</Link><br/><Link href="/digital-transformation" className="text-gold hover:underline">Digital transformation</Link></p>
                 </article>
               </Reveal>
             
@@ -160,7 +160,7 @@ export default function LocationPage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Yes, across India. NCR clients get in-person workshops as standard." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Yes, across India. NCR clients get in-person workshops as standard.</div>
                 </details>
               </Reveal>
             
@@ -172,7 +172,7 @@ export default function LocationPage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "We start with how the business runs, not with a feature list, and we price in fixed phases." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">We start with how the business runs, not with a feature list, and we price in fixed phases.</div>
                 </details>
               </Reveal>
             
@@ -184,7 +184,7 @@ export default function LocationPage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Yes, through <Link href=\"/services/custom-software-development\" className=\"text-gold hover:underline\">focused first phases</Link>, though most clients are established businesses with 30 to 300 employees." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Yes, through <Link href="/services/custom-software-development" className="text-gold hover:underline">focused first phases</Link>, though most clients are established businesses with 30 to 300 employees.</div>
                 </details>
               </Reveal>
             
@@ -196,7 +196,7 @@ export default function LocationPage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Discovery can usually begin within two weeks of a first call." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Discovery can usually begin within two weeks of a first call.</div>
                 </details>
               </Reveal>
             

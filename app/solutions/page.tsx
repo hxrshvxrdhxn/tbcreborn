@@ -130,7 +130,7 @@ export default async function SolutionsIndexPage() {
                         href={`/solutions/${group.industrySlug}`}
                         className="font-sans text-[14px] text-royal hover:underline font-medium"
                       >
-                        All {industry} solutions →
+                        All {industry} solutions
                       </Link>
                     </div>
                     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -147,7 +147,7 @@ export default async function SolutionsIndexPage() {
                             {entry.summary}
                           </p>
                           <span className="font-sans text-[13px] text-royal font-medium flex items-center gap-1 group-hover:underline">
-                            Explore solution →
+                            Explore solution
                           </span>
                         </Link>
                       ))}

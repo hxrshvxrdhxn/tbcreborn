@@ -276,7 +276,7 @@ export default function EngagementPage() {
               how we can help.
             </p>
             <Link href="/book-consultation" className="btn-gold px-10 py-4.5 text-[16px]">
-              Book a Discovery Call →
+              Book a Discovery Call
             </Link>
           </Reveal>
         </div>

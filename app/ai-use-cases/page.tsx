@@ -134,7 +134,7 @@ export default async function AIUseCasesIndexPage() {
                           {entry.summary}
                         </p>
                         <span className="font-sans text-[13px] text-royal font-medium flex items-center gap-1 group-hover:underline">
-                          View implementation blueprint →
+                          View implementation blueprint
                         </span>
                       </Link>
                     ))}

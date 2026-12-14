@@ -163,7 +163,7 @@ export default async function IndustrySolutionsPage({ params }: IndustryPageProp
                     {entry.summary}
                   </p>
                   <span className="font-sans text-[13px] text-royal font-medium flex items-center gap-1 group-hover:underline">
-                    View solution architecture →
+                    View solution architecture
                   </span>
                 </Link>
               ))}

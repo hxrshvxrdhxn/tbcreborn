@@ -135,7 +135,7 @@ export default async function IntegrationsIndexPage() {
                           {entry.summary}
                         </p>
                         <span className="mt-3 inline-block font-sans text-xs font-semibold text-royal group-hover:underline">
-                          View integration details →
+                          View integration details
                         </span>
                       </Link>
                     ))}

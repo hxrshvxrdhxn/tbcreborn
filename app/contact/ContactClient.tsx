@@ -44,6 +44,8 @@ export default function ContactClient() {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
+  // The map only loads when asked for, so Google gets no request from a plain visit
+  const [showMap, setShowMap] = useState(false);
 
   const {
     register,
@@ -182,18 +184,26 @@ export default function ContactClient() {
                     
                     {/* Mini Map */}
                     <div className="w-full mt-auto flex-1 min-h-[220px] rounded-[6px] overflow-hidden shadow-card border border-light-grey relative group">
-                      <div className="absolute inset-0 bg-forest/5 pointer-events-none group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                      <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.757887711463!2d77.514013!3d28.48425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cea7ab55191b9%3A0x6a2c3a5180f121d5!2sKasana%20Tower!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-                        width="100%"
-                        height="100%"
-                        style={{ border: 0, filter: "grayscale(100%) contrast(1.1) opacity(0.9)" }}
-                        allowFullScreen
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        title="Turbo Bytes Consulting Location"
-                        className="relative z-0 group-hover:filter-none transition-all duration-500"
-                      ></iframe>
+                                            {showMap ? (
+                        <iframe
+                          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.757887711463!2d77.514013!3d28.48425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cea7ab55191b9%3A0x6a2c3a5180f121d5!2sKasana%20Tower!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                          width="100%"
+                          height="100%"
+                          style={{ border: 0 }}
+                          allowFullScreen
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          title="Turbo Bytes Consulting office on Google Maps"
+                          className="relative z-0"
+                        ></iframe>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setShowMap(true)}
+                          className="absolute inset-0 flex items-center justify-center bg-light-grey/40 text-body text-ink hover:bg-light-grey/70 transition-colors"
+                        >
+                          Show the map (loads Google Maps)
+                        </button>
+                      )}
                     </div>
                   </li>
                 </ul>
@@ -241,14 +251,14 @@ export default function ContactClient() {
                           href="/products"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Explore our products &rarr;</span>
+                          <span className="font-semibold block text-forest group-hover:underline">Explore our products</span>
                           <span className="text-mid-grey text-xs">Software built for founder-led firms</span>
                         </Link>
                         <Link
                           href="/work"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Client case studies &rarr;</span>
+                          <span className="font-semibold block text-forest group-hover:underline">Client case studies</span>
                           <span className="text-mid-grey text-xs">See problems we solve and results</span>
                         </Link>
                       </div>

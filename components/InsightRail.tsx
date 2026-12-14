@@ -61,7 +61,7 @@ export default function InsightRail({ posts }: { posts: Post[] }) {
           ←
         </button>
         <button type="button" onClick={() => nudge(1)} aria-label="Scroll forward" className="h-10 w-10 rounded-full border border-light-grey text-ink hover:border-royal hover:text-royal transition-colors">
-          →
+         
         </button>
       </div>
     </div>

@@ -156,11 +156,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   href={`/blog?page=${currentPage + 1}`}
                   className="px-4 py-2.5 text-[14px] font-medium text-ink bg-white border border-light-grey rounded-[6px] hover:border-[#167A4E] transition-colors shadow-xs"
                 >
-                  Next &rarr;
+                  Next
                 </Link>
               ) : (
                 <span className="px-4 py-2.5 text-[14px] text-mid-grey/50 bg-white/50 border border-light-grey/50 rounded-[6px] cursor-not-allowed">
-                  Next &rarr;
+                  Next
                 </span>
               )}
             </nav>

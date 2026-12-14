@@ -144,7 +144,7 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[48px] px-8 text-center flex items-center justify-center text-[16px] shadow-sm">
-                Book a consultation <span aria-hidden="true" className="ml-2">&rarr;</span>
+                Book a consultation
               </Link>
               <Link href="/free-ai-brain-demo" prefetch={false} className="inline-flex items-center justify-center min-h-[48px] px-6 text-[15px] font-display font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
                 See it on sample data

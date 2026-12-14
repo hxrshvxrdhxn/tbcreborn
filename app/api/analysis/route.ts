@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
-import { analysisRateLimiter } from "@/lib/rate-limit";
-import { getClientIp } from "@/lib/security";
+import { analysisRateLimiter, globalFormLimiter, GLOBAL_KEY } from "@/lib/rate-limit";
+import { allowedOrigin, cleanStrings } from "@/lib/formGuard";
+import { getClientIp, cleanLine } from "@/lib/security";
 import { sendNotificationEmail } from "@/lib/mailer";
 
 function esc(str: string): string {
@@ -29,19 +30,6 @@ const schema = z.object({
   website: z.string().max(100).optional(), // Honeypot trap
 });
 
-function allowedOrigin(value: string): boolean {
-  try {
-    const host = new URL(value).hostname;
-    return (
-      host === "turbobytesconsulting.com" ||
-      host === "www.turbobytesconsulting.com" ||
-      host === "localhost" ||
-      (host.startsWith("tbcreborn") && host.endsWith("-hxrshvxrdhxns-projects.vercel.app"))
-    );
-  } catch {
-    return false;
-  }
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -53,7 +41,7 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const data = schema.parse(body);
+    const data = cleanStrings(schema.parse(body));
 
     // Honeypot check
     if (data.website) {
@@ -66,6 +54,13 @@ export async function POST(req: NextRequest) {
     if (analysisRateLimiter.isRateLimited(`analysis_${ip}`)) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
+        { status: 429 }
+      );
+    }
+    // Site-wide ceiling, so rotating addresses cannot flood the inbox or database
+    if (globalFormLimiter.isRateLimited(GLOBAL_KEY)) {
+      return NextResponse.json(
+        { error: "We're getting a lot of requests right now. Please try again in a little while." },
         { status: 429 }
       );
     }
@@ -110,7 +105,16 @@ export async function POST(req: NextRequest) {
     // ── Shared Mail Helper with 100 emails/day cap ──────────────────────────
     await sendNotificationEmail({
       type: "analysis",
-      subject: `Free Analysis Request: ${esc(data.company)}`,
+      subject: `Free Analysis Request: ${cleanLine(data.company, 120)}`,
+      text: [
+        `Name: ${data.name}`,
+        `Company: ${data.company}`,
+        `Email: ${data.email}`,
+        data.phone ? `Phone: ${data.phone}` : "",
+        `Address: ${data.address}`,
+        "",
+        `Request: ${data.request || "None"}`,
+      ].filter(Boolean).join("\n"),
       html: `
         <h2>New Free Analysis Request</h2>
         <p><strong>Name:</strong> ${esc(data.name)}</p>

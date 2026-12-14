@@ -55,7 +55,7 @@ export default function ServiceCard({
             Setup {setupTime} &bull; ROI {roi}
           </span>
           <span className="text-royal font-bold text-btn group-hover:text-royal-mid transition-colors">
-            Learn more &rarr;
+            Learn more
           </span>
         </div>
       </div>

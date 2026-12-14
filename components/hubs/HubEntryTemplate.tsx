@@ -402,7 +402,7 @@ export default function HubEntryTemplate({
                           {item.title}
                         </h3>
                         <span className="font-sans text-[13px] text-royal font-medium flex items-center gap-1">
-                          Read guide →
+                          Read guide
                         </span>
                       </Link>
                     );
@@ -431,7 +431,7 @@ export default function HubEntryTemplate({
                     href={entry.service}
                     className="font-sans text-[14px] text-white/90 hover:text-gold underline underline-offset-4 transition-colors"
                   >
-                    Explore our relevant services →
+                    Explore our relevant services
                   </Link>
                 )}
               </div>

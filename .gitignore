@@ -42,3 +42,9 @@ next-env.d.ts
 _handoff/
 
 scripts/drafts-export.md
+
+# Local scratch and debug output (never commit)
+batch_*.txt
+debug_*.txt
+test_webhook.js
+check_schema.js

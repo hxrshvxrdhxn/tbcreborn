@@ -126,7 +126,7 @@ export default function Navigation() {
                             { title: "Meridian platform", href: "/products/meridian" },
                             { title: "Distil proposal engine", href: "/products/distil" },
                             { title: "Sunscout solar prospecting", href: "/products/sunscout" },
-                            { title: "All software products →", href: "/products" },
+                            { title: "All software products", href: "/products" },
                           ],
                         },
                       ].map((col) => (

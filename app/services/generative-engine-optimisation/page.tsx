@@ -188,7 +188,7 @@ export default function GeoServicePage() {
                 </p>
               </div>
               <Link href="/services/seo" className="text-[15px] font-semibold text-royal hover:underline">
-                Explore Technical SEO &rarr;
+                Explore Technical SEO
               </Link>
             </div>
 
@@ -202,7 +202,7 @@ export default function GeoServicePage() {
                 </p>
               </div>
               <Link href="/services/answer-engine-optimisation" className="text-[15px] font-semibold text-royal hover:underline">
-                Explore AEO Services &rarr;
+                Explore AEO Services
               </Link>
             </div>
           </div>

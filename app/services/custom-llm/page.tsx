@@ -345,7 +345,7 @@ export default function CustomLLMPage() {
                   <p className="text-[14px] text-mid-grey leading-relaxed">{a.text}</p>
                 </div>
                 <span className="text-[13px] font-semibold text-royal mt-5 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                  See {a.product} &rarr;
+                  See {a.product}
                 </span>
               </Link>
             ))}

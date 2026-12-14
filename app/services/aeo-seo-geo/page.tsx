@@ -190,7 +190,7 @@ export default function AeoSeoGeoPage() {
                 </p>
               </div>
               <Link prefetch={false} href="/services/seo" className="text-[14px] font-semibold text-[#167A4E] hover:underline inline-flex items-center gap-1">
-                Explore SEO services &rarr;
+                Explore SEO services
               </Link>
             </div>
 
@@ -203,7 +203,7 @@ export default function AeoSeoGeoPage() {
                 </p>
               </div>
               <Link prefetch={false} href="/services/answer-engine-optimisation" className="text-[14px] font-semibold text-[#167A4E] hover:underline inline-flex items-center gap-1">
-                Explore AEO services &rarr;
+                Explore AEO services
               </Link>
             </div>
 
@@ -216,7 +216,7 @@ export default function AeoSeoGeoPage() {
                 </p>
               </div>
               <Link prefetch={false} href="/services/generative-engine-optimisation" className="text-[14px] font-semibold text-[#167A4E] hover:underline inline-flex items-center gap-1">
-                Explore GEO services &rarr;
+                Explore GEO services
               </Link>
             </div>
           </div>

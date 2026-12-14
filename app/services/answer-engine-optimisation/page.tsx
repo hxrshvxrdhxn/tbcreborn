@@ -180,7 +180,7 @@ export default function AeoServicePage() {
                 </p>
               </div>
               <Link href="/services/seo" className="text-[15px] font-semibold text-royal hover:underline">
-                Explore Technical SEO &rarr;
+                Explore Technical SEO
               </Link>
             </div>
 
@@ -194,7 +194,7 @@ export default function AeoServicePage() {
                 </p>
               </div>
               <Link href="/services/generative-engine-optimisation" className="text-[15px] font-semibold text-royal hover:underline">
-                Explore Generative Engine Optimisation &rarr;
+                Explore Generative Engine Optimisation
               </Link>
             </div>
           </div>

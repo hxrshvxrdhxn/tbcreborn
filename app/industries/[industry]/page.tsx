@@ -191,7 +191,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
             Tell us in a few lines. The first conversation is free and comes with no obligation.
           </p>
           <Link href="/book-consultation" className="btn-gold px-10 py-4.5 text-[16px]">
-            Book a conversation →
+            Book a conversation
           </Link>
         </div>
       </SectionInk>

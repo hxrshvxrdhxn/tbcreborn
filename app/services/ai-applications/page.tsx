@@ -192,7 +192,7 @@ export default function ServicePage() {
                     
                       <li className="flex items-start gap-3">
                         <span className="mt-[8px] flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
-                        <span className="text-body text-mid-grey text-pretty" dangerouslySetInnerHTML={{ __html: "Answers from your policies, manuals and past work, with sources shown." }} />
+                        <span className="text-body text-mid-grey text-pretty">Answers from your policies, manuals and past work, with sources shown.</span>
                       </li>
                     
                   </ul>
@@ -208,7 +208,7 @@ export default function ServicePage() {
                     
                       <li className="flex items-start gap-3">
                         <span className="mt-[8px] flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
-                        <span className="text-body text-mid-grey text-pretty" dangerouslySetInnerHTML={{ __html: "Website and WhatsApp assistants in English and Hindi, with handover to a person." }} />
+                        <span className="text-body text-mid-grey text-pretty">Website and WhatsApp assistants in English and Hindi, with handover to a person.</span>
                       </li>
                     
                   </ul>
@@ -224,7 +224,7 @@ export default function ServicePage() {
                     
                       <li className="flex items-start gap-3">
                         <span className="mt-[8px] flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
-                        <span className="text-body text-mid-grey text-pretty" dangerouslySetInnerHTML={{ __html: "Reading invoices, purchase orders, contracts and forms into your systems." }} />
+                        <span className="text-body text-mid-grey text-pretty">Reading invoices, purchase orders, contracts and forms into your systems.</span>
                       </li>
                     
                   </ul>
@@ -240,7 +240,7 @@ export default function ServicePage() {
                     
                       <li className="flex items-start gap-3">
                         <span className="mt-[8px] flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
-                        <span className="text-body text-mid-grey text-pretty" dangerouslySetInnerHTML={{ __html: "Drafting technical proposals from a verified library of past work." }} />
+                        <span className="text-body text-mid-grey text-pretty">Drafting technical proposals from a verified library of past work.</span>
                       </li>
                     
                   </ul>
@@ -256,7 +256,7 @@ export default function ServicePage() {
                     
                       <li className="flex items-start gap-3">
                         <span className="mt-[8px] flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
-                        <span className="text-body text-mid-grey text-pretty" dangerouslySetInnerHTML={{ __html: "Assistants inside your CRM, ERP or custom software." }} />
+                        <span className="text-body text-mid-grey text-pretty">Assistants inside your CRM, ERP or custom software.</span>
                       </li>
                     
                   </ul>
@@ -272,7 +272,7 @@ export default function ServicePage() {
                     
                       <li className="flex items-start gap-3">
                         <span className="mt-[8px] flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
-                        <span className="text-body text-mid-grey text-pretty" dangerouslySetInnerHTML={{ __html: "Models in your cloud account or on your own servers. See <Link href=\"/services/custom-llm\" className=\"text-gold hover:underline\">Custom LLM</Link>." }} />
+                        <span className="text-body text-mid-grey text-pretty" >Models in your cloud account or on your own servers. See <Link href="/services/custom-llm" className="text-gold hover:underline">Custom LLM</Link>.</span>
                       </li>
                     
                   </ul>
@@ -350,7 +350,7 @@ export default function ServicePage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Our systems answer from your documents and are designed to say \"I do not know\" when the answer is not there. We measure this on a test set of real questions before launch." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Our systems answer from your documents and are designed to say &ldquo;I do not know&rdquo; when the answer is not there. We measure this on a test set of real questions before launch.</div>
                 </details>
               </Reveal>
             
@@ -362,7 +362,7 @@ export default function ServicePage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Your choice: a private cloud account you own, or servers on your premises. We do not use your data to train public models." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Your choice: a private cloud account you own, or servers on your premises. We do not use your data to train public models.</div>
                 </details>
               </Reveal>
             
@@ -374,7 +374,7 @@ export default function ServicePage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "A focused proof of concept takes about four weeks. A production system typically follows in six to ten weeks." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">A focused proof of concept takes about four weeks. A production system typically follows in six to ten weeks.</div>
                 </details>
               </Reveal>
             
@@ -386,7 +386,7 @@ export default function ServicePage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Yes. Assistants can understand and answer in Hindi, English and a mix of both." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Yes. Assistants can understand and answer in Hindi, English and a mix of both.</div>
                 </details>
               </Reveal>
             
@@ -398,7 +398,7 @@ export default function ServicePage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Running costs depend on usage and hosting. We estimate them during the pilot so there are no surprises." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Running costs depend on usage and hosting. We estimate them during the pilot so there are no surprises.</div>
                 </details>
               </Reveal>
             

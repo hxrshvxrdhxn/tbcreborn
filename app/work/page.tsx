@@ -403,7 +403,7 @@ export default function WorkPage() {
               </p>
             </div>
             <Link href="/book-consultation" className="btn-gold px-10 py-4.5 text-[16px]">
-              Start a Conversation →
+              Start a Conversation
             </Link>
           </Reveal>
         </div>

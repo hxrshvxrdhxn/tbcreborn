@@ -96,14 +96,14 @@ export default function FreeAnalysisForm() {
                           href="/products"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Explore our products &rarr;</span>
+                          <span className="font-semibold block text-forest group-hover:underline">Explore our products</span>
                           <span className="text-mid-grey text-xs">Software built for founder-led firms</span>
                         </Link>
                         <Link
                           href="/work"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Client case studies &rarr;</span>
+                          <span className="font-semibold block text-forest group-hover:underline">Client case studies</span>
                           <span className="text-mid-grey text-xs">See problems we solve and results</span>
                         </Link>
                       </div>

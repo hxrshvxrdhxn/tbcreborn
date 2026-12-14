@@ -225,7 +225,6 @@ export default function ServicesPage() {
                         >
                           <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] flex items-center justify-between">
                             <span>{it.title}</span>
-                            <span className="text-[#167A4E] transition-transform group-hover:translate-x-0.5">→</span>
                           </span>
                           <span className="block text-[13px] text-mid-grey leading-snug mt-1">{it.blurb}</span>
                         </Link>
@@ -248,7 +247,6 @@ export default function ServicesPage() {
                             >
                               <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] flex items-center justify-between">
                                 <span>{it.title}</span>
-                                <span className="text-[#167A4E] transition-transform group-hover:translate-x-0.5">→</span>
                               </span>
                               <span className="block text-[13px] text-mid-grey leading-snug mt-1">{it.blurb}</span>
                             </Link>

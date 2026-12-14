@@ -38,7 +38,7 @@ export default function IndustriesIndex() {
               <h2 className="font-display font-bold text-[20px] text-ink">{i.name}</h2>
               <p className="text-[15px] text-mid-grey leading-relaxed">{i.headline}</p>
               {i.questions?.[0] && <p className="text-[14px] text-forest italic mt-auto">&ldquo;{i.questions[0]}&rdquo;</p>}
-              <span className="text-royal font-semibold text-[14px] group-hover:underline">See the page →</span>
+              <span className="text-royal font-semibold text-[14px] group-hover:underline">See the page</span>
             </Link>
           ))}
         </div>

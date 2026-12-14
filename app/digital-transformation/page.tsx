@@ -221,7 +221,7 @@ export default function DigitalTransformationPage() {
                 </p>
               </div>
               <Link href="/services/technology-consulting" className="text-[14px] font-semibold text-[#167A4E] hover:underline">
-                Explore Consulting &rarr;
+                Explore Consulting
               </Link>
             </div>
 
@@ -235,7 +235,7 @@ export default function DigitalTransformationPage() {
                 </p>
               </div>
               <Link href="/services/custom-software-development" className="text-[14px] font-semibold text-[#167A4E] hover:underline">
-                Explore Custom Software &rarr;
+                Explore Custom Software
               </Link>
             </div>
 
@@ -249,7 +249,7 @@ export default function DigitalTransformationPage() {
                 </p>
               </div>
               <Link href="/services/business-automation" className="text-[14px] font-semibold text-[#167A4E] hover:underline">
-                Explore Automation &rarr;
+                Explore Automation
               </Link>
             </div>
           </div>

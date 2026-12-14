@@ -259,7 +259,7 @@ export default function ConsultingServicePage({ s }: { s: ConsultingService }) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relevantProducts.map((p) => (
                 <Link key={p.href} href={p.href} className="group block bg-ivory p-6 rounded-[8px] border border-light-grey hover:border-[#167A4E] hover:shadow-sm transition-all">
-                  <span className="font-display font-semibold text-[17px] text-ink group-hover:text-[#167A4E] transition-colors block mb-1">{p.title} →</span>
+                  <span className="font-display font-semibold text-[17px] text-ink group-hover:text-[#167A4E] transition-colors block mb-1">{p.title}</span>
                   <p className="text-[14px] text-mid-grey leading-relaxed">{p.blurb}</p>
                 </Link>
               ))}
@@ -275,7 +275,7 @@ export default function ConsultingServicePage({ s }: { s: ConsultingService }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {others.slice(0, 3).map((o) => (
               <Link key={o.href} href={o.href} className="group block bg-white p-5 rounded-[8px] border border-light-grey hover:border-[#167A4E] transition-all">
-                <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] transition-colors">{o.title} →</span>
+                <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] transition-colors">{o.title}</span>
                 <p className="text-[14px] text-mid-grey mt-1.5 leading-relaxed">{o.blurb}</p>
               </Link>
             ))}

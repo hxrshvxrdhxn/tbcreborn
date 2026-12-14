@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getAdminPosts } from "@/lib/posts";
 import AdminLogout from "./AdminLogout";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,7 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 export default async function AdminPage() {
+  await requireAdmin("/blog-admin/login");
   const managed = await getAdminPosts();
 
   return (

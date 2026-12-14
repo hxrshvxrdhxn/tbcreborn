@@ -134,7 +134,7 @@ export default async function CompareIndexPage() {
                           {entry.summary}
                         </p>
                         <span className="font-sans text-[13px] text-royal font-medium flex items-center gap-1 group-hover:underline">
-                          Read comparison &amp; verdict →
+                          Read comparison &amp; verdict
                         </span>
                       </Link>
                     ))}

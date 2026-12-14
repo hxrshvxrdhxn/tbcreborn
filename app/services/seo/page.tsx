@@ -196,7 +196,7 @@ export default function SeoServicePage() {
                 </p>
               </div>
               <Link href="/services/answer-engine-optimisation" className="text-[15px] font-semibold text-royal hover:underline">
-                Explore AEO &rarr;
+                Explore AEO
               </Link>
             </div>
 
@@ -210,7 +210,7 @@ export default function SeoServicePage() {
                 </p>
               </div>
               <Link href="/services/generative-engine-optimisation" className="text-[15px] font-semibold text-royal hover:underline">
-                Explore GEO &rarr;
+                Explore GEO
               </Link>
             </div>
           </div>

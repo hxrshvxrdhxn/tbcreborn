@@ -118,21 +118,21 @@ export default function LocationPage() {
               <Reveal delay={0}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Why work with a local team</h3>
-                  <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Some decisions are best made in a room: process mapping, workshops with your managers, and go-live days on the shop floor. Being in Greater Noida means we can be with your team in person when it matters, and online the rest of the time." }} />
+                  <p className="text-body text-mid-grey leading-relaxed">Some decisions are best made in a room: process mapping, workshops with your managers, and go-live days on the shop floor. Being in Greater Noida means we can be with your team in person when it matters, and online the rest of the time.</p>
                 </article>
               </Reveal>
             
               <Reveal delay={0.1}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Who we work with here</h3>
-                  <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Manufacturers and engineering firms in the Ecotech and Udyog Vihar areas, distributors and logistics operators along the Eastern Peripheral and Yamuna Expressway corridors, and education institutes in Knowledge Park." }} />
+                  <p className="text-body text-mid-grey leading-relaxed">Manufacturers and engineering firms in the Ecotech and Udyog Vihar areas, distributors and logistics operators along the Eastern Peripheral and Yamuna Expressway corridors, and education institutes in Knowledge Park.</p>
                 </article>
               </Reveal>
             
               <Reveal delay={0.2}>
                 <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">What we build</h3>
-                  <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "<Link href=\"/services/custom-software-development\" className=\"text-gold hover:underline\">Custom software</Link>, <Link href=\"/services/ai-applications\" className=\"text-gold hover:underline\">AI applications</Link>, <Link href=\"/services/business-automation\" className=\"text-gold hover:underline\">business automation</Link> and <Link href=\"/digital-transformation\" className=\"text-gold hover:underline\">digital transformation</Link>." }} />
+                  <p className="text-body text-mid-grey leading-relaxed"><Link href="/services/custom-software-development" className="text-gold hover:underline">Custom software</Link>, <Link href="/services/ai-applications" className="text-gold hover:underline">AI applications</Link>, <Link href="/services/business-automation" className="text-gold hover:underline">business automation</Link> and <Link href="/digital-transformation" className="text-gold hover:underline">digital transformation</Link>.</p>
                 </article>
               </Reveal>
             
@@ -178,7 +178,7 @@ export default function LocationPage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Yes. For businesses in Greater Noida and Noida, discovery workshops are usually held on site." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Yes. For businesses in Greater Noida and Noida, discovery workshops are usually held on site.</div>
                 </details>
               </Reveal>
             
@@ -190,7 +190,7 @@ export default function LocationPage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "No. We work with clients across Delhi NCR and India; local clients simply get more in-person time." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">No. We work with clients across Delhi NCR and India; local clients simply get more in-person time.</div>
                 </details>
               </Reveal>
             
@@ -202,7 +202,7 @@ export default function LocationPage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Mostly founder-led companies with 30 to 300 employees." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Mostly founder-led companies with 30 to 300 employees.</div>
                 </details>
               </Reveal>
             
@@ -214,7 +214,7 @@ export default function LocationPage() {
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "A 30-minute scoping call, then an on-site or online discovery session." }} />
+                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">A 30-minute scoping call, then an on-site or online discovery session.</div>
                 </details>
               </Reveal>
             
