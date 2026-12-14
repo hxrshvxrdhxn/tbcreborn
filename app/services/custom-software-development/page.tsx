@@ -114,12 +114,15 @@ export default function CustomSoftwarePage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "Custom software" }]} />
 
       <Hero
+        accent="mint"
+        label="Custom software"
+        bgWord="BUILD"
         title="Custom software built around how your business works"
         lead="When spreadsheets, WhatsApp groups and off-the-shelf tools stop keeping up, we design and build the system your team needs, in fixed phases with a clear price for each."
         cta={{ href: "/book-consultation", label: "Talk through your project" }}
       />
 
-      <Block title="What changes for your team" intro="What most of our clients have before we start, and what they have after.">
+      <Block title="What changes for your team" intro="What a team usually runs on before we start, and what it runs on after.">
         <BeforeAfter rows={beforeAfter} />
       </Block>
 

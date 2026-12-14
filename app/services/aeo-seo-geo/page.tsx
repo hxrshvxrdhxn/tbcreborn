@@ -28,7 +28,7 @@ const serviceSchema = {
     "@id": "https://turbobytesconsulting.com/#organization",
   },
   url: "https://turbobytesconsulting.com/services/aeo-seo-geo",
-  description: "Search engine optimisation (SEO), answer engine optimisation (AEO) and generative engine optimisation (GEO) for mid-market and enterprise firms worldwide, including clients in India, the Middle East, Asia-Pacific, the UK and the US.",
+  description: "Search engine optimisation (SEO), answer engine optimisation (AEO) and generative engine optimisation (GEO) for mid-market and enterprise firms in India and abroad.",
   areaServed: ["Worldwide", "IN", "GB", "US", "AE", "SA", "SG", "AU"],
   serviceType: "Digital Search and AI Visibility Consulting",
 };
@@ -101,6 +101,9 @@ export default function AeoSeoGeoPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "SEO, AEO and GEO" }]} />
 
       <Hero
+        accent="vermilion"
+        label="Search and AI visibility"
+        bgWord="FOUND"
         title="Get found on Google and named in AI answers"
         lead="More buyers now ask ChatGPT, Gemini and Perplexity which supplier to use. We help your business rank in search and get cited when those assistants answer."
         cta={{ href: "/free-ai-visibility-check", label: "Check your AI visibility for free" }}

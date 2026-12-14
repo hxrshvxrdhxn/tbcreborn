@@ -86,10 +86,13 @@ export default function ConsultingServicePage({ s }: { s: ConsultingService }) {
 
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: s.short }]} />
 
-      <Hero title={s.title} lead={s.lead} cta={{ href: "/book-consultation", label: "Talk through your situation" }} />
+      <Hero
+        accent="sun"
+        label="Consulting"
+        bgWord="ADVISE" title={s.title} lead={s.lead} cta={{ href: "/book-consultation", label: "Talk through your situation" }} />
 
       <Block title="What it covers">
-        <ul className="list-disc pl-5 marker:text-forest space-y-3 text-[16px] text-ink leading-relaxed">
+        <ul className="list-disc pl-5 marker:text-royal space-y-3 text-[16px] text-ink leading-relaxed">
           {s.covers.map((c) => (
             <li key={c}>{c}</li>
           ))}
@@ -101,7 +104,7 @@ export default function ConsultingServicePage({ s }: { s: ConsultingService }) {
       </Block>
 
       <Block title="What you get at the end">
-        <ul className="list-disc pl-5 marker:text-forest space-y-3 text-[16px] text-ink leading-relaxed">
+        <ul className="list-disc pl-5 marker:text-royal space-y-3 text-[16px] text-ink leading-relaxed">
           {s.deliverables.map((d) => (
             <li key={d}>{d}</li>
           ))}

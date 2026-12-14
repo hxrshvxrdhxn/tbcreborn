@@ -10,7 +10,7 @@ function Column({ title, items, tone }: { title: string; items: string[]; tone: 
   const dark = tone === "dark";
   return (
     <div
-      className={`rounded-[8px] border p-5 flex flex-col gap-2.5 ${
+      className={`rounded-[2px] border p-5 flex flex-col gap-2.5 ${
         dark ? "bg-forest border-forest text-white" : "bg-white border-light-grey text-ink"
       }`}
     >
@@ -48,17 +48,17 @@ export default function LlmFlowDiagram() {
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1.1fr_auto_1fr] gap-4 md:gap-3 items-stretch">
         <Column title="1. Your company data" items={SOURCES} tone="light" />
         <Arrow />
-        <div className="rounded-[8px] bg-forest text-white p-6 flex flex-col items-center justify-center text-center gap-3 shadow-card">
+        <div className="rounded-[2px] bg-forest text-white p-6 flex flex-col items-center justify-center text-center gap-3 shadow-card">
           <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-            <circle cx="28" cy="28" r="26" stroke="#A7EBC8" strokeWidth="2" />
-            <circle cx="28" cy="28" r="6" fill="#A7EBC8" />
+            <circle cx="28" cy="28" r="26" stroke="#8FD3AE" strokeWidth="2" />
+            <circle cx="28" cy="28" r="6" fill="#8FD3AE" />
             {[0, 60, 120, 180, 240, 300].map((deg) => {
               const r = (deg * Math.PI) / 180;
               const x = 28 + Math.cos(r) * 17;
               const y = 28 + Math.sin(r) * 17;
               return (
                 <g key={deg}>
-                  <line x1="28" y1="28" x2={x} y2={y} stroke="#A7EBC8" strokeOpacity="0.6" strokeWidth="1.5" />
+                  <line x1="28" y1="28" x2={x} y2={y} stroke="#8FD3AE" strokeOpacity="0.6" strokeWidth="1.5" />
                   <circle cx={x} cy={y} r="3.5" fill="#FFFFFF" />
                 </g>
               );

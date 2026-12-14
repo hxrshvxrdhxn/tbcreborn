@@ -58,6 +58,9 @@ export default function SlatePage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "Slate" }]} />
 
       <Hero
+        accent="green"
+        label="Slate"
+        bgWord="SLATE"
         title="Slate, an AI executive assistant for the people running the company"
         lead="Slate looks after your calendar, inbox, meeting preparation and follow-ups. Setup takes 48 hours, and it takes two to four weeks to learn how you like things done."
         cta={{ href: "/book-consultation", label: "Talk to us about Slate" }}

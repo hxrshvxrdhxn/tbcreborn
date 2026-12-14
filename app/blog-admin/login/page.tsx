@@ -59,7 +59,7 @@ function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoFocus
-              className="w-full bg-white/10 border border-white/20 rounded-[8px] px-4 py-3 text-white font-sans text-[15px] placeholder-white/30 outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors"
+              className="w-full bg-white/10 border border-white/20 rounded-[2px] px-4 py-3 text-white font-sans text-[15px] placeholder-white/30 outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-colors"
               placeholder="Enter admin password"
             />
           </div>

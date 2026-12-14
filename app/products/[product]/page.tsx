@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Block, Faqs, jsonLd } from "@/components/page/Sections";
+import { Block, Faqs, jsonLd, PosterMeta } from "@/components/page/Sections";
+import { SIGNAL, productSignal } from "@/lib/colours";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import SectionInk from "@/components/SectionInk";
@@ -226,9 +227,14 @@ export default function ProductLanding({ params }: { params: { product: string }
 
       {/* Hero */}
       <section className="bg-forest overflow-hidden">
-        <div className="container-tbc py-s6 md:py-s8 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
+        <span aria-hidden="true" className="poster-bgword bottom-[-0.1em] right-[-0.03em] text-[clamp(120px,20vw,320px)]" style={{ color: SIGNAL[productSignal(p.slug)].fill, opacity: 0.18 }}>{p.name.toUpperCase()}</span>
+        <div className="container-tbc pt-8 md:pt-10">
+          <PosterMeta right={`${p.name}, by TBC`} className="text-white/60" />
+          <span aria-hidden="true" className="mt-6 block w-10 h-10" style={{ backgroundColor: SIGNAL[productSignal(p.slug)].fill }} />
+        </div>
+        <div className="container-tbc pt-s6 pb-s6 md:pt-[96px] md:pb-s8 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
           <div>
-            <h1 className="font-display font-bold text-[clamp(34px,5vw,58px)] text-white leading-[1.06] tracking-[-0.025em] mb-6 text-balance">{p.headline}</h1>
+            <h1 className="font-display font-semibold text-[clamp(38px,5.4vw,68px)] text-white leading-[1.02] tracking-[-0.04em] mb-7 text-balance">{p.headline}</h1>
             <p className="text-body text-white/80 leading-relaxed max-w-2xl mb-8 text-pretty">{p.lead}</p>
             <div className="flex flex-wrap gap-4">
               {p.site ? (
@@ -248,11 +254,11 @@ export default function ProductLanding({ params }: { params: { product: string }
                 </div>
               </div>
             ) : art === "sunscout" ? (
-              <div className="w-full relative aspect-[16/10] rounded-[8px] overflow-hidden ring-1 ring-white/10 bg-forest">
+              <div className="w-full relative aspect-[16/10] rounded-[2px] overflow-hidden ring-1 ring-white/10 bg-forest">
                 <SunscoutScene />
               </div>
             ) : art === "meridian" ? (
-              <div className="w-full relative aspect-[16/10] rounded-[8px] overflow-hidden ring-1 ring-white/10 bg-forest flex items-center justify-center p-8 text-white/90">
+              <div className="w-full relative aspect-[16/10] rounded-[2px] overflow-hidden ring-1 ring-white/10 bg-forest flex items-center justify-center p-8 text-white/90">
                 <svg viewBox="0 0 240 240" className="w-48 h-48 max-w-full" aria-hidden="true">
                   {Array.from({ length: 6 }).map((_, i) => {
                     const a = -Math.PI / 2 + (i * Math.PI) / 3;
@@ -263,15 +269,15 @@ export default function ProductLanding({ params }: { params: { product: string }
                       <g key={i}>
                         <path d={`M${x1} ${y1} L${x2} ${y2}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity={0.55} />
                         <path d={`M120 120 L${x1} ${y1}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity={0.35} />
-                        <circle cx={x1} cy={y1} r="10" fill="#0C3D2A" stroke="currentColor" strokeWidth="2" />
+                        <circle cx={x1} cy={y1} r="10" fill="#0B0B0C" stroke="currentColor" strokeWidth="2" />
                       </g>
                     );
                   })}
-                  <circle cx="120" cy="120" r="14" fill="#1F8A5B" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="120" cy="120" r="14" fill="#13563A" stroke="currentColor" strokeWidth="2" />
                 </svg>
               </div>
             ) : art === "distil" ? (
-              <div className="w-full relative aspect-[16/10] rounded-[8px] overflow-hidden ring-1 ring-white/10">
+              <div className="w-full relative aspect-[16/10] rounded-[2px] overflow-hidden ring-1 ring-white/10">
                 <Image
                   src="/img/videos/distil-intro.jpg"
                   alt="Distil proposal assembly system"
@@ -282,7 +288,7 @@ export default function ProductLanding({ params }: { params: { product: string }
                 />
               </div>
             ) : (
-              <div className="w-full relative aspect-[16/10] rounded-[8px] overflow-hidden ring-1 ring-white/10">
+              <div className="w-full relative aspect-[16/10] rounded-[2px] overflow-hidden ring-1 ring-white/10">
                 <Image
                   src={`/img/og-${art}.png`}
                   alt={`${p.name} interface`}
@@ -295,6 +301,7 @@ export default function ProductLanding({ params }: { params: { product: string }
             )}
           </div>
         </div>
+        <div aria-hidden="true" className="h-2" style={{ backgroundColor: SIGNAL[productSignal(p.slug)].fill }} />
       </section>
 
       {/* ── 3-STEP FLOW: HOW IT WORKS ── */}
@@ -316,7 +323,7 @@ export default function ProductLanding({ params }: { params: { product: string }
                 href="https://www.youtube.com/channel/UCXQy14KS46mSFyu1VzEUqXw"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-display font-semibold text-[#167A4E] hover:underline"
+                className="inline-flex items-center gap-2 font-display font-semibold text-[#13563A] hover:underline"
               >
                 More product videos on YouTube
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -379,7 +386,7 @@ export default function ProductLanding({ params }: { params: { product: string }
             <ul className="space-y-3">
               {p.forWho.map((w) => (
                 <li key={w} className="flex gap-3 text-[15px] text-ink leading-relaxed">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#167A4E] shrink-0" aria-hidden="true" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#13563A] shrink-0" aria-hidden="true" />
                   {w}
                 </li>
               ))}
@@ -398,15 +405,15 @@ export default function ProductLanding({ params }: { params: { product: string }
             )}
             <ul className="mt-6 space-y-2 text-[13px] text-mid-grey">
               <li className="flex items-center gap-2">
-                <span className="text-[#167A4E] font-bold">✓</span>
+                <span className="text-[#13563A] font-bold">✓</span>
                 <span>30-day evaluation trial with full capabilities</span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#167A4E] font-bold">✓</span>
+                <span className="text-[#13563A] font-bold">✓</span>
                 <span>Deployed on your own infrastructure or private cloud</span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#167A4E] font-bold">✓</span>
+                <span className="text-[#13563A] font-bold">✓</span>
                 <span>No upfront setup fees or vendor lock-in</span>
               </li>
             </ul>

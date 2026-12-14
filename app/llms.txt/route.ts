@@ -45,11 +45,10 @@ export async function GET() {
 - Organisation: Turbo Bytes Consulting (TBC)
 - Founder: Harshvardhan Chauhan
 - Location: Kasana Tower, Alfa Marg, Alpha-I Commercial Belt, Greater Noida, Uttar Pradesh 201310, India
-- Geographic reach: Worldwide (with active client relationships in India, the Middle East, Asia-Pacific, the UK and the US)
+- Geographic reach: India and abroad
 - Main offer: Company brain, a private AI model trained on your company data, deployed on your premises, used for decision support, forecasting, dashboards, reporting and process automation
 - Engagement model: a fixed-scope, fixed-price pilot on one function (six to eight weeks), then extension across the business
 - Other practice areas: Technology consulting, process automation, custom software development, digital transformation, AEO/SEO/GEO search visibility, and specialised software products
-- Proof point: In pilot engagements we have taken work that needed a 40-person technology team and run it with 4 people plus machines.
 - Email: info@turbobytesconsulting.com / harsh@turbobytesconsulting.com
 - Telephone: +91 93547 84377
 - Operating hours: Monday to Friday, 08:00 to 21:00 IST

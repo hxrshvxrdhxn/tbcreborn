@@ -19,7 +19,7 @@ export default function ProductThreeStepFlow({
       <h2 className="font-display font-semibold text-[clamp(22px,2.6vw,30px)] text-ink mb-6">
         How {productName} works
       </h2>
-      <ol className="list-decimal pl-6 space-y-5 marker:font-display marker:font-semibold marker:text-forest">
+      <ol className="list-decimal pl-6 space-y-5 marker:font-display marker:font-semibold marker:text-royal">
         {steps.map((s) => (
           <li key={s.title} className="pl-2">
             <h3 className="font-display font-semibold text-[17px] text-ink mb-1">{s.title}</h3>

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BrainSphere from "@/components/BrainSphere";
+import { SIGNAL, type Signal } from "@/lib/colours";
+import { PosterMeta } from "@/components/page/Sections";
 import YouTubeLite from "@/components/YouTubeLite";
 import LlmFlowDiagram from "@/components/LlmFlowDiagram";
-import Tilt from "@/components/Tilt";
 
 const TITLE = "Your Company Brain: A Private AI Model Trained on Your Data | Turbo Bytes Consulting";
 const DESCRIPTION =
@@ -106,6 +108,13 @@ const ALSO = [
   { href: "/digital-transformation", title: "Digital transformation", text: "from diagnosis to systems in production and trained teams" },
 ];
 
+const FLOORS: { n: string; title: string; text: string; href: string; signal: Signal }[] = [
+  { n: "01 Manufacturing", title: "Factory", text: "Quotes, orders to dispatch, stock and batch records", href: "/industries/manufacturing", signal: "green" },
+  { n: "02 Packaging", title: "Packaging line", text: "Quotations, job tracking, artwork approvals and wastage", href: "/industries/packaging-printing", signal: "vermilion" },
+  { n: "03 Distribution", title: "Distribution", text: "Orders from WhatsApp, price lists and receivables", href: "/industries/distribution", signal: "sun" },
+  { n: "04 Engineering", title: "Service desk", text: "Enquiry to quote, technical proposals, spares and service", href: "/industries/engineering-fabrication", signal: "mint" },
+];
+
 const heroVideoSchema = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
@@ -132,18 +141,23 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoSchema) }}
       />
 
-      {/* ── 1. HERO ── */}
-      <section className="relative bg-forest overflow-hidden flex flex-col md:flex-row min-h-[600px]">
-        <div className="container-tbc py-s5 md:py-s7 relative z-10 flex-1 flex flex-col justify-center order-first">
-          <div className="max-w-[620px]">
-            <h1 className="hero-1 font-display font-bold text-white text-[clamp(34px,5.4vw,58px)] leading-[1.06] tracking-[-0.025em] mb-7 text-balance">
-              Private AI for manufacturers and engineering firms, trained on your own documents and running on your servers
+      {/* ── 1. HERO: a frame from The Brain reel ── */}
+      <section className="relative bg-forest overflow-hidden">
+        <span aria-hidden="true" className="poster-bgword bottom-[-0.1em] left-[-0.03em] text-[clamp(140px,26vw,420px)]">BRAIN</span>
+        <div className="container-tbc pt-8 md:pt-10">
+          <PosterMeta right="The Brain, company memory" className="text-white/60" />
+        </div>
+        <div className="container-tbc pt-s6 pb-s6 md:pt-[96px] md:pb-s7 grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-16 items-center">
+          <div>
+            <h1 className="hero-1 font-display font-semibold text-white text-[clamp(38px,5.6vw,74px)] leading-[1.02] tracking-[-0.04em] mb-8 text-balance">
+              Private AI for manufacturers and engineering firms,{" "}
+              <span className="headline-muted">trained on your own documents and running on <span className="text-[#8FD3AE]">your servers</span></span>
             </h1>
-            <p className="hero-2 font-sans text-[19px] text-white/80 leading-relaxed mb-10 text-pretty">
+            <p className="hero-2 font-sans text-[19px] text-white/75 leading-relaxed mb-10 max-w-[560px] text-pretty">
               Your team asks a question and gets the answer with the source page attached. Proposals, order follow-ups and reports run on the same system.
             </p>
             <div className="hero-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[56px] px-9 text-center flex items-center justify-center text-[17px] shadow-sm">
+              <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[56px] px-9 text-center flex items-center justify-center text-[17px]">
                 Book a consultation
               </Link>
               <Link href="/free-ai-brain-demo" prefetch={false} className="inline-flex items-center justify-center min-h-[48px] px-6 text-[15px] font-display font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
@@ -151,21 +165,32 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+          <div className="hero-4 w-full max-w-[460px] mx-auto">
+            <BrainSphere label="The Brain: your company's documents and decisions as one private model" />
+            <p className="mt-2 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">Intelligence. Precision. Growth.</p>
+          </div>
         </div>
+        <div className="signal-strip" aria-hidden="true"><span /><span /><span /><span /></div>
+      </section>
 
-        <div className="container-tbc md:pl-0 pb-s5 md:py-s7 relative z-10 flex-1 flex items-center">
-          <Tilt className="hero-4 w-full max-w-[600px] mx-auto">
+      {/* ── 1a. WHAT WE DO, IN 30 SECONDS ── */}
+      <section className="bg-white pt-s6 md:pt-s7" aria-labelledby="video-heading">
+        <div className="container-tbc grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-center">
+          <div>
+            <h2 id="video-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
+              What we do, <span className="headline-muted">in 30 seconds</span>
+            </h2>
+            <p className="text-body text-mid-grey text-pretty max-w-md">
+              One private model trained on your company&apos;s data, with the automation and tools your team uses built around it.
+            </p>
+          </div>
           <figure className="w-full">
             <YouTubeLite
               id="JSyYLWjX9D4"
               title="Turbo Bytes Consulting: we build the brain behind your business"
               poster="/videos/tbc-what-we-do-poster.jpg"
             />
-            <figcaption className="mt-3 text-[13px] text-white/70 font-sans">
-              What we do, in 30 seconds
-            </figcaption>
           </figure>
-          </Tilt>
         </div>
       </section>
 
@@ -186,7 +211,7 @@ export default function HomePage() {
                 <tr className="border-b-2 border-ink/80">
                   <th scope="col" className="py-3 pr-4 w-[22%]"><span className="sr-only">Question</span></th>
                   <th scope="col" className="py-3 pr-4 font-display font-semibold text-mid-grey">General-purpose AI tools</th>
-                  <th scope="col" className="py-3 font-display font-semibold text-forest">Your company brain</th>
+                  <th scope="col" className="py-3 font-display font-semibold text-royal">Your company brain</th>
                 </tr>
               </thead>
               <tbody>
@@ -200,6 +225,33 @@ export default function HomePage() {
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      {/* ── 1c. ONE BRAIN, ANY FLOOR: the reel's colour tiles ── */}
+      <section className="bg-white py-s6 md:py-s7" aria-labelledby="floors-heading">
+        <div className="container-tbc">
+          <h2 id="floors-heading" className="font-display font-semibold text-[clamp(30px,3.6vw,52px)] text-ink leading-[1.04] tracking-[-0.04em] mb-10 max-w-3xl text-balance">
+            Factory. Packaging line. Distribution. Service desk. <span className="text-royal">One brain.</span>
+          </h2>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+            {FLOORS.map((f) => (
+              <li key={f.href}>
+                <Link
+                  href={f.href}
+                  prefetch={false}
+                  className="group flex flex-col justify-between aspect-square p-5 md:p-6 transition-transform duration-200 ease-tbc hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+                  style={{ backgroundColor: SIGNAL[f.signal].fill, color: SIGNAL[f.signal].ink }}
+                >
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] ">{f.n}</span>
+                  <span>
+                    <span className="block font-display font-semibold text-[clamp(22px,2.4vw,32px)] leading-[1.02] tracking-[-0.035em] mb-2">{f.title}</span>
+                    <span className="block text-[14px] leading-snug group-hover:underline underline-offset-4">{f.text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -318,27 +370,27 @@ export default function HomePage() {
                 <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
                   <svg viewBox="0 0 280 150" className="w-full h-full text-white" aria-hidden="true">
                     {/* Central Meridian Hub */}
-                    <circle cx="140" cy="75" r="32" fill="#0C3D2A" stroke="#A7EBC8" strokeWidth="2" />
+                    <circle cx="140" cy="75" r="32" fill="#0B0B0C" stroke="#8FD3AE" strokeWidth="2" />
                     <text x="140" y="72" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="bold">Meridian</text>
-                    <text x="140" y="85" textAnchor="middle" fill="#A7EBC8" fontSize="8">Core Brain</text>
+                    <text x="140" y="85" textAnchor="middle" fill="#8FD3AE" fontSize="8">Core Brain</text>
                     
                     {/* Orbiting nodes */}
                     {/* Orders (Cadence) */}
-                    <circle cx="45" cy="45" r="22" fill="#08231A" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
+                    <circle cx="45" cy="45" r="22" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
                     <text x="45" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="600">Orders</text>
-                    <text x="45" y="53" textAnchor="middle" fill="#A7EBC8" fontSize="7">Cadence</text>
-                    <line x1="67" y1="52" x2="110" y2="67" stroke="#A7EBC8" strokeWidth="1" strokeDasharray="3 3" />
+                    <text x="45" y="53" textAnchor="middle" fill="#8FD3AE" fontSize="7">Cadence</text>
+                    <line x1="67" y1="52" x2="110" y2="67" stroke="#8FD3AE" strokeWidth="1" strokeDasharray="3 3" />
                     
                     {/* QA Certs (Assay) */}
-                    <circle cx="235" cy="45" r="22" fill="#08231A" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
+                    <circle cx="235" cy="45" r="22" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
                     <text x="235" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="600">Lab QA</text>
-                    <text x="235" y="53" textAnchor="middle" fill="#A7EBC8" fontSize="7">Assay</text>
-                    <line x1="213" y1="52" x2="170" y2="67" stroke="#A7EBC8" strokeWidth="1" strokeDasharray="3 3" />
+                    <text x="235" y="53" textAnchor="middle" fill="#8FD3AE" fontSize="7">Assay</text>
+                    <line x1="213" y1="52" x2="170" y2="67" stroke="#8FD3AE" strokeWidth="1" strokeDasharray="3 3" />
                     
                     {/* Service (Steward) */}
-                    <circle cx="140" cy="132" r="16" fill="#08231A" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
-                    <text x="140" y="135" textAnchor="middle" fill="#A7EBC8" fontSize="7">Steward</text>
-                    <line x1="140" y1="107" x2="140" y2="116" stroke="#A7EBC8" strokeWidth="1" strokeDasharray="3 3" />
+                    <circle cx="140" cy="132" r="16" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
+                    <text x="140" y="135" textAnchor="middle" fill="#8FD3AE" fontSize="7">Steward</text>
+                    <line x1="140" y1="107" x2="140" y2="116" stroke="#8FD3AE" strokeWidth="1" strokeDasharray="3 3" />
                   </svg>
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Meridian</h3>
@@ -366,7 +418,7 @@ export default function HomePage() {
                 Five stages from the first conversation to a company brain in daily use.
               </p>
             </div>
-            <ol className="list-decimal pl-6 space-y-5 marker:font-display marker:font-semibold marker:text-forest">
+            <ol className="list-decimal pl-6 space-y-5 marker:font-display marker:font-semibold marker:text-royal">
               {STEPS.map((s) => (
                 <li key={s.title} className="pl-2">
                   <h3 className="font-display font-semibold text-[17px] text-ink mb-1">{s.title}</h3>
@@ -423,19 +475,19 @@ export default function HomePage() {
       </section>
 
       {/* ── 9. CTA BAND ── */}
-      <section className="bg-royal py-s7 text-center">
+      <section className="cta-field py-s7 text-center">
         <div className="container-tbc">
-                    <h2 className="font-display font-bold text-[clamp(28px,3.6vw,44px)] text-white leading-[1.12] mb-4 text-balance">
+          <h2 className="font-display font-semibold text-[clamp(32px,4.4vw,60px)] text-white leading-[1.04] tracking-[-0.04em] mb-5 text-balance max-w-4xl mx-auto">
             See what a company brain could do for your business
           </h2>
-          <p className="text-body text-white/80 mb-8 text-pretty max-w-2xl mx-auto">
+          <p className="text-body text-white mb-8 text-pretty max-w-2xl mx-auto">
             Book a 30-minute consultation. We will review where your organisation&apos;s knowledge sits and outline what a private model could deliver in a first pilot.
           </p>
           <div className="flex flex-col items-center justify-center gap-3">
-            <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[56px] px-10 text-[17px]">
+            <Link prefetch={false} href="/book-consultation" className="btn-ink min-h-[56px] px-10 text-[17px]">
               Book a consultation
             </Link>
-            <Link prefetch={false} href="/free-ai-visibility-check" className="text-white/80 hover:text-white text-[14px] underline underline-offset-4 transition-colors">
+            <Link prefetch={false} href="/free-ai-visibility-check" className="text-white text-[14px] underline underline-offset-4 decoration-white/50 hover:decoration-white transition-colors">
               Or request a free AI visibility check
             </Link>
           </div>

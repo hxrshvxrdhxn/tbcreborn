@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
     const v = p75(vitals.filter((x) => x.metric === k).map((x) => x.value));
     if (v === null) return "";
     const rating = v <= info.good ? "Good" : v <= info.poor ? "Needs work" : "Poor";
-    const colour = rating === "Good" ? "#13563A" : rating === "Needs work" ? "#9A6B00" : "#B42318";
+    const colour = rating === "Good" ? "#0B0B0C" : rating === "Needs work" ? "#9A6B00" : "#B42318";
     const shown = info.unit === "ms" ? `${(v / 1000).toFixed(2)} s` : v.toFixed(3);
     return `<tr><td>${info.label}</td><td style="text-align:right">${shown}</td><td style="color:${colour};font-weight:600">${rating}</td></tr>`;
   }).join("");

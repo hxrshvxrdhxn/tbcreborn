@@ -50,7 +50,7 @@ export default async function AdminPage() {
             </div>
 
             {managed.length > 0 ? (
-              <div className="bg-white rounded-[8px] border border-light-grey shadow-card divide-y divide-light-grey">
+              <div className="bg-white rounded-[2px] border border-light-grey shadow-card divide-y divide-light-grey">
                 {managed.map((post) => (
                   <div key={post.slug} className="flex items-center gap-4 p-5 hover:bg-ivory/60 transition-colors">
                     <div className="flex-1 min-w-0">
@@ -77,7 +77,7 @@ export default async function AdminPage() {
                 ))}
               </div>
             ) : (
-              <div className="p-8 text-center bg-white border border-light-grey rounded-[8px]">
+              <div className="p-8 text-center bg-white border border-light-grey rounded-[2px]">
                 <p className="text-mid-grey">No blog posts found.</p>
               </div>
             )}

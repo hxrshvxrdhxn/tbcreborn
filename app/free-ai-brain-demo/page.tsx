@@ -80,7 +80,7 @@ export default function FreeAiBrainDemoPage() {
           <h2 className="section-heading mb-8">Questions owners ask us</h2>
           <div className="space-y-3">
             {faqs.map(([q, a]) => (
-              <details key={q} className="group border border-light-grey rounded-[8px] bg-white">
+              <details key={q} className="group border border-light-grey rounded-[2px] bg-white">
                 <summary className="cursor-pointer p-6 font-display font-bold text-ink text-[17px]">{q}</summary>
                 <p className="px-6 pb-6 text-[15px] text-mid-grey leading-relaxed">{a}</p>
               </details>

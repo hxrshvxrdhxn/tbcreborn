@@ -46,12 +46,12 @@ export default function DemoRequestForm() {
   };
 
   const input =
-    "w-full text-[15px] text-ink bg-white border border-light-grey rounded-[8px] px-4 py-3 outline-none focus:border-royal focus:ring-2 focus:ring-royal/10";
+    "w-full text-[15px] text-ink bg-white border border-light-grey rounded-[2px] px-4 py-3 outline-none focus:border-royal focus:ring-2 focus:ring-royal/10";
   const label = "block text-[14px] font-semibold text-ink mb-1.5";
 
   if (status === "sent") {
     return (
-      <div className="bg-white border border-light-grey rounded-[8px] p-8 text-center">
+      <div className="bg-white border border-light-grey rounded-[2px] p-8 text-center">
         <h3 className="font-display font-bold text-[24px] text-ink mb-2">Request received</h3>
         <p className="text-mid-grey leading-relaxed max-w-md mx-auto">
           We will call you within one working day to agree the questions and the sample data, then book a time to show you the
@@ -62,7 +62,7 @@ export default function DemoRequestForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="bg-white border border-light-grey rounded-[8px] p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="bg-white border border-light-grey rounded-[2px] p-6 sm:p-8">
       {status === "error" && (
         <p className="mb-5 p-3 bg-red-50 border border-red-200 text-red-700 text-[14px] rounded-[6px]">{errorMessage}</p>
       )}

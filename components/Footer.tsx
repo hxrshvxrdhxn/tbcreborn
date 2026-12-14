@@ -34,7 +34,7 @@ const productLinks = [
 
 const companyLinks = [
   { href: "/about", label: "About" },
-  { href: "/work", label: "Work & case studies" },
+  { href: "/work", label: "Work" },
   { href: "/blog", label: "Insight & thinking" },
   { href: "/how-to", label: "How-to guides" },
   { href: "/free-ai-brain-demo", label: "Free AI brain demo" },
@@ -49,6 +49,7 @@ const companyLinks = [
 export default function Footer() {
   return (
     <footer className="bg-forest text-white">
+      <div className="signal-strip" aria-hidden="true"><span /><span /><span /><span /></div>
       <div className="container-tbc pt-16 pb-28 md:pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
 
@@ -74,7 +75,7 @@ export default function Footer() {
 
           {/* Col 2 — Services */}
           <div>
-            <h3 className="font-display font-semibold text-[15px] text-gold mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
               Services
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -94,7 +95,7 @@ export default function Footer() {
 
           {/* Col 3 — Products */}
           <div>
-            <h3 className="font-display font-semibold text-[15px] text-gold mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
               Products
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -114,7 +115,7 @@ export default function Footer() {
 
           {/* Col 4 — Company */}
           <div>
-            <h3 className="font-display font-semibold text-[15px] text-gold mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
               Company
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -134,7 +135,7 @@ export default function Footer() {
 
           {/* Col 5 — Contact & Locations */}
           <div>
-            <h3 className="font-display font-semibold text-[15px] text-gold mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
               Contact
             </h3>
             <ul className="space-y-2.5 text-sm text-white/75">

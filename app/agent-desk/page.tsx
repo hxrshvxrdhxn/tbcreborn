@@ -204,7 +204,7 @@ export default function AgentDeskPage() {
                 <article className="flex flex-col h-full">
                   <h3 className="font-display font-semibold text-[20px] text-ink leading-snug mb-1">{d.name}</h3>
                   <p className="font-sans text-[15px] text-ink/80 mb-4">{d.hook}</p>
-                  <ul className="list-disc pl-5 marker:text-forest font-sans text-[14.5px] text-mid-grey leading-relaxed space-y-2 mb-5 flex-1">
+                  <ul className="list-disc pl-5 marker:text-royal font-sans text-[14.5px] text-mid-grey leading-relaxed space-y-2 mb-5 flex-1">
                     {d.agent.map((a) => (
                       <li key={a}>{a}</li>
                     ))}
@@ -227,7 +227,7 @@ export default function AgentDeskPage() {
           <Reveal>
             <h2 id="how-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-4">How a desk starts</h2>
           </Reveal>
-          <ol className="mt-8 list-decimal pl-6 space-y-6 marker:font-display marker:font-semibold marker:text-forest max-w-3xl">
+          <ol className="mt-8 list-decimal pl-6 space-y-6 marker:font-display marker:font-semibold marker:text-royal max-w-3xl">
             {steps.map((s) => (
               <li key={s.step} className="pl-2">
                 <h3 className="font-display font-semibold text-[18px] text-ink mb-1">{s.title}</h3>
@@ -256,7 +256,7 @@ export default function AgentDeskPage() {
           <Reveal delay={0.08}>
             <div>
               <h3 className="font-display font-semibold text-[18px] text-ink mb-4">The rules every desk follows</h3>
-              <ul className="list-disc pl-5 marker:text-forest font-sans text-[15px] text-ink leading-relaxed space-y-3">
+              <ul className="list-disc pl-5 marker:text-royal font-sans text-[15px] text-ink leading-relaxed space-y-3">
                 {rules.map((r) => (
                   <li key={r}>{r}</li>
                 ))}

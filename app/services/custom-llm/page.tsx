@@ -191,7 +191,7 @@ export default function CustomLLMPage() {
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
-  const list = "list-disc pl-5 marker:text-forest space-y-2 text-[15px] text-mid-grey leading-relaxed";
+  const list = "list-disc pl-5 marker:text-royal space-y-2 text-[15px] text-mid-grey leading-relaxed";
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }} />
@@ -200,12 +200,15 @@ export default function CustomLLMPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "Company brain" }]} />
 
       <Hero
+        accent="green"
+        label="The Brain"
+        bgWord="BRAIN"
         title="Your company brain, trained on your own data"
         lead="We train a private AI model on your documents, records and operating history and run it on your own servers. It answers questions, drafts reports and runs routine processes, and you own all of it."
         cta={{ href: "/book-consultation", label: "Book a consultation" }}
         secondary={{ href: "#pilot", label: "See what the pilot covers" }}
         aside={
-          <figure className="bg-white rounded-[10px] p-6 text-ink">
+          <figure className="bg-white rounded-[2px] p-6 text-ink">
             <figcaption className="text-[13px] text-mid-grey mb-4">An example, on sample data</figcaption>
             <p className="text-[13px] text-mid-grey mb-1">A sales engineer asks</p>
             <p className="font-display font-semibold text-[16px] leading-snug mb-4">

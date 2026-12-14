@@ -78,7 +78,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
             </Link>
           </div>
           </div>
-          <div className="relative aspect-[16/10] rounded-[8px] overflow-hidden ring-1 ring-white/10">
+          <div className="relative aspect-[16/10] rounded-[2px] overflow-hidden ring-1 ring-white/10">
             {ind.scene === "distribution" ? <DistributionScene /> : <FactoryScene />}
           </div>
         </div>
@@ -122,14 +122,14 @@ export default function IndustryPage({ params }: { params: { industry: string } 
             </Reveal>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
               {ind.questions.map((q) => (
-                <li key={q} className="rounded-[8px] border border-forest/20 bg-forest/5 px-6 py-5 text-[16px] text-ink leading-relaxed">
+                <li key={q} className="rounded-[2px] border border-forest/20 bg-forest/5 px-6 py-5 text-[16px] text-ink leading-relaxed">
                   &ldquo;{q}&rdquo;
                 </li>
               ))}
             </ul>
             <div className="flex flex-wrap gap-4">
               <Link href="/free-ai-brain-demo" className="btn-primary px-7 py-3.5">See it free on sample data</Link>
-              <Link href="/ai-readiness-score" className="inline-flex items-center px-7 py-3.5 border border-forest/40 text-forest font-display font-semibold rounded hover:bg-forest/5 transition-colors">
+              <Link href="/ai-readiness-score" className="inline-flex items-center px-7 py-3.5 border border-forest/40 text-royal font-display font-semibold rounded hover:bg-forest/5 transition-colors">
                 Take the 2-minute readiness score
               </Link>
             </div>
@@ -151,7 +151,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
               ["We learn", "Days with the people who run it, so the software fits how the work is actually done, exceptions included."],
               ["We build and stay", "We build it, deploy it, train the team and look after it through AMC and maintenance."],
             ].map(([t, d], i) => (
-              <li key={t} className="rounded-[8px] border border-light-grey p-7">
+              <li key={t} className="rounded-[2px] border border-light-grey p-7">
                 <p className="font-display font-bold text-royal text-[15px] mb-2">Step {i + 1}</p>
                 <h3 className="font-display font-bold text-[20px] text-ink mb-2">{t}</h3>
                 <p className="text-[15px] text-mid-grey leading-relaxed">{d}</p>
@@ -168,7 +168,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
           </Reveal>
           <div className="space-y-3">
             {ind.faqs.map((f) => (
-              <details key={f.q} className="group border border-light-grey rounded-[8px] bg-white [&_summary::-webkit-details-marker]:hidden">
+              <details key={f.q} className="group border border-light-grey rounded-[2px] bg-white [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] select-none">
                   <span>{f.q}</span>
                   <span className="text-royal group-open:rotate-180 transition-transform duration-300" aria-hidden="true">

@@ -143,7 +143,7 @@ export default function AdminPostEditor({
     }
   
     const inputBase =
-      "w-full font-sans text-[15px] text-ink bg-white border border-light-grey rounded-[8px] px-4 py-3 placeholder-mid-grey/60 outline-none transition-colors focus:border-royal focus:ring-2 focus:ring-royal/10";
+      "w-full font-sans text-[15px] text-ink bg-white border border-light-grey rounded-[2px] px-4 py-3 placeholder-mid-grey/60 outline-none transition-colors focus:border-royal focus:ring-2 focus:ring-royal/10";
     const labelBase = "block font-display font-semibold text-[13px] text-ink mb-1.5";
   
     return (
@@ -204,7 +204,7 @@ export default function AdminPostEditor({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Post title…"
-                  className="w-full font-display font-bold text-[26px] text-ink bg-white border border-light-grey rounded-[8px] px-4 py-3 placeholder-mid-grey/40 outline-none focus:border-royal focus:ring-2 focus:ring-royal/10 transition-colors"
+                  className="w-full font-display font-bold text-[26px] text-ink bg-white border border-light-grey rounded-[2px] px-4 py-3 placeholder-mid-grey/40 outline-none focus:border-royal focus:ring-2 focus:ring-royal/10 transition-colors"
                 />
               </div>
 
@@ -252,7 +252,7 @@ export default function AdminPostEditor({
                 ) : (
                   <div
                     className="
-                      bg-white border border-light-grey rounded-[8px] px-6 py-8 min-h-[500px]
+                      bg-white border border-light-grey rounded-[2px] px-6 py-8 min-h-[500px]
                       font-sans text-[16px] text-ink leading-[1.7]
                       [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-[22px] [&_h2]:mt-10 [&_h2]:mb-3
                       [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-[18px] [&_h3]:mt-8 [&_h3]:mb-2
@@ -269,7 +269,7 @@ export default function AdminPostEditor({
                       [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-ink [&_th]:text-[14px] [&_th]:border-b [&_th]:border-light-grey
                       [&_td]:px-4 [&_td]:py-3 [&_td]:text-ink/90 [&_td]:border-b [&_td]:border-light-grey/60 [&_td]:align-top
                       [&_tbody_tr:last-child_td]:border-b-0
-                      [&_tbody_tr:nth-child(even)]:bg-[#FAFAF8]
+                      [&_tbody_tr:nth-child(even)]:bg-[#F6F5F1]
                     "
                     dangerouslySetInnerHTML={{
                       __html: body
@@ -302,7 +302,7 @@ export default function AdminPostEditor({
             </div>
 
             {/* ── RIGHT: Metadata ── */}
-            <div className="space-y-5 bg-white border border-light-grey rounded-[8px] shadow-card p-6">
+            <div className="space-y-5 bg-white border border-light-grey rounded-[2px] shadow-card p-6">
               <h2 className="font-display font-bold text-[15px] text-ink">Post Settings</h2>
 
               {/* Status */}

@@ -59,12 +59,8 @@ const faqs = [
     a: "You do. Repositories, database designs and automation scripts sit in your accounts from the first day. At hand-over your team gets the documentation and the training to run it.",
   },
   {
-    q: "How much can it change the size of team a process needs?",
-    a: "In pilot engagements we have taken work that needed a 40-person technology team and run it with four people plus software. That comes from removing double entry, connecting hand-overs and automating the repetitive steps.",
-  },
-  {
     q: "Where do you work?",
-    a: "We are based in Greater Noida and work with companies across India, and with clients in the Middle East, Asia-Pacific, the UK and the US.",
+    a: "We are based in Greater Noida and work with companies in India and abroad, on site or remotely.",
   },
 ];
 
@@ -124,6 +120,9 @@ export default function DigitalTransformationPage() {
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "Digital transformation" }]} />
 
       <Hero
+        accent="sun"
+        label="Transformation"
+        bgWord="CHANGE"
         title="Digital transformation, from diagnosis to systems your team runs every day"
         lead="We don't write a strategy document and walk away. We talk to every team, build the software and models in-house around how your business works, and run them in production until your team is ready to take over."
         cta={{ href: "/book-consultation", label: "Book a consultation" }}
@@ -132,7 +131,7 @@ export default function DigitalTransformationPage() {
 
       <Block
         title="Five phases, each with something you can use"
-        intro="In pilot engagements we have taken work that needed a 40-person technology team and run it with four people plus software."
+        intro="Every phase ends with something your team can use, so you can stop after any one of them and still keep what was built."
       >
         <Steps steps={phases} />
       </Block>

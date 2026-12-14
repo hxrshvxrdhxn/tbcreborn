@@ -38,7 +38,7 @@ export default async function AdminPage() {
           </div>
 
           {queries.length > 0 ? (
-            <div className="bg-white rounded-[8px] border border-light-grey shadow-card divide-y divide-light-grey max-h-[800px] overflow-y-auto">
+            <div className="bg-white rounded-[2px] border border-light-grey shadow-card divide-y divide-light-grey max-h-[800px] overflow-y-auto">
               {queries.map((q) => (
                 <div key={q.id} className="p-5 hover:bg-ivory/60 transition-colors">
                   <div className="flex items-start justify-between mb-1">
@@ -61,13 +61,13 @@ export default async function AdminPage() {
               ))}
             </div>
           ) : (
-            <div className="p-8 text-center bg-white border border-light-grey rounded-[8px]">
+            <div className="p-8 text-center bg-white border border-light-grey rounded-[2px]">
               <p className="text-mid-grey">No contact queries yet.</p>
             </div>
           )}
           
           {/* Quick Stats Box */}
-          <div className="bg-forest p-6 rounded-[8px] text-white">
+          <div className="bg-forest p-6 rounded-[2px] text-white">
              <h2 className="font-display font-bold text-[18px] mb-2 text-gold">Production Server</h2>
              <p className="font-sans text-[13px] text-light-grey mb-4">Self-hosted Docker and Caddy instance on our dedicated host.</p>
              <span className="text-[13px] text-white/80 font-medium">Auto-deployed on master push</span>

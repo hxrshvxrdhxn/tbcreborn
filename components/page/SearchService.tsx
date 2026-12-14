@@ -44,6 +44,9 @@ export default function SearchService({
       />
 
       <Hero
+        accent="vermilion"
+        label="Search and AI visibility"
+        bgWord="FOUND"
         title={title}
         lead={lead}
         cta={{ href: "/free-ai-visibility-check", label: cta }}

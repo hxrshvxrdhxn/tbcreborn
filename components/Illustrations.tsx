@@ -3,15 +3,15 @@
 // accent for "the part that software fixes". The moving dots (.tbc-flow) are hidden for everyone
 // in globals.css.
 
-const FOREST = "#13563A";
-const ACCENT = "#167A4E";
-const PALE = "#E3F1E8";
-const PALER = "#F1F8F4";
+const FOREST = "#0B0B0C";
+const ACCENT = "#13563A";
+const PALE = "#E3E0D9";
+const PALER = "#F6F5F1";
 const s = { fill: "none", stroke: FOREST, strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
 // Dark versions (on forest backgrounds), matching PracticeArt.
-const DLINE = "#CFE8DA";
-const DACCENT = "#7FD1A6";
+const DLINE = "#D3D0C9";
+const DACCENT = "#8FD3AE";
 const ds = { ...s, stroke: DLINE, strokeWidth: 1.5 };
 
 /* ── Small building blocks ─────────────────────────────── */
@@ -29,8 +29,8 @@ function Chat({ x, y }: { x: number; y: number }) {
 function Sheet({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x},${y})`}>
-      <rect width="92" height="68" rx="6" {...s} fill="#fff" />
-      <rect width="92" height="16" rx="6" fill={PALE} />
+      <rect width="92" height="68" rx="2" {...s} fill="#fff" />
+      <rect width="92" height="16" rx="2" fill={PALE} />
       {[34, 50].map((yy) => <line key={yy} x1="0" y1={yy} x2="92" y2={yy} {...s} opacity={0.3} />)}
       {[30, 61].map((xx) => <line key={xx} x1={xx} y1="16" x2={xx} y2="68" {...s} opacity={0.3} />)}
       <line x1="36" y1="42" x2="56" y2="42" stroke="#B42318" strokeWidth="1.6" strokeLinecap="round" />
@@ -95,7 +95,7 @@ export function ProcessToday() {
         <path d="M20 12v13l9 6" {...s} />
       </g>
       <g transform="translate(270,360)">
-        <rect width="60" height="40" rx="5" {...s} fill="#fff" />
+        <rect width="60" height="40" rx="2" {...s} fill="#fff" />
         <path d="M0 6l30 18 30-18" {...s} opacity={0.6} />
       </g>
       <Person {...P} r={20} />
@@ -132,8 +132,8 @@ export function ProcessWithSoftware() {
       </g>
       {/* dashboard */}
       <g transform="translate(70,240)">
-        <rect width="300" height="150" rx="12" fill="#fff" stroke={FOREST} strokeOpacity="0.25" />
-        <rect x="18" y="18" width="80" height="10" rx="5" fill={PALE} />
+        <rect width="300" height="150" rx="2" fill="#fff" stroke={FOREST} strokeOpacity="0.25" />
+        <rect x="18" y="18" width="80" height="10" rx="2" fill={PALE} />
         {[46, 70, 58, 92, 80, 108].map((h, i) => (
           <rect key={i} x={24 + i * 44} y={132 - h} width="26" height={h} rx="4" fill={i === 5 ? ACCENT : PALE} />
         ))}
@@ -141,7 +141,7 @@ export function ProcessWithSoftware() {
       {/* phone with the morning report */}
       <g transform="translate(400,232)">
         <rect width="96" height="168" rx="16" fill="#fff" stroke={FOREST} strokeOpacity="0.35" strokeWidth="1.6" />
-        <rect x="12" y="26" width="72" height="44" rx="8" fill={PALE} />
+        <rect x="12" y="26" width="72" height="44" rx="2" fill={PALE} />
         <text x="48" y="54" textAnchor="middle" fontSize="15" fontWeight="700" fill={ACCENT} fontFamily="Inter, system-ui, sans-serif">9:00</text>
         {[86, 100, 114].map((yy, i) => <rect key={yy} x="14" y={yy} width={i === 2 ? 40 : 68} height="6" rx="3" fill={PALE} />)}
       </g>
@@ -219,8 +219,8 @@ function DarkFrame({ id, label, children }: { id: string; label: string; childre
     <svg viewBox="0 0 640 400" className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
       <defs>
         <linearGradient id={`g-${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0E3F2A" />
-          <stop offset="1" stopColor="#1B6C47" />
+          <stop offset="0" stopColor="#161618" />
+          <stop offset="1" stopColor="#13563A" />
         </linearGradient>
         <pattern id={`d-${id}`} width="18" height="18" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.9" fill="#FFFFFF" opacity="0.07" />
@@ -242,7 +242,7 @@ export function FactoryScene() {
       <path d="M371 60c-10-14 10-20 0-34" {...ds} opacity={0.4} />
       <line x1="60" y1="210" x2="580" y2="210" {...ds} opacity={0.5} />
       {/* conveyor */}
-      <rect x="90" y="270" width="420" height="16" rx="8" {...ds} />
+      <rect x="90" y="270" width="420" height="16" rx="2" {...ds} />
       {[110, 170, 230, 290, 350, 410, 470].map((x) => <circle key={x} cx={x} cy="278" r="4" {...ds} opacity={0.5} />)}
       <g className="tbc-flow">
         {[0, 1.6, 3.2].map((d) => (
@@ -262,7 +262,7 @@ export function FactoryScene() {
       </g>
       {/* order board */}
       <g transform="translate(410,300)">
-        <rect width="170" height="72" rx="10" fill="#0E3F2A" stroke={DLINE} strokeOpacity="0.5" />
+        <rect width="170" height="72" rx="2" fill="#161618" stroke={DLINE} strokeOpacity="0.5" />
         {[0, 1, 2].map((i) => (
           <g key={i}>
             <rect x="14" y={14 + i * 16} width="70" height="6" rx="3" fill={DLINE} opacity="0.35" />
@@ -291,14 +291,14 @@ export function DistributionScene() {
       {/* van */}
       <g transform="translate(290,180)">
         <path d="M0 8h80v52H0z M80 26h28l18 18v16H80" {...ds} />
-        <circle cx="22" cy="62" r="9" {...ds} fill="#0E3F2A" />
-        <circle cx="104" cy="62" r="9" {...ds} fill="#0E3F2A" />
+        <circle cx="22" cy="62" r="9" {...ds} fill="#161618" />
+        <circle cx="104" cy="62" r="9" {...ds} fill="#161618" />
       </g>
       {/* route */}
       <path d="M430 300 C 470 250, 520 330, 560 270 S 600 190, 560 150" {...ds} strokeDasharray="5 7" />
       {[[430, 300], [560, 270], [560, 150]].map(([x, y], i) => (
         <g key={i} transform={`translate(${x},${y})`}>
-          <path d="M0 0c-8-10-12-15-12-21a12 12 0 0 1 24 0c0 6-4 11-12 21z" fill={i === 2 ? DACCENT : "#0E3F2A"} stroke={DLINE} strokeWidth="1.5" />
+          <path d="M0 0c-8-10-12-15-12-21a12 12 0 0 1 24 0c0 6-4 11-12 21z" fill={i === 2 ? DACCENT : "#161618"} stroke={DLINE} strokeWidth="1.5" />
         </g>
       ))}
       <g className="tbc-flow">
@@ -308,11 +308,11 @@ export function DistributionScene() {
       </g>
       {/* chat → order */}
       <g transform="translate(70,290)">
-        <path d="M0 8a8 8 0 0 1 8-8h70a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H24l-12 10v-10H8a8 8 0 0 1-8-8z" fill="#0E3F2A" stroke={DLINE} strokeWidth="1.5" />
+        <path d="M0 8a8 8 0 0 1 8-8h70a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H24l-12 10v-10H8a8 8 0 0 1-8-8z" fill="#161618" stroke={DLINE} strokeWidth="1.5" />
         <rect x="14" y="14" width="44" height="5" rx="2.5" fill={DLINE} opacity="0.4" />
         <path d="M100 22h60" {...ds} stroke={DACCENT} strokeWidth={2} />
         <path d="M152 15l8 7-8 7" {...ds} stroke={DACCENT} strokeWidth={2} />
-        <rect x="172" y="2" width="56" height="42" rx="6" fill="#0E3F2A" stroke={DACCENT} strokeWidth="1.8" />
+        <rect x="172" y="2" width="56" height="42" rx="2" fill="#161618" stroke={DACCENT} strokeWidth="1.8" />
         <path d="M186 23l7 7 13-14" {...ds} stroke={DACCENT} strokeWidth={2.2} />
       </g>
     </DarkFrame>
@@ -349,11 +349,11 @@ export function GuideCover({ variant }: { variant: number }) {
   const v = variant % 8;
   return (
     <svg viewBox="0 0 320 180" className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="320" height="180" fill={v % 2 ? PALE : "#DCEDE3"} />
+      <rect width="320" height="180" fill={v % 2 ? PALE : "#DAD7D0"} />
       {v === 0 && [30, 60, 90, 120].map((r) => <circle key={r} cx="260" cy="150" r={r} {...s} opacity={0.35} />)}
       {v === 1 && [0, 1, 2, 3, 4].map((i) => <rect key={i} x={40 + i * 48} y={140 - (i + 1) * 20} width="30" height={(i + 1) * 20} rx="4" fill={i === 4 ? ACCENT : "#fff"} />)}
       {v === 2 && <path d="M0 120 C 60 60, 120 160, 180 100 S 280 40, 320 80" {...s} stroke={ACCENT} strokeWidth={3} />}
-      {v === 3 && [0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={30 + (i % 3) * 92} y={30 + Math.floor(i / 3) * 66} width="76" height="50" rx="8" fill={i === 4 ? ACCENT : "#fff"} />)}
+      {v === 3 && [0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={30 + (i % 3) * 92} y={30 + Math.floor(i / 3) * 66} width="76" height="50" rx="2" fill={i === 4 ? ACCENT : "#fff"} />)}
       {v === 4 && (
         <>
           <path d="M60 90h70M190 90h70" {...s} strokeWidth={2.4} />
@@ -452,14 +452,14 @@ export function CaseArt({ kind }: { kind: CaseKind }) {
         <>
           {[0, 1, 2].map((i) => (
             <g key={i} transform={`translate(${110 + i * 26},${110 + i * 22})`}>
-              <rect width="150" height="190" rx="8" fill="#0E3F2A" stroke={DLINE} strokeOpacity="0.6" strokeWidth="1.5" />
+              <rect width="150" height="190" rx="2" fill="#161618" stroke={DLINE} strokeOpacity="0.6" strokeWidth="1.5" />
               {[30, 52, 74, 96].map((y) => <rect key={y} x="20" y={y} width={y === 96 ? 70 : 110} height="7" rx="3.5" fill={DLINE} opacity="0.3" />)}
             </g>
           ))}
           <path d="M330 220h70" {...ds} stroke={DACCENT} strokeWidth={2.4} />
           <path d="M392 212l9 8-9 8" {...ds} stroke={DACCENT} strokeWidth={2.4} />
           <g transform="translate(420,150)">
-            <rect width="150" height="120" rx="14" fill="#0E3F2A" stroke={DACCENT} strokeWidth="2" />
+            <rect width="150" height="120" rx="2" fill="#161618" stroke={DACCENT} strokeWidth="2" />
             <rect x="18" y="22" width="90" height="8" rx="4" fill={DLINE} opacity="0.6" />
             <rect x="18" y="40" width="114" height="8" rx="4" fill={DLINE} opacity="0.35" />
             <rect x="18" y="58" width="70" height="8" rx="4" fill={DLINE} opacity="0.35" />
@@ -470,13 +470,13 @@ export function CaseArt({ kind }: { kind: CaseKind }) {
       {kind === "website" && (
         <>
           <g transform="translate(90,80)">
-            <rect width="300" height="230" rx="12" fill="#0E3F2A" stroke={DLINE} strokeOpacity="0.6" strokeWidth="1.5" />
+            <rect width="300" height="230" rx="2" fill="#161618" stroke={DLINE} strokeOpacity="0.6" strokeWidth="1.5" />
             <path d="M0 30h300" {...ds} opacity={0.5} />
             {[16, 32, 48].map((x) => <circle key={x} cx={x} cy="15" r="4" fill={DLINE} opacity="0.4" />)}
-            <rect x="24" y="54" width="160" height="14" rx="7" fill={DLINE} opacity="0.6" />
+            <rect x="24" y="54" width="160" height="14" rx="2" fill={DLINE} opacity="0.6" />
             <rect x="24" y="80" width="230" height="8" rx="4" fill={DLINE} opacity="0.3" />
             <rect x="24" y="96" width="200" height="8" rx="4" fill={DLINE} opacity="0.3" />
-            <rect x="24" y="126" width="110" height="30" rx="8" fill={DACCENT} />
+            <rect x="24" y="126" width="110" height="30" rx="2" fill={DACCENT} />
           </g>
           <g transform="translate(470,200)">
             <path d="M-80 0 A80 80 0 0 1 80 0" {...ds} strokeWidth={10} opacity={0.25} />
@@ -489,10 +489,10 @@ export function CaseArt({ kind }: { kind: CaseKind }) {
         <>
           {[0, 1, 2, 3, 4].map((i) => (
             <g key={i} transform={`translate(100,${80 + i * 50})`}>
-              <rect width="240" height="38" rx="8" fill="#0E3F2A" stroke={DLINE} strokeOpacity={i < 3 ? 0.25 : 0.6} strokeWidth="1.5" />
+              <rect width="240" height="38" rx="2" fill="#161618" stroke={DLINE} strokeOpacity={i < 3 ? 0.25 : 0.6} strokeWidth="1.5" />
               <rect x="16" y="15" width={120 - i * 10} height="8" rx="4" fill={DLINE} opacity="0.35" />
               <circle cx="216" cy="19" r="7" fill={i < 3 ? DACCENT : "none"} stroke={DACCENT} strokeWidth="1.5" />
-              {i < 3 && <path d="M212 19l3 3 6-6" fill="none" stroke="#0E3F2A" strokeWidth="1.8" strokeLinecap="round" />}
+              {i < 3 && <path d="M212 19l3 3 6-6" fill="none" stroke="#161618" strokeWidth="1.8" strokeLinecap="round" />}
             </g>
           ))}
           <g transform="translate(400,110)">
@@ -506,10 +506,10 @@ export function CaseArt({ kind }: { kind: CaseKind }) {
       {kind === "diagnostic" && (
         <>
           <g>
-            <rect x="275" y="60" width="90" height="44" rx="8" fill={DACCENT} />
-            {[130, 275, 420].map((x) => <rect key={x} x={x} y="170" width="90" height="40" rx="8" fill="#0E3F2A" stroke={DLINE} strokeWidth="1.5" />)}
+            <rect x="275" y="60" width="90" height="44" rx="2" fill={DACCENT} />
+            {[130, 275, 420].map((x) => <rect key={x} x={x} y="170" width="90" height="40" rx="2" fill="#161618" stroke={DLINE} strokeWidth="1.5" />)}
             <path d="M320 104v34H175v32M320 138v32M320 138h145v32" {...ds} />
-            {[100, 160, 245, 305, 390, 450].map((x) => <rect key={x} x={x} y="270" width="50" height="34" rx="6" fill="#0E3F2A" stroke={DLINE} strokeOpacity="0.5" strokeWidth="1.5" />)}
+            {[100, 160, 245, 305, 390, 450].map((x) => <rect key={x} x={x} y="270" width="50" height="34" rx="2" fill="#161618" stroke={DLINE} strokeOpacity="0.5" strokeWidth="1.5" />)}
             <path d="M175 210v30H125v30M175 240h10v30M320 210v30h-50v30M320 240h10v30M465 210v30h-50v30M465 240h10v30" {...ds} opacity={0.5} />
           </g>
         </>
@@ -517,7 +517,7 @@ export function CaseArt({ kind }: { kind: CaseKind }) {
       {kind === "portal" && (
         <>
           <g transform="translate(80,80)">
-            <rect width="320" height="220" rx="12" fill="#0E3F2A" stroke={DLINE} strokeOpacity="0.6" strokeWidth="1.5" />
+            <rect width="320" height="220" rx="2" fill="#161618" stroke={DLINE} strokeOpacity="0.6" strokeWidth="1.5" />
             {[0, 1, 2, 3].map((i) => (
               <g key={i} transform={`translate(20,${30 + i * 44})`}>
                 <rect width="180" height="8" rx="4" fill={DLINE} opacity="0.35" />
@@ -528,8 +528,8 @@ export function CaseArt({ kind }: { kind: CaseKind }) {
           </g>
           <g transform="translate(440,200)">
             <path d="M0 8h80v52H0z M80 26h28l18 18v16H80" {...ds} />
-            <circle cx="22" cy="62" r="9" {...ds} fill="#0E3F2A" />
-            <circle cx="104" cy="62" r="9" {...ds} fill="#0E3F2A" />
+            <circle cx="22" cy="62" r="9" {...ds} fill="#161618" />
+            <circle cx="104" cy="62" r="9" {...ds} fill="#161618" />
           </g>
           <path d="M500 180c0-30 20-50 50-60" {...ds} strokeDasharray="4 6" />
           <circle cx="556" cy="118" r="8" fill={DACCENT} />
@@ -538,15 +538,15 @@ export function CaseArt({ kind }: { kind: CaseKind }) {
       {kind === "retail" && (
         <>
           <g transform="translate(250,50)">
-            <rect width="150" height="290" rx="22" fill="#0E3F2A" stroke={DLINE} strokeWidth="1.6" />
-            <rect x="16" y="40" width="96" height="34" rx="12" fill={DLINE} opacity="0.25" />
-            <rect x="38" y="90" width="96" height="58" rx="12" fill={DACCENT} />
-            <rect x="16" y="164" width="80" height="34" rx="12" fill={DLINE} opacity="0.25" />
+            <rect width="150" height="290" rx="22" fill="#161618" stroke={DLINE} strokeWidth="1.6" />
+            <rect x="16" y="40" width="96" height="34" rx="2" fill={DLINE} opacity="0.25" />
+            <rect x="38" y="90" width="96" height="58" rx="2" fill={DACCENT} />
+            <rect x="16" y="164" width="80" height="34" rx="2" fill={DLINE} opacity="0.25" />
             <text x="75" y="260" textAnchor="middle" fontSize="16" fontWeight="600" fill={DLINE} fontFamily="Inter, system-ui, sans-serif">हिं / EN</text>
           </g>
           {[[110, 120], [110, 230], [490, 140], [500, 260]].map(([x, y], i) => (
             <g key={i} transform={`translate(${x},${y})`}>
-              <rect x="-34" y="-24" width="68" height="48" rx="6" {...ds} opacity={0.5} />
+              <rect x="-34" y="-24" width="68" height="48" rx="2" {...ds} opacity={0.5} />
               <rect x="-22" y="-10" width="44" height="20" rx="3" fill={DLINE} opacity="0.2" />
             </g>
           ))}
@@ -555,15 +555,15 @@ export function CaseArt({ kind }: { kind: CaseKind }) {
       {kind === "seo" && (
         <>
           <g transform="translate(110,90)">
-            <rect width="420" height="50" rx="25" fill="#0E3F2A" stroke={DLINE} strokeWidth="1.6" />
+            <rect width="420" height="50" rx="25" fill="#161618" stroke={DLINE} strokeWidth="1.6" />
             <circle cx="30" cy="25" r="9" {...ds} />
             <path d="M37 32l7 7" {...ds} strokeWidth={2.4} />
             <rect x="60" y="21" width="180" height="8" rx="4" fill={DLINE} opacity="0.4" />
           </g>
           {[0, 1, 2, 3].map((i) => (
             <g key={i} transform={`translate(110,${170 + i * 46})`}>
-              <rect width="420" height="34" rx="8" fill={i === 0 ? DACCENT : "#0E3F2A"} stroke={DLINE} strokeOpacity={i === 0 ? 0 : 0.35} strokeWidth="1.5" />
-              <rect x="16" y="13" width={[220, 260, 190, 230][i]} height="8" rx="4" fill={i === 0 ? "#0E3F2A" : DLINE} opacity={i === 0 ? 0.6 : 0.3} />
+              <rect width="420" height="34" rx="2" fill={i === 0 ? DACCENT : "#161618"} stroke={DLINE} strokeOpacity={i === 0 ? 0 : 0.35} strokeWidth="1.5" />
+              <rect x="16" y="13" width={[220, 260, 190, 230][i]} height="8" rx="4" fill={i === 0 ? "#161618" : DLINE} opacity={i === 0 ? 0.6 : 0.3} />
             </g>
           ))}
         </>
@@ -571,7 +571,7 @@ export function CaseArt({ kind }: { kind: CaseKind }) {
       {kind === "training" && (
         <>
           <g transform="translate(140,70)">
-            <rect width="360" height="150" rx="10" fill="#0E3F2A" stroke={DLINE} strokeWidth="1.5" />
+            <rect width="360" height="150" rx="2" fill="#161618" stroke={DLINE} strokeWidth="1.5" />
             <path d="M30 110l60-40 50 25 70-50 60 30" {...ds} stroke={DACCENT} strokeWidth={2.4} />
           </g>
           {[0, 1, 2, 3, 4].map((i) => {
@@ -619,14 +619,14 @@ export function SunscoutScene() {
         const [x, y, w] = roofs[Number(k)];
         return (
           <g key={k} transform={`translate(${x + w / 2},${y - 10})`}>
-            <rect x="-38" y="-16" width="76" height="22" rx="11" fill="#0B1A12" opacity="0.85" />
+            <rect x="-38" y="-16" width="76" height="22" rx="11" fill="#0B0B0C" opacity="0.85" />
             <text y="0" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff" fontFamily="Inter, system-ui, sans-serif">{label}</text>
           </g>
         );
       })}
       {/* ranked list */}
       <g transform="translate(520,20)">
-        <rect width="108" height="112" rx="10" fill="#0E3F2A" stroke={DLINE} strokeOpacity="0.4" />
+        <rect width="108" height="112" rx="2" fill="#161618" stroke={DLINE} strokeOpacity="0.4" />
         {[0, 1, 2, 3].map((i) => (
           <g key={i} transform={`translate(12,${18 + i * 23})`}>
             <rect width="10" height="10" rx="2" fill={i < 3 ? DACCENT : DLINE} opacity={i < 3 ? 1 : 0.35} />
