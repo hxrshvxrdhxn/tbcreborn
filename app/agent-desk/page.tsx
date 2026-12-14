@@ -48,7 +48,7 @@ const desks: Desk[] = [
   },
   {
     name: "Lead Desk",
-    hook: "Pipeline gone quiet?",
+    hook: "Is the pipeline going quiet?",
     agent: [
       "Builds a prospect list against your ideal customer",
       "Researches each company from public sources",
@@ -70,7 +70,7 @@ const desks: Desk[] = [
   },
   {
     name: "Compliance Desk",
-    hook: "One missed due date, one late fee.",
+    hook: "Every statutory date kept, with no late fees",
     agent: [
       "Keeps every statutory date: GST, TDS, PF, ESI, ROC, licences and renewals",
       "Chases your team for the inputs, in good time",
@@ -81,7 +81,7 @@ const desks: Desk[] = [
   },
   {
     name: "Answers Desk",
-    hook: "Fifty questions a day, two experts.",
+    hook: "Product questions answered without pulling in an expert",
     agent: [
       "Answers technical and service questions from your own catalogues and manuals",
       "Shows the page every answer came from",
@@ -92,7 +92,7 @@ const desks: Desk[] = [
   },
   {
     name: "Content Desk",
-    hook: "Great products, silent online.",
+    hook: "Regular posts about your products and projects",
     agent: [
       "Drafts posts, carousels and short videos from your own products and projects",
       "Writes in your company's voice, with figures only from you",
@@ -115,10 +115,10 @@ const desks: Desk[] = [
 ];
 
 const steps = [
-  { step: "01", title: "Pick one desk", body: "A 45-minute call to choose the job, who approves the work, and how we will measure it." },
-  { step: "02", title: "Set up in about a week", body: "Your admin connects the data. We set up the agents and your approval queue, then run last month's data so you can compare." },
-  { step: "03", title: "The desk runs", body: "Agents work every day. A named TBC operator checks the exceptions. You approve from your phone." },
-  { step: "04", title: "Every Monday, a report", body: "What was done, what was approved, and the measure we agreed. A short review call once a month." },
+  { step: "1", title: "Pick one desk", body: "A 45-minute call to choose the job, who approves the work, and how we will measure it." },
+  { step: "2", title: "Set up in about a week", body: "Your admin connects the data. We set up the agents and your approval queue, then run last month's data so you can compare." },
+  { step: "3", title: "The desk runs", body: "Agents work every day. A named TBC operator checks the exceptions. You approve from your phone." },
+  { step: "4", title: "Every Monday, a report", body: "What was done, what was approved, and the measure we agreed. A short review call once a month." },
 ];
 
 const rules = [
@@ -158,7 +158,7 @@ export default function AgentDeskPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -170,13 +170,11 @@ export default function AgentDeskPage() {
         </div>
       </nav>
 
-      <section className="bg-forest py-s7 relative overflow-hidden min-h-[380px] flex items-center border-b border-light-grey">
+      <section className="bg-forest py-s7 relative overflow-hidden min-h-[380px] flex items-center">
         <div className="container-tbc relative z-10">
           <Reveal>
-            <p className="font-display font-semibold text-[14px] text-white/80 mb-3">Agent Desk</p>
-            <hr className="gold-rule mb-6" />
-            <h1 className="font-display font-bold text-white text-[clamp(32px,4.5vw,52px)] leading-[1.12] tracking-[-0.5px] max-w-3xl mb-5">
-              We do the work. You approve it.
+            <h1 className="font-display font-bold text-white text-[clamp(34px,5vw,58px)] leading-[1.06] tracking-[-0.025em] max-w-3xl mb-6">
+              Agent Desk does the routine work, and you approve every piece of it
             </h1>
             <p className="font-sans text-[17px] text-white/75 leading-relaxed max-w-2xl mb-8">
               Some jobs do not need another tool to learn. They need doing: invoices chased, tenders found, the MIS ready
@@ -184,38 +182,34 @@ export default function AgentDeskPage() {
               operator checks it, and nothing goes out until you approve it.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/book-consultation" className="btn-gold">Pick one desk, free for 30 days</Link>
-              <a href="#desks" className="btn-ghost-gold">See the eight desks</a>
+              <Link href="/book-consultation" className="btn-gold min-h-[56px] px-9 text-[17px]">Try one desk free for 30 days</Link>
+              <a href="#desks" className="inline-flex items-center min-h-[56px] px-2 text-[16px] font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white">See the eight desks</a>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section id="desks" className="bg-ivory py-s7 border-b border-light-grey" aria-labelledby="desks-heading">
+      <section id="desks" className="bg-ivory py-s7" aria-labelledby="desks-heading">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 id="desks-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-4">
-                Eight desks. Each one is a job, not a licence.
+                Eight jobs we can take off your team&rsquo;s plate
               </h2>
-              <hr className="gold-rule gold-rule--center" />
             </Reveal>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-14 max-w-7xl mx-auto">
             {desks.map((d, i) => (
               <Reveal key={d.name} delay={(i % 4) * 0.05}>
-                <article className="bg-white border border-light-grey rounded-[8px] shadow-card p-7 flex flex-col h-full">
-                  <p className="font-display font-semibold text-[13px] text-gold mb-3">{d.name}</p>
-                  <h3 className="font-display font-semibold text-[21px] text-ink leading-snug mb-4">{d.hook}</h3>
-                  <ul className="font-sans text-[14.5px] text-mid-grey leading-relaxed space-y-2 mb-5 flex-1">
+                <article className="flex flex-col h-full">
+                  <h3 className="font-display font-semibold text-[20px] text-ink leading-snug mb-1">{d.name}</h3>
+                  <p className="font-sans text-[15px] text-ink/80 mb-4">{d.hook}</p>
+                  <ul className="list-disc pl-5 marker:text-forest font-sans text-[14.5px] text-mid-grey leading-relaxed space-y-2 mb-5 flex-1">
                     {d.agent.map((a) => (
-                      <li key={a} className="flex gap-2">
-                        <span aria-hidden="true" className="text-forest font-bold">·</span>
-                        <span>{a}</span>
-                      </li>
+                      <li key={a}>{a}</li>
                     ))}
                   </ul>
-                  <p className="font-sans text-[14px] text-ink leading-relaxed border-t border-light-grey pt-4 mb-2">
+                  <p className="font-sans text-[14px] text-ink leading-relaxed mb-2">
                     <span className="font-semibold">You: </span>{d.you}
                   </p>
                   <p className="font-sans text-[13px] text-mid-grey">
@@ -228,33 +222,28 @@ export default function AgentDeskPage() {
         </div>
       </section>
 
-      <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="how-heading">
+      <section className="bg-white py-s7" aria-labelledby="how-heading">
         <div className="container-tbc max-w-5xl">
           <Reveal>
             <h2 id="how-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-4">How a desk starts</h2>
-            <hr className="gold-rule mb-s6" />
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {steps.map((s, i) => (
-              <Reveal key={s.step} delay={i * 0.05}>
-                <div>
-                  <p className="font-display font-bold text-gold text-[28px] mb-2">{s.step}</p>
-                  <h3 className="font-display font-semibold text-[18px] text-ink mb-2">{s.title}</h3>
-                  <p className="font-sans text-[14.5px] text-mid-grey leading-relaxed">{s.body}</p>
-                </div>
-              </Reveal>
+          <ol className="mt-8 list-decimal pl-6 space-y-6 marker:font-display marker:font-semibold marker:text-forest max-w-3xl">
+            {steps.map((s) => (
+              <li key={s.step} className="pl-2">
+                <h3 className="font-display font-semibold text-[18px] text-ink mb-1">{s.title}</h3>
+                <p className="font-sans text-[15px] text-mid-grey leading-relaxed">{s.body}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="bg-ivory py-s7 border-b border-light-grey" aria-labelledby="queue-heading">
+      <section className="bg-ivory py-s7" aria-labelledby="queue-heading">
         <div className="container-tbc max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-s6 items-start">
           <Reveal>
             <h2 id="queue-heading" className="font-display font-bold text-[clamp(26px,2.8vw,34px)] text-ink leading-[1.2] mb-4">
               One approval queue, on your phone
             </h2>
-            <hr className="gold-rule mb-6" />
             <p className="font-sans text-[16px] text-mid-grey leading-relaxed mb-4">
               Every reminder, message, post and bid waits in one queue until someone at your company approves it. Each draft
               shows the data it came from, so checking takes seconds.
@@ -265,14 +254,11 @@ export default function AgentDeskPage() {
             </p>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="bg-white border border-light-grey rounded-[8px] shadow-card p-7">
-              <p className="font-display font-semibold text-[13px] text-gold mb-4">The rules every desk follows</p>
-              <ul className="font-sans text-[14.5px] text-ink leading-relaxed space-y-3">
+            <div>
+              <h3 className="font-display font-semibold text-[18px] text-ink mb-4">The rules every desk follows</h3>
+              <ul className="list-disc pl-5 marker:text-forest font-sans text-[15px] text-ink leading-relaxed space-y-3">
                 {rules.map((r) => (
-                  <li key={r} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-[7px] h-2 w-2 rounded-full bg-forest flex-none" />
-                    <span>{r}</span>
-                  </li>
+                  <li key={r}>{r}</li>
                 ))}
               </ul>
             </div>
@@ -280,13 +266,12 @@ export default function AgentDeskPage() {
         </div>
       </section>
 
-      <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="proof-heading">
+      <section className="bg-white py-s7" aria-labelledby="proof-heading">
         <div className="container-tbc max-w-3xl">
           <Reveal>
             <h2 id="proof-heading" className="font-display font-bold text-[clamp(26px,2.8vw,34px)] text-ink leading-[1.2] mb-4">
               We run it on ourselves first
             </h2>
-            <hr className="gold-rule mb-6" />
             <p className="font-sans text-[16px] text-mid-grey leading-relaxed">
               The Lead and Content desks run TBC&rsquo;s own growth. In one month, with one operator, agents researched more
               than three hundred companies, drafted a personal email for each one we chose to contact, made two dozen short
@@ -301,12 +286,12 @@ export default function AgentDeskPage() {
         <div className="container-tbc relative z-10 text-center max-w-2xl">
           <Reveal>
             <h2 id="cta-heading" className="font-display font-bold text-white text-[clamp(28px,3.2vw,40px)] leading-[1.2] mb-4">
-              Pick one desk. Free for 30 days.
+              Try one desk free for 30 days
             </h2>
             <p className="font-sans text-[16px] text-white/75 leading-relaxed mb-8">
-              We run it on your real data for a month. If it does not save your team real hours, you stop, and you keep the log.
+              We run it on your real data for a month. If it does not save your team hours, you stop, and you keep the log.
             </p>
-            <Link href="/book-consultation" className="btn-gold">Book a 20-minute call</Link>
+            <Link href="/book-consultation" className="btn-gold min-h-[56px] px-10 text-[17px]">Book a 20-minute call</Link>
           </Reveal>
         </div>
       </section>

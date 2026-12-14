@@ -16,6 +16,10 @@ interface HubEntryTemplateProps {
   visibleRelated: VisibleRelated[];
 }
 
+function jsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 export default function HubEntryTemplate({
   hub,
   hubTitle,
@@ -171,39 +175,39 @@ export default function HubEntryTemplate({
       <script
         id="breadcrumb-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
       {faqSchema && (
         <script
           id="faq-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
         />
       )}
       {definedTermSchema && (
         <script
           id="defined-term-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(definedTermSchema) }}
         />
       )}
       {techArticleSchema && (
         <script
           id="tech-article-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(techArticleSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(techArticleSchema) }}
         />
       )}
       {articleSchema && (
         <script
           id="article-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema) }}
         />
       )}
 
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -239,10 +243,9 @@ export default function HubEntryTemplate({
       </nav>
 
       {/* ── HERO ── */}
-      <section className="bg-forest py-16">
+      <section className="bg-forest py-20 md:py-24">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
-          <h1 className="font-display font-bold text-white text-[clamp(28px,4vw,44px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-4">
+          <h1 className="font-display font-bold text-white text-[clamp(32px,4.6vw,52px)] leading-[1.1] tracking-[-0.02em] max-w-3xl mb-4">
             {entry.title}
           </h1>
           <p className="font-sans text-sm text-mid-grey mb-6">
@@ -252,39 +255,32 @@ export default function HubEntryTemplate({
             {entry.summary}
           </p>
           {entry.verdict && (
-            <div className="mt-6 p-5 rounded-lg bg-white/10 border-l-4 border-gold text-white/95 max-w-3xl">
-              <span className="font-sans font-semibold text-gold block text-[13px] mb-1.5">
-                Our verdict
-              </span>
-              <p className="font-sans text-[16px] leading-relaxed">
-                {entry.verdict}
-              </p>
-            </div>
+            <p className="mt-6 font-sans text-[17px] leading-relaxed text-white/95 max-w-3xl">
+              <strong className="font-semibold text-white">Our verdict:</strong> {entry.verdict}
+            </p>
           )}
         </div>
       </section>
 
       {/* ── MAIN CONTENT ── */}
-      <section className="bg-ivory py-16">
+      <section className="bg-white py-20">
         <div className="container-tbc">
           <div className="mx-auto max-w-[760px]">
             {/* ── KEY FACTS TABLE ── */}
             {entry.dataPoints && entry.dataPoints.length > 0 && (
-              <div className="mb-12 overflow-x-auto rounded-lg border border-light-grey bg-white shadow-sm">
-                <div className="bg-light-grey/30 px-6 py-4 border-b border-light-grey">
-                  <h2 className="font-display font-bold text-[18px] text-ink">Key Facts</h2>
-                </div>
+              <div className="mb-14 overflow-x-auto">
+                <h2 className="font-display font-bold text-[20px] text-ink mb-3">Key facts</h2>
                 <table className="w-full text-left font-sans text-[15px]">
                   <tbody className="divide-y divide-light-grey">
                     {entry.dataPoints.map((dp, idx) => (
                       <tr key={idx} className="hover:bg-ivory/50 transition-colors">
                         <th
                           scope="row"
-                          className="py-3.5 px-6 font-semibold text-ink/80 w-1/3 align-top bg-light-grey/10"
+                          className="py-3.5 pr-6 font-semibold text-ink/80 w-1/3 align-top"
                         >
                           {dp.label}
                         </th>
-                        <td className="py-3.5 px-6 text-ink align-top">
+                        <td className="py-3.5 text-ink align-top">
                           {dp.value}
                         </td>
                       </tr>
@@ -296,12 +292,10 @@ export default function HubEntryTemplate({
 
             {/* ── COST BANDS TABLE (DIRECTLY UNDER KEY FACTS) ── */}
             {entry.costBands && entry.costBands.length > 0 && (
-              <div className="mb-12 overflow-x-auto rounded-lg border border-light-grey bg-white shadow-sm">
-                <div className="bg-light-grey/30 px-6 py-4 border-b border-light-grey">
-                  <h2 className="font-display font-bold text-[18px] text-ink">Cost Bands</h2>
-                </div>
+              <div className="mb-14 overflow-x-auto">
+                <h2 className="font-display font-bold text-[20px] text-ink mb-3">Cost bands</h2>
                 <table className="w-full text-left font-sans text-[15px]">
-                  <thead className="bg-light-grey/20 border-b border-light-grey text-ink font-semibold">
+                  <thead className="border-b border-ink/15 text-ink font-semibold">
                     <tr>
                       <th className="py-3 px-6">Tier</th>
                       <th className="py-3 px-6">Indicative range (INR)</th>
@@ -342,32 +336,27 @@ export default function HubEntryTemplate({
                 [&_a]:text-royal [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-royal-mid
                 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ul_li]:mb-2
                 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_ol_li]:mb-2
-                [&_blockquote]:border-l-4 [&_blockquote]:border-gold [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-mid-grey [&_blockquote]:my-8
+                [&_blockquote]:pl-6 [&_blockquote]:text-[18px] [&_blockquote]:text-ink/80 [&_blockquote]:my-10
                 [&_hr]:border-light-grey [&_hr]:my-10
-                [&_.table-container]:my-8 [&_.table-container]:overflow-x-auto [&_.table-container]:rounded-lg [&_.table-container]:border [&_.table-container]:border-light-grey [&_.table-container]:bg-white
+                [&_.table-container]:my-8 [&_.table-container]:overflow-x-auto [&_.table-container]:rounded-none [&_.table-container]:border-0 [&_.table-container]:shadow-none [&_.table-container]:bg-transparent
                 [&_table]:w-full [&_table]:border-collapse [&_table]:text-[15px]
-                [&_thead]:bg-ivory [&_thead]:border-b [&_thead]:border-light-grey
+                [&_thead]:border-b [&_thead]:border-ink/15
                 [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:font-semibold [&_th]:text-ink [&_th]:text-[14px] [&_th]:border-b [&_th]:border-light-grey
                 [&_td]:px-4 [&_td]:py-3 [&_td]:text-ink/90 [&_td]:border-b [&_td]:border-light-grey/60 [&_td]:align-top
                 [&_tbody_tr:last-child_td]:border-b-0
-                [&_tbody_tr:nth-child(even)]:bg-[#FAFAF8]
-                [&_tbody_tr:hover]:bg-ivory/60
               "
               dangerouslySetInnerHTML={{ __html: bodyHtml }}
             />
 
             {/* ── FAQ SECTION ── */}
             {entry.faqs && entry.faqs.length > 0 && (
-              <div className="mt-14 pt-10 border-t border-light-grey">
-                <h2 className="font-display font-bold text-[24px] text-ink mb-6">
-                  Frequently Asked Questions
+              <div className="mt-20">
+                <h2 className="font-display font-bold text-[26px] text-ink mb-8">
+                  Common questions
                 </h2>
-                <div className="space-y-6">
+                <div className="space-y-10">
                   {entry.faqs.map((faq, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-lg border border-light-grey bg-white p-6 shadow-sm"
-                    >
+                    <div key={idx}>
                       <h3 className="font-display font-semibold text-[18px] text-ink mb-3">
                         {faq.q}
                       </h3>
@@ -382,45 +371,38 @@ export default function HubEntryTemplate({
 
             {/* ── RELATED LIST (VISIBLE ONES ONLY) ── */}
             {visibleRelated.length > 0 && (
-              <div className="mt-14 pt-10 border-t border-light-grey">
-                <h2 className="font-display font-bold text-[22px] text-ink mb-6">
-                  Related {hubTitle}
+              <div className="mt-20">
+                <h2 className="font-display font-bold text-[22px] text-ink mb-5">
+                  Related {hubTitle.toLowerCase()}
                 </h2>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <ul className="space-y-3">
                   {visibleRelated.map((item) => {
                     const itemHref =
                       hub === "solutions" && (item.industrySlug || entry.industrySlug)
                         ? `/solutions/${item.industrySlug || entry.industrySlug}/${item.slug}`
                         : `/${hub}/${item.slug}`;
                     return (
-                      <Link
-                        key={item.slug}
-                        href={itemHref}
-                        className="block p-5 rounded-lg border border-light-grey bg-white hover:border-royal hover:shadow-sm transition-all group"
-                      >
-                        <h3 className="font-display font-semibold text-[16px] text-ink group-hover:text-royal transition-colors mb-1">
+                      <li key={item.slug}>
+                        <Link
+                          href={itemHref}
+                          className="font-sans text-[17px] text-royal underline-offset-4 hover:underline"
+                        >
                           {item.title}
-                        </h3>
-                        <span className="font-sans text-[13px] text-royal font-medium flex items-center gap-1">
-                          Read guide
-                        </span>
-                      </Link>
+                        </Link>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               </div>
             )}
 
             {/* ── SERVICE CTA BOX ── */}
-            <div className="mt-14 rounded-lg bg-forest p-8 text-white">
-              <span className="font-sans text-xs text-gold font-semibold">
-                Take the next step
-              </span>
-              <h2 className="font-display font-bold text-[24px] text-white mt-2 mb-3">
-                Need help implementing this in your business?
+            <div className="mt-20 rounded-lg bg-forest p-8 md:p-10 text-white">
+              <h2 className="font-display font-bold text-[26px] text-white mb-3">
+                Want this set up in your business?
               </h2>
-              <p className="font-sans text-[15px] text-white/80 leading-relaxed mb-6">
-                Turbo Bytes Consulting helps businesses streamline operations and build custom software architectures that scale without chaos.
+              <p className="font-sans text-[16px] text-white/80 leading-relaxed mb-7 max-w-[56ch]">
+                We build the software and automation behind guides like this one. A 30-minute call is enough to tell you whether it fits your business and roughly what it would cost.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                 <Link href="/book-consultation" className="btn-gold">

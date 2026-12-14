@@ -182,7 +182,7 @@ export default async function BlogPostPage({ params }: Props) {
       {faqSchema && <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />}
 
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -201,12 +201,11 @@ export default async function BlogPostPage({ params }: Props) {
       {/* ── POST HERO ── */}
       <section className="bg-forest py-16">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-white text-[clamp(28px,4vw,44px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-6">
             {post.title}
           </h1>
           <p className="font-sans text-[14px] text-mid-grey">
-            {post.date} · {post.readTime}
+            {post.date}, {post.readTime}
           </p>
         </div>
       </section>
@@ -270,7 +269,7 @@ export default async function BlogPostPage({ params }: Props) {
               {relatedPosts.map(rp => (
                 <Link prefetch={false} key={rp.slug} href={`/blog/${rp.slug}`} className="block group">
                   <h3 className="font-display font-semibold text-[18px] text-ink group-hover:text-royal transition-colors mb-2">{rp.title}</h3>
-                  <p className="font-sans text-[14px] text-mid-grey">{rp.date} · {rp.readTime}</p>
+                  <p className="font-sans text-[14px] text-mid-grey">{rp.date}, {rp.readTime}</p>
                 </Link>
               ))}
             </div>
@@ -286,7 +285,6 @@ export default async function BlogPostPage({ params }: Props) {
       {/* ── CTA ── */}
       <section className="bg-royal py-16 text-center">
         <div className="container-tbc">
-          <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(22px,3vw,32px)] text-white leading-[1.2] mb-4">
             Ready to put this thinking into practice?
           </h2>
@@ -305,7 +303,6 @@ export default async function BlogPostPage({ params }: Props) {
               Take the 2-minute readiness score
             </Link>
           </div>
-          <hr className="gold-rule gold-rule--center mt-10" />
         </div>
       </section>
     </>

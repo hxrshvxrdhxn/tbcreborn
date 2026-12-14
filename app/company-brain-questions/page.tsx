@@ -127,7 +127,6 @@ export default function CompanyBrainQuestionsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="bg-forest pt-s7 pb-s6">
         <div className="container-tbc max-w-3xl">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] mb-6 text-balance">
             {total} questions your team could ask its own AI brain.
           </h1>

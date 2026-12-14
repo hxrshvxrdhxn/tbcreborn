@@ -157,7 +157,7 @@ export default async function HowToGuidePage({ params }: { params: { slug: strin
             {guide.title}
           </h1>
           <p className="font-sans text-sm text-mid-grey mt-3">
-            By Harshvardhan Chauhan · Updated {updatedDate}
+            By Harshvardhan Chauhan, updated {updatedDate}
           </p>
         </header>
 

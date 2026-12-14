@@ -107,7 +107,6 @@ export default function AeoServicePage() {
           </nav>
 
           <div className="max-w-3xl">
-            <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.1] mb-6 text-balance">
               Answer Engine Optimisation: winning the direct answer
             </h1>
@@ -128,9 +127,8 @@ export default function AeoServicePage() {
       </section>
 
       {/* ── ANATOMY OF A DIRECT ANSWER ── */}
-      <section className="bg-white py-s6 border-b border-light-grey">
+      <section className="bg-white py-s6">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
             The anatomy of a high-converting answer box
           </h2>
@@ -167,7 +165,7 @@ export default function AeoServicePage() {
       </section>
 
       {/* ── CONNECTED SERVICES ── */}
-      <section className="bg-ivory py-s6 border-b border-light-grey">
+      <section className="bg-ivory py-s6">
         <div className="container-tbc">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <div className="bg-white border border-light-grey rounded-[8px] p-8 flex flex-col justify-between">
@@ -202,9 +200,8 @@ export default function AeoServicePage() {
       </section>
 
       {/* ── FAQS ── */}
-      <section className="bg-white py-s6 border-b border-light-grey">
+      <section className="bg-white py-s6">
         <div className="container-tbc max-w-4xl">
-          <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
             Questions about Answer Engine Optimisation
           </h2>
@@ -231,7 +228,6 @@ export default function AeoServicePage() {
       {/* ── CTA ── */}
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
-          <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
             Find out if your content qualifies for answer boxes
           </h2>

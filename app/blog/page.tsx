@@ -63,7 +63,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -82,10 +82,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       </nav>
 
       {/* ── HERO ── */}
-      <section className="bg-forest py-s7 relative overflow-hidden min-h-[350px] flex items-center border-b border-light-grey">
+      <section className="bg-forest py-s7 relative overflow-hidden min-h-[350px] flex items-center">
         <div className="container-tbc relative z-10">
           <Reveal>
-            <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-white text-[clamp(32px,4.5vw,48px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-5">
               Thinking on AI, strategy, and what comes next
             </h1>
@@ -118,12 +117,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                     <p className="font-sans text-[15px] text-mid-grey leading-relaxed mb-auto">
                       {post.excerpt}
                     </p>
-                    <div className="flex items-center gap-2 mt-6 font-sans text-[13px] text-mid-grey">
+                    <div className="mt-6 font-sans text-[13px] text-mid-grey">
                       <time dateTime={new Date(post.date).toISOString()}>
                         {post.date}
                       </time>
-                      <span>·</span>
-                      <span>{post.readTime}</span>
+                      <span>, {post.readTime}</span>
                     </div>
                   </Link>
                 </article>

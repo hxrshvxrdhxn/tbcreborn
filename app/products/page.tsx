@@ -228,7 +228,7 @@ export default function ProductsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* ── HERO ── */}
-      <section className="bg-forest py-s7 border-b border-light-grey">
+      <section className="bg-forest py-s7">
         <div className="container-tbc">
           <h1 className="font-display font-semibold text-[clamp(34px,5vw,56px)] text-white leading-[1.05] tracking-[-0.02em] max-w-3xl mb-6 text-balance">
             Applications that run on your company brain
@@ -240,7 +240,7 @@ export default function ProductsPage() {
       </section>
 
       {/* ── WHICH TOOL DOES WHAT ── */}
-      <section className="bg-ivory py-s6 border-b border-light-grey" aria-labelledby="connect-heading">
+      <section className="bg-ivory py-s6" aria-labelledby="connect-heading">
         <div className="container-tbc max-w-5xl">
           <h2 id="connect-heading" className="font-display font-semibold text-[clamp(22px,2.6vw,30px)] text-ink mb-2">
             Which tool covers which stage
@@ -282,7 +282,7 @@ export default function ProductsPage() {
 
       {/* ── FEATURED SHORT ── */}
       {toolsShort && (
-        <section className="bg-white py-s6 border-b border-light-grey">
+        <section className="bg-white py-s6">
           <div className="container-tbc max-w-3xl">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 items-center bg-ivory p-6 rounded-[12px] border border-light-grey">
               <div>
@@ -303,7 +303,7 @@ export default function ProductsPage() {
       )}
 
       {/* ── PRODUCT CARDS (Clean + Folded Detail) ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s7">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-display font-semibold text-[clamp(26px,3vw,36px)] text-ink mb-2">
@@ -341,7 +341,7 @@ export default function ProductsPage() {
 
       {/* ── VIDEOS IN ACTION ── */}
       {videos.length > 0 && (
-        <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="watch-heading">
+        <section className="bg-white py-s7" aria-labelledby="watch-heading">
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videos.map(videoSchema)) }} />
           <div className="container-tbc">
             <Reveal>

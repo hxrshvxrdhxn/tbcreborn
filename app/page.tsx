@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import YouTubeLite from "@/components/YouTubeLite";
 import LlmFlowDiagram from "@/components/LlmFlowDiagram";
+import Tilt from "@/components/Tilt";
 
 const TITLE = "Your Company Brain: A Private AI Model Trained on Your Data | Turbo Bytes Consulting";
 const DESCRIPTION =
@@ -84,10 +85,10 @@ const COMPARE = [
 ];
 
 const TRUST = [
-  { title: "On your premises.", text: "Servers you own, or a private cloud account in your company's name." },
-  { title: "No outside training.", text: "Your data never trains a public model or another client's model." },
-  { title: "Traceable.", text: "Every answer cites its source, and access follows each person's role." },
-  { title: "Yours to keep.", text: "You own the model, the code and the data, and can export or delete it any time." },
+  { title: "Where it runs", text: "On servers you own, or in a private cloud account in your company's name." },
+  { title: "What it learns from", text: "Only your data, and your data never trains a public model or another client's model." },
+  { title: "How you check it", text: "Every answer cites its source, and access follows each person's role." },
+  { title: "Who owns it", text: "You own the model, the code and the data, and can export or delete it at any time." },
 ];
 
 const STEPS = [
@@ -124,7 +125,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
@@ -135,15 +136,14 @@ export default function HomePage() {
       <section className="relative bg-forest overflow-hidden flex flex-col md:flex-row min-h-[600px]">
         <div className="container-tbc py-s5 md:py-s7 relative z-10 flex-1 flex flex-col justify-center order-first">
           <div className="max-w-[620px]">
-            <hr className="gold-rule mb-8" />
-            <h1 className="font-display font-bold text-white text-[clamp(30px,6vw,46px)] leading-[1.12] tracking-[-0.5px] mb-6 text-balance">
+            <h1 className="hero-1 font-display font-bold text-white text-[clamp(34px,5.4vw,58px)] leading-[1.06] tracking-[-0.025em] mb-7 text-balance">
               Private AI for manufacturers and engineering firms, trained on your own documents and running on your servers
             </h1>
-            <p className="font-sans text-[18px] text-white/80 leading-relaxed mb-10 text-pretty">
+            <p className="hero-2 font-sans text-[19px] text-white/80 leading-relaxed mb-10 text-pretty">
               Your team asks a question and gets the answer with the source page attached. Proposals, order follow-ups and reports run on the same system.
             </p>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[48px] px-8 text-center flex items-center justify-center text-[16px] shadow-sm">
+            <div className="hero-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[56px] px-9 text-center flex items-center justify-center text-[17px] shadow-sm">
                 Book a consultation
               </Link>
               <Link href="/free-ai-brain-demo" prefetch={false} className="inline-flex items-center justify-center min-h-[48px] px-6 text-[15px] font-display font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
@@ -154,7 +154,8 @@ export default function HomePage() {
         </div>
 
         <div className="container-tbc md:pl-0 pb-s5 md:py-s7 relative z-10 flex-1 flex items-center">
-          <figure className="w-full max-w-[600px] mx-auto">
+          <Tilt className="hero-4 w-full max-w-[600px] mx-auto">
+          <figure className="w-full">
             <YouTubeLite
               id="JSyYLWjX9D4"
               title="Turbo Bytes Consulting: we build the brain behind your business"
@@ -164,6 +165,7 @@ export default function HomePage() {
               What we do, in 30 seconds
             </figcaption>
           </figure>
+          </Tilt>
         </div>
       </section>
 
@@ -171,8 +173,7 @@ export default function HomePage() {
       <section className="bg-white pt-s6 md:pt-s7 pb-2" aria-labelledby="why-own-heading">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="why-own-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+                        <h2 id="why-own-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
               Public AI knows the internet, but your business runs on what only you know
             </h2>
             <p className="text-body text-mid-grey text-pretty">
@@ -203,11 +204,10 @@ export default function HomePage() {
       </section>
 
       {/* ── 2. DATA TO BRAIN ── */}
-      <section id="how-it-works" className="bg-white py-s6 md:py-s7 border-b border-light-grey scroll-mt-24" aria-labelledby="llm-heading">
+      <section id="how-it-works" className="bg-white py-s6 md:py-s7 scroll-mt-24" aria-labelledby="llm-heading">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="llm-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+                        <h2 id="llm-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
               From company data to company brain
             </h2>
             <p className="text-body text-mid-grey text-pretty">
@@ -220,12 +220,11 @@ export default function HomePage() {
       </section>
 
       {/* ── 3. WHAT IT DELIVERS ── */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="teams-heading">
+      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="teams-heading">
         <div className="container-tbc">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-16">
             <div>
-              <hr className="gold-rule mb-4" />
-              <h2 id="teams-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+                            <h2 id="teams-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
                 What the brain does for your teams
               </h2>
               <p className="text-body text-mid-grey text-pretty">
@@ -248,28 +247,27 @@ export default function HomePage() {
       <section className="bg-forest py-s6 md:py-s7" aria-labelledby="trust-heading">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="trust-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-white leading-[1.2] mb-3 text-balance">
+                        <h2 id="trust-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-white leading-[1.2] mb-3 text-balance">
               Your data never leaves your control
             </h2>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 text-[15px] text-white/80 leading-relaxed">
             {TRUST.map((t) => (
               <li key={t.title}>
-                <strong className="font-display font-semibold text-white">{t.title}</strong> {t.text}
+                <strong className="block font-display font-semibold text-white mb-1">{t.title}</strong>
+                {t.text}
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ── 5. READY-MADE APPLICATIONS (the one card section on the page) ── */}
-      <section className="bg-white py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="tools-heading">
+      {/* ── 5. READY-MADE APPLICATIONS ── */}
+      <section className="bg-white py-s6 md:py-s7" aria-labelledby="tools-heading">
         <div className="container-tbc">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="max-w-2xl">
-              <hr className="gold-rule mb-4" />
-              <h2 id="tools-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+                            <h2 id="tools-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
                 Ready-made applications on the same brain
               </h2>
               <p className="text-body text-mid-grey text-pretty">
@@ -281,10 +279,10 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-5 flex flex-col justify-between">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-14">
+            <div className="flex flex-col justify-between">
               <div>
-                <div className="mb-4 aspect-video rounded overflow-hidden bg-white border border-light-grey">
+                <div className="mb-5 aspect-video rounded overflow-hidden bg-ivory">
                   <YouTubeLite id="a2w512JHBOk" title="Distil: from client enquiry to full proposal" />
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Distil</h3>
@@ -297,9 +295,9 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-5 flex flex-col justify-between">
+            <div className="flex flex-col justify-between">
               <div>
-                <div className="mb-4 aspect-video rounded overflow-hidden bg-white border border-light-grey flex items-center justify-center">
+                <div className="mb-5 aspect-video rounded overflow-hidden bg-ivory flex items-center justify-center">
                   <div className="w-[120px]">
                     <YouTubeLite id="AVOYy42CqBk" title="Vantage: every answer, with the page it came from" isShort={true} />
                   </div>
@@ -314,10 +312,10 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-5 flex flex-col justify-between">
+            <div className="flex flex-col justify-between">
               <div>
                 {/* Swap this diagram for a real Meridian screenshot when one is ready. */}
-                <div className="mb-4 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4 border border-light-grey">
+                <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
                   <svg viewBox="0 0 280 150" className="w-full h-full text-white" aria-hidden="true">
                     {/* Central Meridian Hub */}
                     <circle cx="140" cy="75" r="32" fill="#0C3D2A" stroke="#A7EBC8" strokeWidth="2" />
@@ -357,12 +355,11 @@ export default function HomePage() {
       </section>
 
       {/* ── 6. HOW WE WORK ── */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="how-we-work-heading">
+      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="how-we-work-heading">
         <div className="container-tbc">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-16">
             <div>
-              <hr className="gold-rule mb-4" />
-              <h2 id="how-we-work-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+                            <h2 id="how-we-work-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
                 How an engagement runs
               </h2>
               <p className="text-body text-mid-grey text-pretty">
@@ -382,10 +379,9 @@ export default function HomePage() {
       </section>
 
       {/* ── 7. ALSO FROM TBC ── */}
-      <section className="bg-white py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="also-heading">
+      <section className="bg-white py-s6 md:py-s7" aria-labelledby="also-heading">
         <div className="container-tbc max-w-4xl">
-          <hr className="gold-rule mb-4" />
-          <h2 id="also-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+                    <h2 id="also-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
             Other work we do
           </h2>
           <ul className="mt-6 space-y-3 text-[16px] text-mid-grey leading-relaxed">
@@ -403,22 +399,21 @@ export default function HomePage() {
       </section>
 
       {/* ── 8. FAQS ── */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="home-faq-heading">
+      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="home-faq-heading">
         <div className="container-tbc max-w-4xl">
           <div className="mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="home-faq-heading" className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink leading-[1.2] mb-2">
+                        <h2 id="home-faq-heading" className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink leading-[1.2] mb-2">
               Frequently asked questions
             </h2>
           </div>
-          <div className="space-y-4">
+          <div>
             {faqs.map((f, i) => (
-              <details key={i} className="group bg-white border border-light-grey rounded-[8px] p-5 open:shadow-card transition-all">
+              <details key={i} className="group py-5 border-b border-light-grey last:border-b-0">
                 <summary className="font-display font-bold text-[16px] text-ink cursor-pointer list-none flex items-center justify-between gap-4">
                   <span>{f.question}</span>
                   <span className="text-mid-grey text-[18px] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
-                <p className="text-mid-grey leading-relaxed mt-3 pt-3 border-t border-light-grey text-pretty text-[14px]">
+                <p className="text-mid-grey leading-relaxed mt-3 text-pretty text-[15px]">
                   {f.answer}
                 </p>
               </details>
@@ -430,15 +425,14 @@ export default function HomePage() {
       {/* ── 9. CTA BAND ── */}
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
-          <hr className="gold-rule gold-rule--center mb-6" />
-          <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-3 text-balance">
+                    <h2 className="font-display font-bold text-[clamp(28px,3.6vw,44px)] text-white leading-[1.12] mb-4 text-balance">
             See what a company brain could do for your business
           </h2>
           <p className="text-body text-white/80 mb-8 text-pretty max-w-2xl mx-auto">
             Book a 30-minute consultation. We will review where your organisation&apos;s knowledge sits and outline what a private model could deliver in a first pilot.
           </p>
           <div className="flex flex-col items-center justify-center gap-3">
-            <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[48px] px-10 text-[16px]">
+            <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[56px] px-10 text-[17px]">
               Book a consultation
             </Link>
             <Link prefetch={false} href="/free-ai-visibility-check" className="text-white/80 hover:text-white text-[14px] underline underline-offset-4 transition-colors">

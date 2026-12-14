@@ -8,7 +8,6 @@ import MobileActionBar from "@/components/MobileActionBar";
 import CookieBanner from "@/components/CookieBanner";
 import VisitBeacon from "@/components/VisitBeacon";
 import StickyCta from "@/components/StickyCta";
-import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import BackToTop from "@/components/BackToTop";
 import DeferredAnalytics from "@/components/DeferredAnalytics";
 import GTMTracker from "@/components/GTMTracker";
@@ -94,7 +93,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-ivory text-ink antialiased">
-        <SmoothScrollProvider>
+        <>
           {/* Skip-to-content — visible only on keyboard focus */}
           <a
             href="#main-content"
@@ -216,7 +215,7 @@ export default function RootLayout({
             })
           }}
         />
-        </SmoothScrollProvider>
+        </>
       </body>
     </html>
   );

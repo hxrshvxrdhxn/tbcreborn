@@ -155,10 +155,9 @@ export default function AboutPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       {/* ── PAGE HERO ── */}
-      <section className="relative bg-forest overflow-hidden min-h-[400px] flex items-center border-b border-light-grey">
+      <section className="relative bg-forest overflow-hidden min-h-[400px] flex items-center">
         <div className="container-tbc py-s6 relative z-10">
           <Reveal>
-            <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
               We build the company brain: a private AI model trained on your data and put to work across your business
             </h1>
@@ -170,7 +169,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── WHO WE ARE ── */}
-      <section className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="who-we-are-heading">
+      <section className="bg-ivory py-s6 md:py-s8" aria-labelledby="who-we-are-heading">
         <div className="container-tbc">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -178,7 +177,6 @@ export default function AboutPage() {
                 <h2 id="who-we-are-heading" className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-6">
                   Who we are
                 </h2>
-                <hr className="gold-rule" />
               </div>
               <div className="lg:col-span-8 space-y-6">
                 <p className="text-body text-mid-grey leading-relaxed text-pretty">
@@ -214,7 +212,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── OUR POSITION ── */}
-      <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="our-position-heading">
+      <section className="bg-white py-s6 md:py-s8" aria-labelledby="our-position-heading">
         <div className="container-tbc">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -222,7 +220,6 @@ export default function AboutPage() {
               <h2 id="our-position-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6 text-balance">
                 Consulting that ends in working software, not a slide deck
               </h2>
-              <hr className="gold-rule mb-8" />
               <p className="text-body text-mid-grey leading-relaxed text-pretty">
                 A traditional consultancy will tell you what to fix. A software house will build what you specify. We do both: we work with every team, from the MD to the interns, identify the root causes of delay, engineer software, automations and models in-house around how your business works, and stay accountable for running and maintaining the systems in production. One team, from initial diagnostic to years of live support, keeping outside dependencies to a minimum.
               </p>
@@ -234,14 +231,13 @@ export default function AboutPage() {
       </section>
 
       {/* ── VALUES ── */}
-      <section className="bg-forest py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="values-heading">
+      <section className="bg-forest py-s6 md:py-s8" aria-labelledby="values-heading">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 id="values-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-white leading-[1.2] mb-6">
                 How we work
               </h2>
-              <hr className="gold-rule gold-rule--center" />
             </Reveal>
           </div>
 
@@ -264,7 +260,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── COMPANY FACTS ── */}
-      <section className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="company-facts-heading">
+      <section className="bg-ivory py-s6 md:py-s8" aria-labelledby="company-facts-heading">
         <div className="container-tbc">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
@@ -272,7 +268,6 @@ export default function AboutPage() {
                 <h2 id="company-facts-heading" className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-6">
                   The organisation behind the work
                 </h2>
-                <hr className="gold-rule mb-8" />
               </Reveal>
             </div>
             <div className="lg:col-span-7">
@@ -317,9 +312,8 @@ export default function AboutPage() {
       </section>
 
       {/* ── FAQS ── */}
-      <section className="bg-white py-s6 md:py-s8 border-b border-light-grey">
+      <section className="bg-white py-s6 md:py-s8">
         <div className="container-tbc max-w-4xl">
-          <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
             Frequently asked questions about TBC
           </h2>

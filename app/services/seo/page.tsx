@@ -107,7 +107,6 @@ export default function SeoServicePage() {
           </nav>
 
           <div className="max-w-3xl">
-            <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.1] mb-6 text-balance">
               Technical and entity-driven search engine optimisation
             </h1>
@@ -128,9 +127,8 @@ export default function SeoServicePage() {
       </section>
 
       {/* ── CORE CAPABILITIES ── */}
-      <section className="bg-white py-s6 border-b border-light-grey">
+      <section className="bg-white py-s6">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
             What our technical SEO consulting covers
           </h2>
@@ -175,9 +173,8 @@ export default function SeoServicePage() {
       </section>
 
       {/* ── RELATED SERVICES ── */}
-      <section className="bg-ivory py-s6 border-b border-light-grey">
+      <section className="bg-ivory py-s6">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
             Beyond traditional search rankings
           </h2>
@@ -218,9 +215,8 @@ export default function SeoServicePage() {
       </section>
 
       {/* ── FAQS ── */}
-      <section className="bg-white py-s6 border-b border-light-grey">
+      <section className="bg-white py-s6">
         <div className="container-tbc max-w-4xl">
-          <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
             Questions about our SEO services
           </h2>
@@ -247,7 +243,6 @@ export default function SeoServicePage() {
       {/* ── CTA ── */}
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
-          <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
             Start with an audit of your technical search health
           </h2>

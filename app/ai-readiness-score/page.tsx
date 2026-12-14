@@ -23,7 +23,6 @@ export default function AiReadinessScorePage() {
     <>
       <section className="bg-forest pt-s7 pb-s6">
         <div className="container-tbc max-w-3xl">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] mb-6 text-balance">
             How ready is your company for its own AI?
           </h1>
@@ -34,7 +33,7 @@ export default function AiReadinessScorePage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s6 md:py-s7">
         <div className="container-tbc max-w-4xl">
           <ReadinessQuiz />
           <p className="text-[14px] text-mid-grey mt-10">

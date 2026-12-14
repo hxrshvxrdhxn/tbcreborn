@@ -162,14 +162,14 @@ export default function AeoSeoGeoPage() {
       </section>
 
       {/* ── DIAGRAM: WHERE BUYERS LOOK NOW ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc">
           <WhereBuyersLookDiagram />
         </div>
       </section>
 
       {/* ── THREE CHANNELS SUMMARY ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s7">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="font-display font-semibold text-[clamp(24px,2.8vw,34px)] text-ink mb-2">
@@ -224,14 +224,14 @@ export default function AeoSeoGeoPage() {
       </section>
 
       {/* ── FIVE-STEP METHOD (ANIMATED STEP STRIP) ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc">
           <AeoStepStrip />
         </div>
       </section>
 
       {/* ── HONEST EXPECTATIONS ── */}
-      <section className="bg-ivory py-s6 border-b border-light-grey">
+      <section className="bg-ivory py-s6">
         <div className="container-tbc max-w-4xl">
           <div className="bg-white border-l-4 border-[#167A4E] p-6 rounded-r-[8px] shadow-sm">
             <h3 className="font-display font-semibold text-[19px] text-ink mb-2">
@@ -248,7 +248,7 @@ export default function AeoSeoGeoPage() {
       </section>
 
       {/* ── LIVE PROOF NUMBERS ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="font-display font-semibold text-[24px] text-ink mb-2">
@@ -285,7 +285,7 @@ export default function AeoSeoGeoPage() {
       </section>
 
       {/* ── ENGAGEMENT STRUCTURE (Folded details) ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s7">
         <div className="container-tbc max-w-4xl">
           <div className="bg-white border border-light-grey rounded-[8px] p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-light-grey">
@@ -319,7 +319,7 @@ export default function AeoSeoGeoPage() {
       </section>
 
       {/* ── FAQS (Preserved Accordions & Schema) ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc max-w-4xl">
           <div className="text-center mb-8">
             <h2 className="font-display font-semibold text-[clamp(24px,2.8vw,32px)] text-ink mb-2">

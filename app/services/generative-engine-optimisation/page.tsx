@@ -107,7 +107,6 @@ export default function GeoServicePage() {
           </nav>
 
           <div className="max-w-3xl">
-            <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.1] mb-6 text-balance">
               Generative Engine Optimisation: being cited in AI search
             </h1>
@@ -128,9 +127,8 @@ export default function GeoServicePage() {
       </section>
 
       {/* ── HOW LLMS DISCOVER AND CITE ENTITIES ── */}
-      <section className="bg-white py-s6 border-b border-light-grey">
+      <section className="bg-white py-s6">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
             How conversational AI models evaluate your brand
           </h2>
@@ -175,7 +173,7 @@ export default function GeoServicePage() {
       </section>
 
       {/* ── CONNECTED SERVICES ── */}
-      <section className="bg-ivory py-s6 border-b border-light-grey">
+      <section className="bg-ivory py-s6">
         <div className="container-tbc">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <div className="bg-white border border-light-grey rounded-[8px] p-8 flex flex-col justify-between">
@@ -210,9 +208,8 @@ export default function GeoServicePage() {
       </section>
 
       {/* ── FAQS ── */}
-      <section className="bg-white py-s6 border-b border-light-grey">
+      <section className="bg-white py-s6">
         <div className="container-tbc max-w-4xl">
-          <hr className="gold-rule mb-6" />
           <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
             Questions about Generative Engine Optimisation
           </h2>
@@ -239,7 +236,6 @@ export default function GeoServicePage() {
       {/* ── CTA ── */}
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
-          <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
             Are AI assistants recommending your business?
           </h2>

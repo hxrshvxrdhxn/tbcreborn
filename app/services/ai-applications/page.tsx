@@ -93,7 +93,7 @@ export default function ServicePage() {
       />
 
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-display text-[13px] text-mid-grey">
             <li><Link href="/" className="hover:text-ink transition-colors">Home</Link></li>
@@ -106,7 +106,7 @@ export default function ServicePage() {
       </nav>
 
       {/* ── HERO ── */}
-      <section className="bg-forest overflow-hidden min-h-[400px] flex items-center border-b border-light-grey">
+      <section className="bg-forest overflow-hidden min-h-[400px] flex items-center">
         <div className="container-tbc py-s6 relative z-10">
           <Reveal>
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
@@ -120,7 +120,7 @@ export default function ServicePage() {
       </section>
 
       {/* ── PROBLEMS ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s7">
         <div className="container-tbc">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5">
@@ -128,7 +128,6 @@ export default function ServicePage() {
                 <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-6">
                   The Problem It Solves
                 </h2>
-                <hr className="gold-rule mb-8" />
               </Reveal>
             </div>
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -171,14 +170,13 @@ export default function ServicePage() {
       </section>
 
       {/* ── WHAT'S INCLUDED ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
                 What we build
               </h2>
-              <hr className="gold-rule gold-rule--center" />
             </Reveal>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -285,7 +283,7 @@ export default function ServicePage() {
 
       
       
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc">
           <div className="max-w-3xl mx-auto font-sans text-[17px] text-ink leading-relaxed space-y-4 text-center">
             <Reveal>
@@ -297,14 +295,13 @@ export default function ServicePage() {
     
       
       {/* ── PROOF ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s7">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
                 Client Outcomes
               </h2>
-              <hr className="gold-rule gold-rule--center" />
               <p className="mt-4 font-sans text-[16px] text-mid-grey"><Link href="/ai-knowledge-portal.html" className="text-gold hover:underline">Try the knowledge portal demo</Link></p>
             </Reveal>
           </div>
@@ -330,14 +327,13 @@ export default function ServicePage() {
     
 
       {/* ── FAQ ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
                 Frequently Asked Questions
               </h2>
-              <hr className="gold-rule gold-rule--center" />
             </Reveal>
           </div>
           <div className="max-w-3xl mx-auto space-y-3">

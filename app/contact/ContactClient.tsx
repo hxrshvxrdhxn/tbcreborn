@@ -107,7 +107,7 @@ export default function ContactClient() {
   return (
     <>
       {/* ── HERO ── */}
-      <section className="bg-forest py-s5 md:py-s6 relative overflow-hidden border-b border-light-grey">
+      <section className="bg-forest py-s5 md:py-s6 relative overflow-hidden">
         <div className="container-tbc relative z-10">
           <Reveal>
             <h1 className="font-display font-bold text-white text-[clamp(28px,4vw,40px)] leading-[1.15] tracking-[-0.5px] max-w-2xl">
@@ -118,13 +118,12 @@ export default function ContactClient() {
       </section>
 
       {/* ── MAIN ── */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s6 md:py-s7">
         <div className="container-tbc">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Left: Contact details */}
             <div className="flex flex-col h-full">
               <Reveal>
-                <hr className="gold-rule mb-6" />
                 <h2 className="font-display font-bold text-[26px] text-ink leading-[1.25] mb-8">
                   We respond within one business day
                 </h2>
@@ -213,7 +212,6 @@ export default function ContactClient() {
             {/* Right: Contact form */}
             <div>
               <Reveal delay={0.20}>
-                <hr className="gold-rule mb-6" />
                 <h2 className="font-display font-bold text-[26px] text-ink leading-[1.25] mb-8">
                   Tell us about your organisation
                 </h2>

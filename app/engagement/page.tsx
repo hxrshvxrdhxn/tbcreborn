@@ -116,7 +116,7 @@ export default function EngagementPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -135,10 +135,9 @@ export default function EngagementPage() {
       </nav>
 
       {/* ── HERO ── */}
-      <section className="bg-forest py-s7 relative overflow-hidden min-h-[350px] flex items-center border-b border-light-grey">
+      <section className="bg-forest py-s7 relative overflow-hidden min-h-[350px] flex items-center">
         <div className="container-tbc relative z-10">
           <Reveal>
-            <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-white text-[clamp(32px,4.5vw,48px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-5">
               Structured around outcomes, not hours
             </h1>
@@ -151,14 +150,13 @@ export default function EngagementPage() {
       </section>
 
       {/* ── CONSULTING TIERS ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey" aria-labelledby="consulting-tiers-heading">
+      <section className="bg-ivory py-s7" aria-labelledby="consulting-tiers-heading">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 id="consulting-tiers-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
                 Three ways to engage
               </h2>
-              <hr className="gold-rule gold-rule--center" />
             </Reveal>
           </div>
 
@@ -228,13 +226,12 @@ export default function EngagementPage() {
       </section>
 
       {/* ── HOW WE WORK ── */}
-      <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="process-heading">
+      <section className="bg-white py-s7" aria-labelledby="process-heading">
         <div className="container-tbc">
           <Reveal>
             <h2 id="process-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
               From first conversation to final outcome
             </h2>
-            <hr className="gold-rule mb-12" />
           </Reveal>
 
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">

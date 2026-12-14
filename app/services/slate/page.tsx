@@ -101,7 +101,7 @@ export default function SlatePage() {
       />
 
       {/* ── Breadcrumb ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-display text-[13px] text-mid-grey">
             <li>
@@ -118,13 +118,12 @@ export default function SlatePage() {
       </nav>
 
       {/* ── Hero ── */}
-      <section className="relative bg-forest overflow-hidden min-h-[400px] flex items-center border-b border-light-grey" aria-labelledby="slate-hero-heading">
+      <section className="relative bg-forest overflow-hidden min-h-[400px] flex items-center" aria-labelledby="slate-hero-heading">
         <div className="container-tbc py-s6 relative z-10">
           <Reveal>
             <p className="font-display font-semibold text-white/80 text-sm mb-3">
               Practice 05
             </p>
-            <hr className="gold-rule mb-6" />
             <h1
               id="slate-hero-heading"
               className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance"
@@ -140,7 +139,7 @@ export default function SlatePage() {
             <div className="inline-flex flex-wrap items-center gap-3 bg-white/10 backdrop-blur border border-white/20 rounded px-4 py-3 shadow-sm">
               <span className="w-2.5 h-2.5 rounded-full bg-gold flex-shrink-0" aria-hidden="true" />
               <span className="font-display font-semibold text-[13px] text-white">
-                Setup: 48 hours · Full calibration: 2–4 weeks
+                Setup takes 48 hours, and full calibration two to four weeks
               </span>
             </div>
           </Reveal>
@@ -148,7 +147,7 @@ export default function SlatePage() {
       </section>
 
       {/* ── What Slate Does ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey" aria-labelledby="what-slate-does-heading">
+      <section className="bg-ivory py-s7" aria-labelledby="what-slate-does-heading">
         <div className="container-tbc">
           <Reveal>
             <h2
@@ -157,7 +156,6 @@ export default function SlatePage() {
             >
               Intelligence support for leaders who move at decision speed
             </h2>
-            <hr className="gold-rule mb-8" />
           </Reveal>
 
           <ul
@@ -184,7 +182,7 @@ export default function SlatePage() {
       </section>
 
       {/* ── Who Is Slate For ── */}
-      <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="who-slate-for-heading">
+      <section className="bg-white py-s7" aria-labelledby="who-slate-for-heading">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
@@ -194,7 +192,6 @@ export default function SlatePage() {
               >
                 Built for the leaders whose time is the most expensive
               </h2>
-              <hr className="gold-rule gold-rule--center" />
             </Reveal>
           </div>
 
@@ -207,7 +204,6 @@ export default function SlatePage() {
                   <div className="text-gold mb-5" aria-hidden="true">
                     {card.icon}
                   </div>
-                  <hr className="gold-rule mb-5" />
                   <h3 className="font-display font-bold text-[20px] text-ink mb-4 leading-snug">
                     {card.title}
                   </h3>

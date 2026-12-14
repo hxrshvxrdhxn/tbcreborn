@@ -85,7 +85,7 @@ export default function LocationPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-display text-[13px] text-mid-grey">
             <li><Link href="/" className="hover:text-ink transition-colors">Home</Link></li>
@@ -95,7 +95,7 @@ export default function LocationPage() {
         </div>
       </nav>
 
-      <section className="bg-forest overflow-hidden min-h-[400px] flex items-center border-b border-light-grey">
+      <section className="bg-forest overflow-hidden min-h-[400px] flex items-center">
         <div className="container-tbc py-s6 relative z-10">
           <Reveal>
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
@@ -108,7 +108,7 @@ export default function LocationPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s7">
         <div className="container-tbc">
           <h2 className="font-display font-semibold text-[clamp(24px,2.5vw,30px)] text-ink mb-8 text-center">
             Solving core operational challenges
@@ -142,12 +142,11 @@ export default function LocationPage() {
 
       
 
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">Frequently Asked Questions</h2>
-              <hr className="gold-rule gold-rule--center" />
             </Reveal>
           </div>
           <div className="max-w-3xl mx-auto space-y-3">

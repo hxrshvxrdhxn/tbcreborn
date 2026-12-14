@@ -224,7 +224,7 @@ export default function ProductLanding({ params }: { params: { product: string }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* ── HERO: LEAD WITH THE PRODUCT SHORT ── */}
-      <section className="bg-forest overflow-hidden border-b border-light-grey">
+      <section className="bg-forest overflow-hidden">
         <div className="container-tbc py-s6 md:py-s8 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
           <div>
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.08] tracking-[-0.5px] mb-6 text-balance">{p.headline}</h1>
@@ -300,7 +300,7 @@ export default function ProductLanding({ params }: { params: { product: string }
       </section>
 
       {/* ── 3-STEP FLOW: HOW IT WORKS ── */}
-      <section id="how-it-works" className="bg-ivory py-s7 border-b border-light-grey scroll-mt-24">
+      <section id="how-it-works" className="bg-ivory py-s7 scroll-mt-24">
         <div className="container-tbc">
           <ProductThreeStepFlow steps={p.steps} productName={p.name} />
 
@@ -309,7 +309,7 @@ export default function ProductLanding({ params }: { params: { product: string }
 
       {/* ── LONG-FORM VIDEO (If present) ── */}
       {video && (
-        <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="watch-heading">
+        <section className="bg-white py-s7" aria-labelledby="watch-heading">
           <div className="container-tbc grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-14 items-center">
             <div>
               <h2 id="watch-heading" className="section-heading text-balance mb-4">See {p.name} in action</h2>
@@ -332,7 +332,7 @@ export default function ProductLanding({ params }: { params: { product: string }
       )}
 
       {/* ── WHAT IT DOES (CAPABILITIES WITH FOLDED DETAIL) ── */}
-      <section id="capabilities" className="bg-ivory py-s7 border-b border-light-grey scroll-mt-24" aria-labelledby="cap-heading">
+      <section id="capabilities" className="bg-ivory py-s7 scroll-mt-24" aria-labelledby="cap-heading">
         <div className="container-tbc">
           <div className="max-w-5xl mx-auto mb-8">
             <h2 id="cap-heading" className="font-display font-semibold text-[clamp(24px,2.8vw,32px)] text-ink mb-2">
@@ -374,7 +374,7 @@ export default function ProductLanding({ params }: { params: { product: string }
       </SectionInk>
 
       {/* ── WHO IT IS FOR & GETTING STARTED ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey" aria-labelledby="who-heading">
+      <section className="bg-ivory py-s7" aria-labelledby="who-heading">
         <div className="container-tbc grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           <div>
             <h2 id="who-heading" className="font-display font-semibold text-[24px] text-ink mb-4">Who {p.name} is for</h2>
@@ -417,7 +417,7 @@ export default function ProductLanding({ params }: { params: { product: string }
       </section>
 
       {/* ── FAQS (Preserved Accordions) ── */}
-      <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="faq-heading">
+      <section className="bg-white py-s7" aria-labelledby="faq-heading">
         <div className="container-tbc max-w-3xl">
           <div className="text-center mb-8">
             <h2 id="faq-heading" className="font-display font-semibold text-[clamp(24px,2.8vw,32px)] text-ink mb-2">
@@ -441,7 +441,7 @@ export default function ProductLanding({ params }: { params: { product: string }
       </section>
 
       {/* ── RELATED CONSULTING SERVICES ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s7">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="font-display font-semibold text-[22px] text-ink mb-2">

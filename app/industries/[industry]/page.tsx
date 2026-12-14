@@ -61,7 +61,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="bg-forest overflow-hidden border-b border-light-grey">
+      <section className="bg-forest overflow-hidden">
         <div className="container-tbc py-s6 md:py-s8 relative z-10 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
           <div>
           <p className="font-display font-semibold text-[14px] text-white/70 mb-4">{ind.name}</p>
@@ -84,7 +84,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
         </div>
       </section>
 
-      <section id="processes" className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="processes-heading">
+      <section id="processes" className="bg-ivory py-s6 md:py-s8" aria-labelledby="processes-heading">
         <div className="container-tbc">
           <Reveal>
             <h2 id="processes-heading" className="section-heading text-balance mb-4">The processes we fix most often</h2>
@@ -111,7 +111,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
       </section>
 
       {ind.questions && ind.questions.length > 0 && (
-        <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="brain-heading">
+        <section className="bg-white py-s6 md:py-s8" aria-labelledby="brain-heading">
           <div className="container-tbc">
             <Reveal>
               <h2 id="brain-heading" className="section-heading text-balance mb-4">Questions your team could ask its own AI</h2>
@@ -140,7 +140,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
         </section>
       )}
 
-      <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="how-heading">
+      <section className="bg-white py-s6 md:py-s8" aria-labelledby="how-heading">
         <div className="container-tbc">
           <Reveal>
             <h2 id="how-heading" className="section-heading text-balance mb-10">How a project runs</h2>
@@ -161,7 +161,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
         </div>
       </section>
 
-      <section className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="faq-heading">
+      <section className="bg-ivory py-s6 md:py-s8" aria-labelledby="faq-heading">
         <div className="container-tbc max-w-3xl">
           <Reveal>
             <h2 id="faq-heading" className="section-heading text-balance mb-8">Questions MDs ask us</h2>

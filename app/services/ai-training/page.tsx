@@ -138,7 +138,7 @@ export default function AITrainingPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(trainingSchema) }} />
       {/* ── Breadcrumb ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-display text-[13px] text-mid-grey">
             <li>
@@ -155,10 +155,9 @@ export default function AITrainingPage() {
       </nav>
 
       {/* ── PAGE HERO ── */}
-      <section className="relative bg-forest overflow-hidden min-h-[400px] flex items-center border-b border-light-grey" aria-labelledby="ai-training-hero-heading">
+      <section className="relative bg-forest overflow-hidden min-h-[400px] flex items-center" aria-labelledby="ai-training-hero-heading">
         <div className="container-tbc py-s6 relative z-10">
           <Reveal>
-            <hr className="gold-rule mb-6" />
             <h1 id="ai-training-hero-heading" className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
               AI Capability Building &amp;<br />Automation Workshops
             </h1>
@@ -176,14 +175,13 @@ export default function AITrainingPage() {
       </section>
 
       {/* ── Curriculum ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey" aria-labelledby="curriculum-heading">
+      <section className="bg-ivory py-s7" aria-labelledby="curriculum-heading">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 id="curriculum-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
                 A curriculum built around your tools, your team, and your goals
               </h2>
-              <hr className="gold-rule gold-rule--center" />
             </Reveal>
           </div>
           
@@ -194,7 +192,6 @@ export default function AITrainingPage() {
                   <span className="font-display font-bold text-gold/60 text-[13px] tracking-widest mb-3 block" aria-hidden="true">
                     {item.number}
                   </span>
-                  <hr className="gold-rule mb-5" />
                   <h3 className="font-display font-bold text-[18px] text-ink mb-3 leading-snug">
                     {item.title}
                   </h3>
@@ -209,14 +206,13 @@ export default function AITrainingPage() {
       </section>
 
       {/* ── Delivery Formats ── */}
-      <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="delivery-formats-heading">
+      <section className="bg-white py-s7" aria-labelledby="delivery-formats-heading">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
               <h2 id="delivery-formats-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">
                 Training delivered the way your organisation works
               </h2>
-              <hr className="gold-rule gold-rule--center" />
             </Reveal>
           </div>
 
@@ -241,7 +237,7 @@ export default function AITrainingPage() {
       </section>
 
       {/* ── AI Action Plan ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey" aria-labelledby="action-plan-heading">
+      <section className="bg-ivory py-s7" aria-labelledby="action-plan-heading">
         <div className="container-tbc">
           <Reveal>
             <div className="bg-white border border-light-grey rounded p-10 shadow-card max-w-4xl mx-auto relative overflow-hidden">

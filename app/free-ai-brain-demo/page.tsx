@@ -42,7 +42,6 @@ export default function FreeAiBrainDemoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="bg-forest pt-s7 pb-s6">
         <div className="container-tbc max-w-3xl">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] mb-6 text-balance">
             See your company&apos;s own AI brain working, free
           </h1>
@@ -53,7 +52,7 @@ export default function FreeAiBrainDemoPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s6 md:py-s7">
         <div className="container-tbc grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
             <h2 className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink mb-6">How it works</h2>

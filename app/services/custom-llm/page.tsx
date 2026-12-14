@@ -226,7 +226,7 @@ export default function CustomLLMPage() {
         }}
       />
 
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-display text-[13px] text-mid-grey">
             <li><Link href="/" className="hover:text-ink transition-colors duration-150">Home</Link></li>
@@ -239,10 +239,9 @@ export default function CustomLLMPage() {
       </nav>
 
       {/* Hero */}
-      <section className="relative bg-forest overflow-hidden border-b border-light-grey">
+      <section className="relative bg-forest overflow-hidden">
         <div className="container-tbc py-s6 md:py-s7 relative z-10 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
           <div>
-            <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] mb-6 text-balance">
               Your company brain, trained on your own data
             </h1>
@@ -281,10 +280,9 @@ export default function CustomLLMPage() {
       </section>
 
       {/* Pilot */}
-      <section id="pilot" className="bg-white py-s6 md:py-s7 border-b border-light-grey scroll-mt-24">
+      <section id="pilot" className="bg-white py-s6 md:py-s7 scroll-mt-24">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">What a first pilot includes</h2>
             <p className="text-[16px] text-mid-grey leading-relaxed">
               Every engagement starts with one function and one measurable outcome, delivered in six to eight weeks at a fixed price
@@ -303,10 +301,9 @@ export default function CustomLLMPage() {
       </section>
 
       {/* Problems */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s6 md:py-s7">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">The problems it addresses</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -321,10 +318,9 @@ export default function CustomLLMPage() {
       </section>
 
       {/* Agents and tools */}
-      <section id="what-we-build" className="bg-white py-s6 md:py-s7 border-b border-light-grey scroll-mt-24">
+      <section id="what-we-build" className="bg-white py-s6 md:py-s7 scroll-mt-24">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
               Applications that run on the brain
             </h2>
@@ -354,10 +350,9 @@ export default function CustomLLMPage() {
       </section>
 
       {/* What's included */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s6 md:py-s7">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">What a full deployment includes</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -382,10 +377,9 @@ export default function CustomLLMPage() {
       </section>
 
       {/* How we work */}
-      <section className="bg-white py-s6 md:py-s7 border-b border-light-grey">
+      <section className="bg-white py-s6 md:py-s7">
         <div className="container-tbc">
           <div className="max-w-2xl mb-s5">
-            <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">How we work</h2>
             <p className="text-body text-mid-grey text-pretty">We begin with one function, prove the outcome, then extend across the business.</p>
           </div>
@@ -398,7 +392,6 @@ export default function CustomLLMPage() {
         <div className="container-tbc">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
-              <hr className="gold-rule mb-6" />
               <h2 className="font-display font-bold text-[clamp(26px,3.5vw,38px)] text-white leading-[1.15] mb-4 text-balance">Why private matters</h2>
               <p className="text-body text-white/75 leading-relaxed text-pretty">
                 The alternative is sending procedures, customer data and pricing to a third-party cloud. For many organisations that is unacceptable, and it never creates an advantage of your own.
@@ -417,10 +410,9 @@ export default function CustomLLMPage() {
       </SectionInk>
 
       {/* Who it is for */}
-      <section className="bg-white py-s6 md:py-s7 border-b border-light-grey">
+      <section className="bg-white py-s6 md:py-s7">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-3 text-balance">Who it is for</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -436,10 +428,9 @@ export default function CustomLLMPage() {
       </section>
 
       {/* FAQs */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s6 md:py-s7">
         <div className="container-tbc max-w-4xl">
           <div className="mb-8">
-            <hr className="gold-rule mb-4" />
             <h2 className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2]">Frequently asked questions</h2>
           </div>
           <div className="space-y-3">
@@ -461,7 +452,6 @@ export default function CustomLLMPage() {
 
       <SectionInk className="text-center">
         <div className="container-tbc">
-          <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(26px,3.5vw,40px)] text-white leading-[1.2] max-w-3xl mx-auto mb-5 text-balance">
             See what a company brain could do for your business
           </h2>

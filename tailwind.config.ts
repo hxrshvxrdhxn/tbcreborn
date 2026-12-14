@@ -28,7 +28,7 @@ const config: Config = {
           },
         },
         ink: "#0B1A12",
-        ivory: "#F4F9F6",
+        ivory: "#F5F6F5",
         "mid-grey": "#5B6B61",
         "light-grey": "#E3EEE7",
       },
@@ -58,9 +58,9 @@ const config: Config = {
         "s3": "16px",
         "s4": "24px",
         "s5": "40px",
-        "s6": "64px",
-        "s7": "96px",
-        "s8": "128px",
+        "s6": "72px",
+        "s7": "120px",
+        "s8": "144px",
       },
       borderRadius: {
         sm: "4px",
@@ -68,8 +68,8 @@ const config: Config = {
         lg: "12px",
       },
       boxShadow: {
-        card: "0 1px 0 rgba(13,27,42,0.04), 0 4px 14px rgba(13,27,42,0.04)",
-        "card-hover": "0 1px 0 rgba(13,27,42,0.04), 0 12px 28px rgba(13,27,42,0.10)",
+        card: "none",
+        "card-hover": "0 8px 24px rgba(11,26,18,0.06)",
       },
       transitionTimingFunction: {
         tbc: "cubic-bezier(0.22, 0.61, 0.36, 1)",
