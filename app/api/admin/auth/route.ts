@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { addSession, removeSession } from "@/lib/session";
-import { authRateLimiter } from "@/lib/rate-limit";
+import { authRateLimiter, globalAuthLimiter, GLOBAL_KEY } from "@/lib/rate-limit";
 import { timingSafeStringEqual, getClientIp } from "@/lib/security";
 import { z } from "zod";
 
@@ -11,9 +11,9 @@ const loginSchema = z.object({
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
 
-  if (authRateLimiter.isRateLimited(`auth_${ip}`)) {
+  if (authRateLimiter.isRateLimited(`auth_${ip}`) || globalAuthLimiter.isRateLimited(GLOBAL_KEY)) {
     return NextResponse.json(
-      { error: "Too many login attempts. Locked for 15 minutes." },
+      { error: "Too many login attempts. Try again in 15 minutes." },
       { status: 429 }
     );
   }
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     res.cookies.set("admin_session", sessionToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: "strict",
       maxAge: 60 * 60 * 12, // 12 hours
       path: "/",
     });

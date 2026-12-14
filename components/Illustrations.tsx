@@ -1,7 +1,7 @@
 // Vector illustrations drawn in code, so they stay sharp at any screen density and weigh almost
 // nothing. One visual language throughout: thin forest-green strokes, pale green fills, one bright
-// accent for "the part that software fixes". Moving dots are hidden for reduced-motion users
-// (see .tbc-flow in globals.css).
+// accent for "the part that software fixes". The moving dots (.tbc-flow) are hidden for everyone
+// in globals.css.
 
 const FOREST = "#13563A";
 const ACCENT = "#167A4E";

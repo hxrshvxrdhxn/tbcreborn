@@ -177,12 +177,12 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <script id="blogposting-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }} />
-      <script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      {faqSchema && <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
+      <script id="blogposting-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema).replace(/</g, "\\u003c") }} />
+      <script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
+      {faqSchema && <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />}
 
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -201,12 +201,11 @@ export default async function BlogPostPage({ params }: Props) {
       {/* ── POST HERO ── */}
       <section className="bg-forest py-16">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-white text-[clamp(28px,4vw,44px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-6">
             {post.title}
           </h1>
           <p className="font-sans text-[14px] text-mid-grey">
-            {post.date} · {post.readTime}
+            {post.date}, {post.readTime}
           </p>
         </div>
       </section>
@@ -225,7 +224,7 @@ export default async function BlogPostPage({ params }: Props) {
               [&_a]:text-royal [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-royal-mid
               [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ul_li]:mb-2
               [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_ol_li]:mb-2
-              [&_blockquote]:border-l-4 [&_blockquote]:border-gold [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-mid-grey [&_blockquote]:my-8
+              [&_blockquote]:pl-6 [&_blockquote]:text-[19px] [&_blockquote]:text-ink [&_blockquote]:text-mid-grey [&_blockquote]:my-8
               [&_hr]:border-light-grey [&_hr]:my-10
               [&_.table-container]:my-8 [&_.table-container]:overflow-x-auto [&_.table-container]:rounded-lg [&_.table-container]:border [&_.table-container]:border-light-grey [&_.table-container]:bg-white
               [&_table]:w-full [&_table]:border-collapse [&_table]:text-[15px]
@@ -270,7 +269,7 @@ export default async function BlogPostPage({ params }: Props) {
               {relatedPosts.map(rp => (
                 <Link prefetch={false} key={rp.slug} href={`/blog/${rp.slug}`} className="block group">
                   <h3 className="font-display font-semibold text-[18px] text-ink group-hover:text-royal transition-colors mb-2">{rp.title}</h3>
-                  <p className="font-sans text-[14px] text-mid-grey">{rp.date} · {rp.readTime}</p>
+                  <p className="font-sans text-[14px] text-mid-grey">{rp.date}, {rp.readTime}</p>
                 </Link>
               ))}
             </div>
@@ -286,7 +285,6 @@ export default async function BlogPostPage({ params }: Props) {
       {/* ── CTA ── */}
       <section className="bg-royal py-16 text-center">
         <div className="container-tbc">
-          <hr className="gold-rule gold-rule--center mb-8" />
           <h2 className="font-display font-bold text-[clamp(22px,3vw,32px)] text-white leading-[1.2] mb-4">
             Ready to put this thinking into practice?
           </h2>
@@ -305,7 +303,6 @@ export default async function BlogPostPage({ params }: Props) {
               Take the 2-minute readiness score
             </Link>
           </div>
-          <hr className="gold-rule gold-rule--center mt-10" />
         </div>
       </section>
     </>

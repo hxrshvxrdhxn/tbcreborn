@@ -15,21 +15,45 @@
   /* depth: darker green on the big green bands, black for the closing CTA */
   section.bg-forest { background-color: #0C3D2A; }
   section.bg-royal { background-color: #0B1A12; --accent: 167 235 200; --accent-bright: 204 245 223; --on-accent: 11 26 18; }
+
+  /* Dark bands: a soft gradient instead of a flat fill or a glow, with a very faint
+     grain on top so the gradient doesn't look flat and digital. */
+  section.bg-forest, section.bg-royal { position: relative; isolation: isolate; }
+  section.bg-forest {
+    background-image:
+      radial-gradient(110% 90% at 100% 0%, rgba(74, 168, 120, 0.20) 0%, rgba(74, 168, 120, 0) 55%),
+      linear-gradient(170deg, #0F4632 0%, #0C3D2A 45%, #0A3423 100%);
+  }
+  section.bg-royal {
+    background-image:
+      radial-gradient(90% 120% at 50% 0%, rgba(33, 120, 80, 0.22) 0%, rgba(33, 120, 80, 0) 60%),
+      linear-gradient(180deg, #0D2118 0%, #0B1A12 100%);
+  }
+  section.bg-forest::before, section.bg-royal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 160px 160px;
+  }
   footer.bg-forest { background-color: #0C3122; }
 
   :root {
-    --background: #FAFAF8;
+    --background: #FFFFFF;
     --foreground: #0B1A12;
   }
 
   html {
-    background-color: #FAFAF8;
+    background-color: #FFFFFF;
     color: #0B1A12;
   }
 
   body {
     font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    background-color: #FAFAF8;
+    background-color: #FFFFFF;
     color: #0B1A12;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -51,10 +75,7 @@
 
 @layer components {
   .hero-grid {
-    background-image:
-      linear-gradient(rgba(22, 122, 78, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(22, 122, 78, 0.08) 1px, transparent 1px);
-    background-size: 48px 48px;
+    background-image: none;
   }
 
   .gold-rule {
@@ -286,10 +307,6 @@
     margin-top: 2rem;
     margin-bottom: 2rem;
     overflow-x: auto;
-    border-radius: 8px;
-    border: 1px solid #E3EEE7;
-    background-color: #FFFFFF;
-    box-shadow: 0 1px 3px rgba(11, 26, 18, 0.04);
   }
 
   .table-container table {
@@ -301,8 +318,7 @@
   }
 
   .table-container thead {
-    background-color: #F4F9F6;
-    border-bottom: 1px solid #E3EEE7;
+    border-bottom: 1px solid rgba(11, 26, 18, 0.15);
   }
 
   .table-container th {
@@ -325,13 +341,7 @@
     border-bottom: none;
   }
 
-  .table-container tbody tr:nth-child(even) {
-    background-color: #FAFAF8;
-  }
 
-  .table-container tbody tr:hover {
-    background-color: #F4F9F6;
-  }
 }
 
 @layer utilities {
@@ -356,21 +366,34 @@
   to   { opacity: 1; transform: none; }
 }
 
-/* Hero entrance — staggered, CSS-only. Desktop only: on phones the hero text is the LCP
-   element, so it must paint at once rather than wait out an opacity fade. */
-@media (min-width: 768px) {
-  .hero-1 { animation: fadeUp 0.6s cubic-bezier(0.22,0.61,0.36,1) 0.05s both; }
-  .hero-2 { animation: fadeUp 0.6s cubic-bezier(0.22,0.61,0.36,1) 0.18s both; }
-  .hero-3 { animation: fadeUp 0.6s cubic-bezier(0.22,0.61,0.36,1) 0.30s both; }
-  .hero-4 { animation: fadeUp 0.6s cubic-bezier(0.22,0.61,0.36,1) 0.42s both; }
-  .hero-5 { animation: fadeUp 0.8s cubic-bezier(0.22,0.61,0.36,1) 0.55s both; }
+/* Hero load-in: the parts arrive one after another instead of all at once, the headline first
+   and a little more slowly. Runs once on load, never on scroll, and is off for reduced motion. */
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
 }
+/* The headline stays visible from the first frame (it is usually the largest paint), and only
+   settles into place, so the load-in never delays it. */
+@keyframes heroHeadlineIn {
+  from { transform: translateY(14px); filter: blur(3px); }
+  to   { transform: none; filter: none; }
+}
+.hero-1 { animation: heroHeadlineIn 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-2 { animation: heroIn 600ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both; }
+.hero-3 { animation: heroIn 600ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
+.hero-4 { animation: heroIn 700ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both; }
+.hero-5 { animation: heroIn 700ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both; }
+/* Every page's hero gets the same treatment without per-page classes */
+main h1 { animation: heroHeadlineIn 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+main h1 ~ * { animation: heroIn 600ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+main h1 ~ * ~ * { animation-delay: 320ms; }
+main h1 ~ * ~ * ~ * { animation-delay: 440ms; }
 
 /* Mobile menu entrance */
 .menu-enter { animation: slideDown 0.2s cubic-bezier(0.22,0.61,0.36,1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-1, .hero-2, .hero-3, .hero-4, .hero-5, .menu-enter,
+  .hero-1, .hero-2, .hero-3, .hero-4, .hero-5, main h1, main h1 ~ *, .menu-enter,
   .success-badge-pop, .success-check-draw path, details[open] > div, details[open] > p {
     animation: none !important;
     transition: none !important;
@@ -384,6 +407,7 @@
   .card-depth:hover {
     transform: none !important;
   }
+  [data-tilt] { transform: none !important; }
 }
 
 @media (max-width: 1024px) {
@@ -406,7 +430,5 @@
 :is(.grid, .flex) > [data-reveal] > div { flex: 1 1 auto; display: flex; flex-direction: column; }
 :is(.grid, .flex) > [data-reveal] > div > :only-child { flex: 1 1 auto; }
 
-/* Moving dots in the illustrations stop for people who prefer less motion. */
-@media (prefers-reduced-motion: reduce) {
-  .tbc-flow { display: none; }
-}
+/* The illustrations used to carry moving dots. They added motion without meaning, so they stay hidden. */
+.tbc-flow { display: none; }

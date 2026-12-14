@@ -5,7 +5,7 @@ test.describe('Core User Journeys', () => {
     // 1. Visit homepage
     await page.goto('/');
     await expect(page).toHaveTitle(/Turbo Bytes Consulting/i);
-    await expect(page.locator('h1')).toContainText('The intelligence layer your business has been missing.');
+    await expect(page.locator('h1')).toContainText('Private AI for manufacturers and engineering firms');
 
     // 2. Navigate to services overview
     const servicesLink = page.locator('nav a[href="/services"]').first();
@@ -92,7 +92,7 @@ test.describe('Core User Journeys', () => {
 
   test('Journey 5: AEO/SEO/GEO pillar -> Free AI visibility check', async ({ page }) => {
     await page.goto('/services/aeo-seo-geo');
-    await expect(page.locator('h1')).toContainText('AEO, SEO and GEO');
+    await expect(page.locator('h1')).toContainText('Get found on Google and named in AI answers');
 
     // Click "Free AI visibility check" CTA in main hero
     const freeCheckCta = page.locator('main a[href="/free-ai-visibility-check"]').first();

@@ -61,7 +61,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="bg-forest overflow-hidden border-b border-light-grey">
+      <section className="bg-forest overflow-hidden">
         <div className="container-tbc py-s6 md:py-s8 relative z-10 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
           <div>
           <p className="font-display font-semibold text-[14px] text-white/70 mb-4">{ind.name}</p>
@@ -84,16 +84,16 @@ export default function IndustryPage({ params }: { params: { industry: string } 
         </div>
       </section>
 
-      <section id="processes" className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="processes-heading">
+      <section id="processes" className="bg-ivory py-s6 md:py-s8" aria-labelledby="processes-heading">
         <div className="container-tbc">
           <Reveal>
-            <h2 id="processes-heading" className="section-heading text-balance mb-4">The processes we fix most often.</h2>
+            <h2 id="processes-heading" className="section-heading text-balance mb-4">The processes we fix most often</h2>
             <p className="text-body text-mid-grey max-w-2xl mb-10">Each one starts the same way: what it looks like today, and what it looks like once it runs in software. Not sure which costs you most? <Link href="/process-cost-calculator" className="text-royal underline underline-offset-2">Work out what one process costs a year</Link>.</p>
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {ind.processes.map((p, i) => (
               <Reveal key={p.name} delay={Math.min(i * 0.05, 0.25)}>
-                <article className="bg-white border border-light-grey rounded-[8px] p-7 h-full flex flex-col gap-4">
+                <article className="p-7 h-full flex flex-col gap-4">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug">{p.name}</h3>
                   <div>
                     <p className="text-[12px] font-semibold text-mid-grey mb-1">Today</p>
@@ -111,10 +111,10 @@ export default function IndustryPage({ params }: { params: { industry: string } 
       </section>
 
       {ind.questions && ind.questions.length > 0 && (
-        <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="brain-heading">
+        <section className="bg-white py-s6 md:py-s8" aria-labelledby="brain-heading">
           <div className="container-tbc">
             <Reveal>
-              <h2 id="brain-heading" className="section-heading text-balance mb-4">Questions your team could ask its own AI.</h2>
+              <h2 id="brain-heading" className="section-heading text-balance mb-4">Questions your team could ask its own AI</h2>
               <p className="text-body text-mid-grey max-w-2xl mb-10">
                 We train a private AI model on your own records and run it on a server you control. Your team asks in plain
                 language and gets the answer in seconds, with the record it came from.
@@ -140,15 +140,15 @@ export default function IndustryPage({ params }: { params: { industry: string } 
         </section>
       )}
 
-      <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="how-heading">
+      <section className="bg-white py-s6 md:py-s8" aria-labelledby="how-heading">
         <div className="container-tbc">
           <Reveal>
-            <h2 id="how-heading" className="section-heading text-balance mb-10">How a project runs.</h2>
+            <h2 id="how-heading" className="section-heading text-balance mb-10">How a project runs</h2>
           </Reveal>
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               ["We listen", "A conversation with you to agree the one process that costs the business most."],
-              ["We learn", "Days with the people who run it, so the software fits the real work, exceptions included."],
+              ["We learn", "Days with the people who run it, so the software fits how the work is actually done, exceptions included."],
               ["We build and stay", "We build it, deploy it, train the team and look after it through AMC and maintenance."],
             ].map(([t, d], i) => (
               <li key={t} className="rounded-[8px] border border-light-grey p-7">
@@ -161,10 +161,10 @@ export default function IndustryPage({ params }: { params: { industry: string } 
         </div>
       </section>
 
-      <section className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="faq-heading">
+      <section className="bg-ivory py-s6 md:py-s8" aria-labelledby="faq-heading">
         <div className="container-tbc max-w-3xl">
           <Reveal>
-            <h2 id="faq-heading" className="section-heading text-balance mb-8">Questions MDs ask us.</h2>
+            <h2 id="faq-heading" className="section-heading text-balance mb-8">Questions MDs ask us</h2>
           </Reveal>
           <div className="space-y-3">
             {ind.faqs.map((f) => (
@@ -191,7 +191,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
             Tell us in a few lines. The first conversation is free and comes with no obligation.
           </p>
           <Link href="/book-consultation" className="btn-gold px-10 py-4.5 text-[16px]">
-            Book a conversation →
+            Book a conversation
           </Link>
         </div>
       </SectionInk>

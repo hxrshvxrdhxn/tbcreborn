@@ -108,7 +108,8 @@ describe("Application Security Hardening Suite", () => {
       const reqWithForwarded = {
         headers: new Headers({ "x-forwarded-for": "203.0.113.195, 70.41.3.18" }),
       };
-      expect(getClientIp(reqWithForwarded)).toBe("203.0.113.195");
+      // The right-most entry is the one our proxy appended; the left-most is client-controlled
+      expect(getClientIp(reqWithForwarded)).toBe("70.41.3.18");
 
       const reqWithRealIp = {
         headers: new Headers({ "x-real-ip": "198.51.100.4" }),

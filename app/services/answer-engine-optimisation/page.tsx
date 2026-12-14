@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import SearchService from "@/components/page/SearchService";
 
 export const metadata: Metadata = {
   title: { absolute: "Answer Engine Optimisation (AEO) | Turbo Bytes" },
@@ -79,175 +79,26 @@ const faqSchema = {
 
 export default function AeoServicePage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
-      {/* ── HERO ── */}
-      <section className="bg-forest pt-s7 pb-s6 relative overflow-hidden">
-        <div className="container-tbc relative z-10">
-          <nav aria-label="Breadcrumbs" className="mb-6">
-            <ol className="flex items-center gap-2 text-[14px] text-white/60">
-              <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-              <li>/</li>
-              <li><Link href="/services" className="hover:text-white transition-colors">Services</Link></li>
-              <li>/</li>
-              <li className="text-white font-medium">AEO</li>
-            </ol>
-          </nav>
-
-          <div className="max-w-3xl">
-            <hr className="gold-rule mb-6" />
-            <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.1] mb-6 text-balance">
-              Answer Engine Optimisation: winning the direct answer.
-            </h1>
-            <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed text-pretty mb-8">
-              Answer engine optimisation AEO transforms how search engines present your enterprise expertise. We re-architect your technical knowledge into answer-first content blocks engineered to secure featured snippets, People Also Ask carousels, and voice search recommendations across Google and Bing.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <Link href="/free-ai-visibility-check" className="btn-gold min-h-[48px] px-8 text-[16px]">
-                Free answer readiness check
-              </Link>
-              <Link href="/services/aeo-seo-geo" className="btn-ghost-white min-h-[48px] px-6 text-[16px]">
-                View all search pillars
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── ANATOMY OF A DIRECT ANSWER ── */}
-      <section className="bg-white py-s6 border-b border-light-grey">
-        <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
-          <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            The anatomy of a high-converting answer box.
-          </h2>
-          <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-8">
-            How we structure your knowledge assets to win position zero on search engine result pages.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-6">
-              <span className="font-mono text-[18px] font-bold text-forest mb-2 block">01</span>
-              <h3 className="font-display font-bold text-[18px] text-ink mb-2">Natural question headings</h3>
-              <p className="text-body text-mid-grey text-[15px] leading-relaxed">
-                H2 and H3 headings drafted exactly as prospective buyers formulate their technical queries in voice and text search.
-              </p>
-            </div>
-
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-6">
-              <span className="font-mono text-[18px] font-bold text-forest mb-2 block">02</span>
-              <h3 className="font-display font-bold text-[18px] text-ink mb-2">40-60 word direct answers</h3>
-              <p className="text-body text-mid-grey text-[15px] leading-relaxed">
-                A tight, factual summary placed directly beneath the heading that search engine extraction algorithms can lift intact.
-              </p>
-            </div>
-
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-6">
-              <span className="font-mono text-[18px] font-bold text-forest mb-2 block">03</span>
-              <h3 className="font-display font-bold text-[18px] text-ink mb-2">Machine-readable schema</h3>
-              <p className="text-body text-mid-grey text-[15px] leading-relaxed">
-                Comprehensive FAQPage and HowTo JSON-LD structured data that confirms question-answer boundaries to search crawlers.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CONNECTED SERVICES ── */}
-      <section className="bg-ivory py-s6 border-b border-light-grey">
-        <div className="container-tbc">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="bg-white border border-light-grey rounded-[8px] p-8 flex flex-col justify-between">
-              <div>
-                <h3 className="font-display font-bold text-[20px] text-ink mb-2">
-                  Technical SEO Foundation
-                </h3>
-                <p className="text-body text-mid-grey leading-relaxed mb-6">
-                  Ensure search engine crawlers can index your pages without crawl barriers or Core Web Vitals performance delays.
-                </p>
-              </div>
-              <Link href="/services/seo" className="text-[15px] font-semibold text-royal hover:underline">
-                Explore Technical SEO &rarr;
-              </Link>
-            </div>
-
-            <div className="bg-white border border-light-grey rounded-[8px] p-8 flex flex-col justify-between">
-              <div>
-                <h3 className="font-display font-bold text-[20px] text-ink mb-2">
-                  Generative Engine Optimisation (GEO)
-                </h3>
-                <p className="text-body text-mid-grey leading-relaxed mb-6">
-                  Position your business to be recommended directly by conversational AI assistants like ChatGPT and Perplexity.
-                </p>
-              </div>
-              <Link href="/services/generative-engine-optimisation" className="text-[15px] font-semibold text-royal hover:underline">
-                Explore Generative Engine Optimisation &rarr;
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FAQS ── */}
-      <section className="bg-white py-s6 border-b border-light-grey">
-        <div className="container-tbc max-w-4xl">
-          <hr className="gold-rule mb-6" />
-          <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            Questions about Answer Engine Optimisation.
-          </h2>
-          <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-8">
-            How AEO fits into your digital marketing and search visibility strategy.
-          </p>
-
-          <div className="space-y-4 mt-12">
-            {faqs.map((f, i) => (
-              <details key={i} className="group bg-ivory border border-light-grey rounded-[8px] p-6 open:shadow-card transition-all">
-                <summary className="font-display font-bold text-[18px] text-ink cursor-pointer list-none flex items-center justify-between">
-                  <span>{f.question}</span>
-                  <span className="text-mid-grey text-[20px] transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="text-body text-mid-grey leading-relaxed mt-4 pt-4 border-t border-light-grey text-pretty">
-                  {f.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="bg-royal py-s7 text-center">
-        <div className="container-tbc">
-          <hr className="gold-rule gold-rule--center mb-8" />
-          <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-            Find out if your content qualifies for answer boxes.
-          </h2>
-          <p className="text-body text-white/80 mb-10 text-pretty max-w-2xl mx-auto">
-            Request our free visibility check to see how your site performs in featured snippets and conversational answers.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/free-ai-visibility-check" className="btn-gold min-h-[48px] px-8 text-[16px]">
-              Free AI visibility check
-            </Link>
-            <Link href="/book-consultation" className="btn-ghost-white min-h-[48px] px-8 text-[16px]">
-              Book a consultation
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
+    <SearchService
+      crumb={"Answer engine optimisation"}
+      title={"Answer engine optimisation: be the answer Google shows first"}
+      lead={"We rewrite your key pages so each buyer question has a short, clear answer under it, the kind Google and Bing lift into featured snippets, 'People also ask' boxes and voice answers."}
+      cta={"Check your pages for free"}
+      whatTitle={"What a winning answer looks like"}
+      
+      what={[
+        { title: "A heading that asks the buyer's question", text: "Written the way people actually type or say it." },
+        { title: "A 40 to 60-word answer right under it", text: "Short and factual enough for search engines to quote as it is." },
+        { title: "Structured data around it", text: "FAQ and how-to schema that marks where each question and answer starts and ends." },
+      ]}
+      related={[
+        { href: "/services/seo", title: "Technical SEO", text: "so search engines can crawl and index your pages quickly." },
+        { href: "/services/generative-engine-optimisation", title: "Generative engine optimisation", text: "so AI assistants such as ChatGPT and Perplexity recommend you." },
+      ]}
+      faqs={faqs}
+      ctaTitle={"Find out whether your pages can win answer boxes"}
+      ctaText={"The free check shows how your site does in featured snippets and AI answers."}
+      schemas={[serviceSchema, breadcrumbSchema, faqSchema]}
+    />
   );
 }

@@ -49,7 +49,7 @@ export default function InsightRail({ posts }: { posts: Post[] }) {
                 {i === 0 && post.excerpt && <p className="mt-3 text-[15px] leading-relaxed text-white/75 line-clamp-3">{post.excerpt}</p>}
                 <p className={`mt-5 text-[13px] ${i === 0 ? "text-white/70" : "text-mid-grey"}`}>
                   {post.date}
-                  {post.readTime ? ` · ${post.readTime}` : ""}
+                  {post.readTime ? `, ${post.readTime}` : ""}
                 </p>
               </div>
             </Link>
@@ -61,7 +61,7 @@ export default function InsightRail({ posts }: { posts: Post[] }) {
           ←
         </button>
         <button type="button" onClick={() => nudge(1)} aria-label="Scroll forward" className="h-10 w-10 rounded-full border border-light-grey text-ink hover:border-royal hover:text-royal transition-colors">
-          →
+         
         </button>
       </div>
     </div>

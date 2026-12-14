@@ -63,7 +63,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -82,12 +82,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       </nav>
 
       {/* ── HERO ── */}
-      <section className="bg-forest py-s7 relative overflow-hidden min-h-[350px] flex items-center border-b border-light-grey">
+      <section className="bg-forest py-s7 relative overflow-hidden min-h-[350px] flex items-center">
         <div className="container-tbc relative z-10">
           <Reveal>
-            <hr className="gold-rule mb-6" />
             <h1 className="font-display font-bold text-white text-[clamp(32px,4.5vw,48px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-5">
-              Thinking on AI, strategy, and what comes next.
+              Thinking on AI, strategy, and what comes next
             </h1>
             <p className="font-sans text-[17px] text-white/70 leading-relaxed">
               Intelligence. Frameworks. Perspective.
@@ -102,8 +101,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map((post, i) => (
               <Reveal key={post.slug} delay={i * 0.04}>
-                <article
-                  className="bg-white border border-light-grey rounded-[8px] shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-200 ease-tbc flex flex-col h-full"
+                <article className="flex flex-col h-full"
                 >
                   <Link
                     href={`/blog/${post.slug}`}
@@ -118,12 +116,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                     <p className="font-sans text-[15px] text-mid-grey leading-relaxed mb-auto">
                       {post.excerpt}
                     </p>
-                    <div className="flex items-center gap-2 mt-6 font-sans text-[13px] text-mid-grey">
+                    <div className="mt-6 font-sans text-[13px] text-mid-grey">
                       <time dateTime={new Date(post.date).toISOString()}>
                         {post.date}
                       </time>
-                      <span>·</span>
-                      <span>{post.readTime}</span>
+                      <span>, {post.readTime}</span>
                     </div>
                   </Link>
                 </article>
@@ -156,11 +153,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
                   href={`/blog?page=${currentPage + 1}`}
                   className="px-4 py-2.5 text-[14px] font-medium text-ink bg-white border border-light-grey rounded-[6px] hover:border-[#167A4E] transition-colors shadow-xs"
                 >
-                  Next &rarr;
+                  Next
                 </Link>
               ) : (
                 <span className="px-4 py-2.5 text-[14px] text-mid-grey/50 bg-white/50 border border-light-grey/50 rounded-[6px] cursor-not-allowed">
-                  Next &rarr;
+                  Next
                 </span>
               )}
             </nav>

@@ -85,7 +85,7 @@ export default function LocationPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-display text-[13px] text-mid-grey">
             <li><Link href="/" className="hover:text-ink transition-colors">Home</Link></li>
@@ -95,7 +95,7 @@ export default function LocationPage() {
         </div>
       </nav>
 
-      <section className="bg-forest overflow-hidden min-h-[400px] flex items-center border-b border-light-grey">
+      <section className="bg-forest overflow-hidden min-h-[400px] flex items-center">
         <div className="container-tbc py-s6 relative z-10">
           <Reveal>
             <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
@@ -108,7 +108,7 @@ export default function LocationPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s7">
         <div className="container-tbc">
           <h2 className="font-display font-semibold text-[clamp(24px,2.5vw,30px)] text-ink mb-8 text-center">
             Local presence and delivery
@@ -116,23 +116,23 @@ export default function LocationPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             
               <Reveal delay={0}>
-                <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Why work with a local team.</h3>
-                  <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Some decisions are best made in a room: process mapping, workshops with your managers, and go-live days on the shop floor. Being in Greater Noida means we can be with your team in person when it matters, and online the rest of the time." }} />
+                <article className="h-full">
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Why work with a local team</h3>
+                  <p className="text-body text-mid-grey leading-relaxed">Some decisions are best made in a room: process mapping, workshops with your managers, and go-live days on the shop floor. Being in Greater Noida means we can be with your team in person when it matters, and online the rest of the time.</p>
                 </article>
               </Reveal>
             
               <Reveal delay={0.1}>
-                <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Who we work with here.</h3>
-                  <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "Manufacturers and engineering firms in the Ecotech and Udyog Vihar areas, distributors and logistics operators along the Eastern Peripheral and Yamuna Expressway corridors, and education institutes in Knowledge Park." }} />
+                <article className="h-full">
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Who we work with here</h3>
+                  <p className="text-body text-mid-grey leading-relaxed">Manufacturers and engineering firms in the Ecotech and Udyog Vihar areas, distributors and logistics operators along the Eastern Peripheral and Yamuna Expressway corridors, and education institutes in Knowledge Park.</p>
                 </article>
               </Reveal>
             
               <Reveal delay={0.2}>
-                <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
-                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">What we build.</h3>
-                  <p className="text-body text-mid-grey leading-relaxed" dangerouslySetInnerHTML={{ __html: "<Link href=\"/services/custom-software-development\" className=\"text-gold hover:underline\">Custom software</Link>, <Link href=\"/services/ai-applications\" className=\"text-gold hover:underline\">AI applications</Link>, <Link href=\"/services/business-automation\" className=\"text-gold hover:underline\">business automation</Link> and <Link href=\"/digital-transformation\" className=\"text-gold hover:underline\">digital transformation</Link>." }} />
+                <article className="h-full">
+                  <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">What we build</h3>
+                  <p className="text-body text-mid-grey leading-relaxed"><Link href="/services/custom-software-development" className="text-gold hover:underline">Custom software</Link>, <Link href="/services/ai-applications" className="text-gold hover:underline">AI applications</Link>, <Link href="/services/business-automation" className="text-gold hover:underline">business automation</Link> and <Link href="/digital-transformation" className="text-gold hover:underline">digital transformation</Link>.</p>
                 </article>
               </Reveal>
             
@@ -141,10 +141,10 @@ export default function LocationPage() {
       </section>
 
       
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc">
           <Reveal>
-            <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 bg-ivory border border-light-grey rounded p-8">
+            <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
               <div>
                 <h3 className="font-display font-bold text-[24px] text-ink mb-4">Meet in person</h3>
                 <p className="font-sans text-[16px] text-mid-grey mb-2">Kasana Tower, Alpha I<br/>Greater Noida, Uttar Pradesh</p>
@@ -160,61 +160,60 @@ export default function LocationPage() {
       </section>
     
 
-      <section className="bg-white py-s7 border-b border-light-grey">
+      <section className="bg-white py-s7">
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
-              <h2 className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">Frequently Asked Questions</h2>
-              <hr className="gold-rule gold-rule--center" />
+              <h2 className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">Common questions</h2>
             </Reveal>
           </div>
           <div className="max-w-3xl mx-auto space-y-3">
             
               <Reveal delay={0}>
-                <details className="group border border-light-grey rounded bg-ivory/50 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] hover:bg-ivory select-none rounded transition-colors">
+                <details className="group py-5 border-b border-light-grey last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-ink text-[17px] select-none">
                     <span>Can you visit our factory or office?</span>
                     <span className="text-gold group-open:rotate-180 transition-transform duration-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Yes. For businesses in Greater Noida and Noida, discovery workshops are usually held on site." }} />
+                  <div className="mt-3 text-[15px] text-mid-grey leading-relaxed">Yes. For businesses in Greater Noida and Noida, discovery workshops are usually held on site.</div>
                 </details>
               </Reveal>
             
               <Reveal delay={0.06}>
-                <details className="group border border-light-grey rounded bg-ivory/50 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] hover:bg-ivory select-none rounded transition-colors">
+                <details className="group py-5 border-b border-light-grey last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-ink text-[17px] select-none">
                     <span>Do you only work with local businesses?</span>
                     <span className="text-gold group-open:rotate-180 transition-transform duration-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "No. We work with clients across Delhi NCR and India; local clients simply get more in-person time." }} />
+                  <div className="mt-3 text-[15px] text-mid-grey leading-relaxed">No. We work with clients across Delhi NCR and India; local clients simply get more in-person time.</div>
                 </details>
               </Reveal>
             
               <Reveal delay={0.12}>
-                <details className="group border border-light-grey rounded bg-ivory/50 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] hover:bg-ivory select-none rounded transition-colors">
+                <details className="group py-5 border-b border-light-grey last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-ink text-[17px] select-none">
                     <span>What size of business do you work with?</span>
                     <span className="text-gold group-open:rotate-180 transition-transform duration-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "Mostly founder-led companies with 30 to 300 employees." }} />
+                  <div className="mt-3 text-[15px] text-mid-grey leading-relaxed">Mostly founder-led companies with 30 to 300 employees.</div>
                 </details>
               </Reveal>
             
               <Reveal delay={0.18}>
-                <details className="group border border-light-grey rounded bg-ivory/50 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] hover:bg-ivory select-none rounded transition-colors">
+                <details className="group py-5 border-b border-light-grey last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-ink text-[17px] select-none">
                     <span>How do we start?</span>
                     <span className="text-gold group-open:rotate-180 transition-transform duration-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b" dangerouslySetInnerHTML={{ __html: "A 30-minute scoping call, then an on-site or online discovery session." }} />
+                  <div className="mt-3 text-[15px] text-mid-grey leading-relaxed">A 30-minute scoping call, then an on-site or online discovery session.</div>
                 </details>
               </Reveal>
             

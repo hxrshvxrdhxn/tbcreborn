@@ -32,7 +32,7 @@ const corePages: ProductPage[] = [
     description:
       "Draw an industrial area and Sunscout finds the factory roofs, groups them into customer sites, sizes them in kWp and ranks them for your sales team.",
     eyebrow: "For commercial and industrial solar EPCs",
-    headline: "Find the rooftops worth a proposal.",
+    headline: "Find the rooftops worth a proposal",
     lead:
       "Sunscout is a prospecting tool for rooftop solar companies that sell to factories and warehouses. Pick an industrial belt or draw an area on the map. Sunscout finds the buildings, groups them into customer sites, sizes each one, works out savings from your own tariff and cost inputs, and ranks the list, so your sales team spends its days on the right factories.",
     steps: [
@@ -85,7 +85,7 @@ const corePages: ProductPage[] = [
     description:
       "Draw an industrial estate and Sunscout sizes every commercial roof in kWp and ranks the sites by likely savings, using open map data and your own tariffs.",
     eyebrow: "For commercial rooftop solar teams in the UK and Europe",
-    headline: "Know which commercial roofs to call on first.",
+    headline: "Know which commercial roofs to call on first",
     lead:
       "Sunscout is a prospecting tool for solar installers and developers who sell to warehouses, factories and business parks. Draw an industrial estate on the map. Sunscout finds every building, groups them into customer sites, sizes each roof in kWp, works out savings from your own tariff and cost inputs, and ranks the list, so your team spends its time on the sites most likely to buy.",
     steps: [
@@ -134,7 +134,7 @@ const corePages: ProductPage[] = [
     description:
       "Distil assembles techno-commercial proposals from your approved sections and rates, traces every figure to its source and stops when a number does not add up.",
     eyebrow: "For engineering and manufacturing firms",
-    headline: "Complex proposals, assembled from verified parts.",
+    headline: "Complex proposals, assembled from verified parts",
     lead:
       "Distil is a proposal engine for firms that send long techno-commercial proposals: process plant and equipment makers, EPC contractors and machine builders. A rep pastes the enquiry. Distil works out what is being asked for, selects the matching sections from your own approved library, costs them from your rates and assembles a complete proposal in your format, ready for an engineer to check.",
     steps: [
@@ -179,25 +179,25 @@ const corePages: ProductPage[] = [
     description:
       "Unify manufacturing orders, quality COAs, service lifecycle and dealer operations under one edition, connected by an isolated per-company intelligence layer.",
     eyebrow: "For mid-market manufacturers and engineering firms",
-    headline: "One operating system for your entire business.",
+    headline: "One system that connects every team, from enquiry to dispatch",
     lead:
-      "Meridian connects the handoffs between departments, from enquiry to dispatch, so everyone can see where work is waiting and who it is waiting on. It unifies our focused operational tools—Cadence for orders, Assay for QC, Steward for service, Compass for margins, Relay for dealers, Rapport for intake, and Vantage for manuals—into industry-tailored editions sharing a per-company intelligence layer. Brain data is never pooled across clients, remains exportable in full, and operates under strict human approval gates: it never sets a price, quantity, specification, delivery date, or test result by itself.",
+      "Meridian shows everyone where work is waiting between departments and who it is waiting on. Your team approves every price, quantity, date and test result.",
     steps: [
-      { title: "Diagnostic & handoff mapping", body: "We map the current handoffs, delays, and spreadsheet gaps across your sales, production, quality, and service teams." },
-      { title: "Edition & module selection", body: "Activate the modules your operations require today: Cadence for orders, Assay for COAs, Steward for field assets, and Vantage for documents." },
-      { title: "Grounding the company brain", body: "Load your approved specifications, past orders, test limits, and manuals into an isolated data store dedicated solely to your company." },
-      { title: "Approval gates & permissions", body: "Establish role-based controls. The brain assists with draft documents and bottleneck warnings, but humans approve every critical action." },
-      { title: "Phased rollout & live operations", body: "Deploy floor by floor with mobile-friendly interfaces, direct ERP linkages, and hands-on staff onboarding." },
+      { title: "Map the handoffs", body: "We map the current handoffs, delays, and spreadsheet gaps across your sales, production, quality, and service teams." },
+      { title: "Choose the modules", body: "Activate the modules your operations require today: Cadence for orders, Assay for COAs, Steward for field assets, and Vantage for documents." },
+      { title: "Load your company data", body: "Load your approved specifications, past orders, test limits, and manuals into an isolated data store dedicated solely to your company." },
+      { title: "Set approvals and permissions", body: "Establish role-based controls. The brain assists with draft documents and bottleneck warnings, but humans approve every critical action." },
+      { title: "Roll out in phases", body: "Deploy floor by floor with mobile-friendly interfaces, direct ERP linkages, and hands-on staff onboarding." },
     ],
     capabilities: [
-      { title: "Modular Operations Suite", body: "Run order tracking, quality certificates, installed base service, and dealer intake as interconnected modules of one edition." },
-      { title: "Dedicated Company Brain", body: "An isolated intelligence layer that understands your company's operational history, past jobs, and customer specifications." },
-      { title: "Zero Cross-Client Data Pooling", body: "Your operational data, drawings, and records are strictly segregated at the database level and never used to train shared models." },
-      { title: "Strict Human Gatekeeping", body: "The company brain suggests rules and prepares drafts, but a human approves every price, quantity, specification, delivery date, or test result." },
-      { title: "100% Data Exportability", body: "Export every record, document, table, and audit trail in standard open formats at any time with zero vendor lock-in." },
-      { title: "Floor-to-Management Visibility", body: "Shop floor workers update tasks in taps on their phones, while the MD and department heads see bottlenecks before deadlines are missed." },
-      { title: "Tally & ERP Integration", body: "Tracks the physical journey of orders and tests without disrupting financial ledgers or accounting in Tally." },
-      { title: "Audit-Ready Quality Traceability", body: "Every batch, raw material heat number, test reading, and dispatch challan linked in an immutable digital record." },
+      { title: "Modules that work together", body: "Run order tracking, quality certificates, installed base service, and dealer intake as interconnected modules of one edition." },
+      { title: "Your own company brain", body: "An isolated intelligence layer that understands your company's operational history, past jobs, and customer specifications." },
+      { title: "No data shared between clients", body: "Your operational data, drawings, and records are strictly segregated at the database level and never used to train shared models." },
+      { title: "People approve every decision", body: "The company brain suggests rules and prepares drafts, but a human approves every price, quantity, specification, delivery date, or test result." },
+      { title: "Export everything", body: "Export every record, document, table, and audit trail in standard open formats at any time with zero vendor lock-in." },
+      { title: "From the floor to the MD", body: "Shop floor workers update tasks in taps on their phones, while the MD and department heads see bottlenecks before deadlines are missed." },
+      { title: "Works alongside Tally and your ERP", body: "Tracks the physical journey of orders and tests without disrupting financial ledgers or accounting in Tally." },
+      { title: "Quality records ready for audit", body: "Every batch, raw material heat number, test reading, and dispatch challan linked in an immutable digital record." },
     ],
     principles: [
       { title: "Brain data is per company, never pooled", body: "Your operational knowledge belongs to your firm alone. Data is segregated in your dedicated tenant and never mixed with any other client." },

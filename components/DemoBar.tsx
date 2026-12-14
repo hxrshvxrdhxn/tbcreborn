@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 import { track } from "@/lib/track";
 
 // A slim strip above the navigation that points every visitor at the free demo.
-// Hidden on the pages it links to, on forms and admin, and for the rest of the visit once dismissed.
+// Hidden on the pages it links to, on forms and admin, and for 30 days once dismissed.
+const KEY = "demoBarDismissedUntil";
+const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
 const HIDDEN = ["/free-ai-brain-demo", "/ai-readiness-score", "/book-consultation", "/contact", "/admin", "/blog-admin", "/privacy-policy", "/terms"];
 
 export default function DemoBar() {
@@ -15,7 +17,7 @@ export default function DemoBar() {
 
   useEffect(() => {
     try {
-      setDismissed(sessionStorage.getItem("demoBarDismissed") === "1");
+      setDismissed(Number(localStorage.getItem(KEY) || 0) > Date.now());
     } catch {
       setDismissed(false);
     }
@@ -26,7 +28,7 @@ export default function DemoBar() {
   const close = () => {
     setDismissed(true);
     try {
-      sessionStorage.setItem("demoBarDismissed", "1");
+      localStorage.setItem(KEY, String(Date.now() + THIRTY_DAYS));
     } catch {
       /* storage blocked: the bar simply returns on the next page */
     }
@@ -47,7 +49,7 @@ export default function DemoBar() {
             onClick={() => track("demo_bar_click", { page_path: pathname })}
             className="font-semibold underline underline-offset-2 decoration-white/50 hover:decoration-white whitespace-nowrap"
           >
-            Request a demo →
+            Request a demo
           </Link>
         </p>
         <button

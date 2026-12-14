@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Reveal from "@/components/Reveal";
-import SectionInk from "@/components/SectionInk";
-import { BothHalves, ValueIcon, ProcessToday, ProcessWithSoftware } from "@/components/Illustrations";
+import { Breadcrumb, Hero, Block, Items, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
+import { BothHalves, ProcessToday, ProcessWithSoftware } from "@/components/Illustrations";
 
 export const metadata: Metadata = {
   title: { absolute: "About Turbo Bytes Consulting | Technology Consultancy" },
@@ -67,7 +65,7 @@ const companyFacts = [
   },
   {
     label: "Established",
-    value: "2022 (Business commencement: 04/03/2022)",
+    value: "Business started on 4 March 2022",
   },
   {
     label: "Headquarters",
@@ -76,7 +74,7 @@ const companyFacts = [
   },
   {
     label: "Geographic scope",
-    value: "Worldwide (serving clients in India, the Middle East, Asia-Pacific, the UK and the US)",
+    value: "India and abroad",
   },
   {
     label: "Website",
@@ -102,15 +100,15 @@ const faqs = [
   },
   {
     question: "How do you work with client teams?",
-    answer: "We work with every team across the company, from the MD to the interns, understand the challenges each faces. Then we quantify the cost of delay, engineer software, automations and models in-house around how your business works, and run and maintain them under ongoing SLA support."
+    answer: "We work with every team across the company, from the MD to the interns, understand the challenges each faces. Then we work out what the delays cost, build the software, automations and models around how your business works, and run and maintain them under a support agreement."
   },
   {
     question: "Do you replace our existing accounting or ERP systems?",
-    answer: "No. We believe in augmenting existing stable infrastructure rather than forcing high-risk replacements. Invoices, taxation, and ledgers remain in Tally or your ERP, while we build modern workflow, quality, and tracking layers that synchronise bi-directionally."
+    answer: "No. If your accounts system works, we build around it. Invoices, tax and ledgers stay in Tally or your ERP, and the workflow, quality and tracking tools we build keep in sync with it both ways."
   },
   {
-    question: "What is your real-world proof of operational leverage?",
-    answer: "In pilot engagements we have taken work that needed a 40-person technology team and run it with 4 people plus machines. We achieve this by eliminating redundant data transfer, connecting departmental handoffs, and automating high-volume manual routines."
+    question: "What results have you shown?",
+    answer: "In pilot engagements we have taken work that needed a 40-person technology team and run it with four people plus software. We did it by removing repeated data entry, joining up the handoffs between departments and automating the high-volume manual work."
   },
   {
     question: "Who owns the software and intellectual property created during an engagement?",
@@ -150,216 +148,92 @@ const schema = {
   ],
 };
 
+/*
+ * Founder section: left empty until Harshvardhan writes it in his own words
+ * (who he is, why he started TBC, why Greater Noida). It only shows once filled.
+ */
+const founderNote: string[] = [];
+
 export default function AboutPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      {/* ── PAGE HERO ── */}
-      <section className="relative bg-forest overflow-hidden min-h-[400px] flex items-center border-b border-light-grey">
-        <div className="container-tbc py-s6 relative z-10">
-          <Reveal>
-            <hr className="gold-rule mb-6" />
-            <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6 text-balance">
-              We build the company brain: a private AI model trained on your data and put to work across your business.
-            </h1>
-            <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed max-w-2xl text-pretty">
-              We work with every team, from the MD to the interns, learn how the company really works, and turn that knowledge into a private model your business owns. Clients in India, the Middle East, Asia-Pacific, the UK and the US.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
 
-      {/* ── WHO WE ARE ── */}
-      <section className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="who-we-are-heading">
-        <div className="container-tbc">
-          <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-              <div className="lg:col-span-4">
-                <h2 id="who-we-are-heading" className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-6">
-                  Who we are.
-                </h2>
-                <hr className="gold-rule" />
-              </div>
-              <div className="lg:col-span-8 space-y-6">
-                <p className="text-body text-mid-grey leading-relaxed text-pretty">
-                  Turbo Bytes Consulting trains private AI models on a company&apos;s own documents, records and operating history, and deploys them on the client&apos;s premises or private cloud. We work with every team, from the MD to the interns, to understand where knowledge sits and where work stalls. The resulting model becomes the company brain: it supports decisions, produces forecasts, dashboards and reports, and runs automated processes. It never trains any external model, and the client owns it outright.
-                </p>
-                <p className="text-body text-mid-grey leading-relaxed text-pretty">
-                  On that foundation we automate processes and deploy ready-made applications for proposals, technical queries, order management, quality and service. The same team delivers custom software, digital transformation and search and AI visibility (SEO, AEO and GEO). We build in-house wherever practical, so fewer third-party tools touch client data, and we operate and maintain everything we deliver.
-                </p>
-                <div className="p-6 bg-white border-l-4 border-forest rounded-r-[8px] mt-6">
-                  <p className="font-display font-bold text-ink text-[18px] mb-2">
-                    In pilot engagements we have taken work that needed a 40-person technology team and run it with 4 people plus machines.
-                  </p>
-                  <p className="text-[14px] text-mid-grey">
-                    This came from mapping the actual process, removing spreadsheet bottlenecks and moving routine work onto the company&apos;s own model and automated processes.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mt-12 md:mt-s7">
-              <figure>
-                <ProcessToday />
-                <figcaption className="mt-4 text-[15px] text-mid-grey"><span className="font-display font-semibold text-ink">Before.</span> The work waits on one person.</figcaption>
-              </figure>
-              <figure>
-                <ProcessWithSoftware />
-                <figcaption className="mt-4 text-[15px] text-mid-grey"><span className="font-display font-semibold text-ink">After.</span> The work runs, and you see it.</figcaption>
-              </figure>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "About" }]} />
 
-      {/* ── OUR POSITION ── */}
-      <section className="bg-white py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="our-position-heading">
-        <div className="container-tbc">
-          <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div>
-              <h2 id="our-position-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6 text-balance">
-                Consulting that ends in working software, not a slide deck.
-              </h2>
-              <hr className="gold-rule mb-8" />
-              <p className="text-body text-mid-grey leading-relaxed text-pretty">
-                A traditional consultancy will tell you what to fix. A software house will build what you specify. We do both: we work with every team, from the MD to the interns, identify the root causes of delay, engineer software, automations and models in-house around how your business works, and stay accountable for running and maintaining the systems in production. One team, from initial diagnostic to years of live support, keeping outside dependencies to a minimum.
-              </p>
-            </div>
-            <BothHalves />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <Hero
+        title="We learn how your company works, then build the software and AI that run it"
+        lead="Turbo Bytes Consulting is a technology consultancy in Greater Noida. We talk to every team, from the managing director to the interns, fix the processes that cost the most, and keep running what we build."
+        cta={{ href: "/book-consultation", label: "Book a first call" }}
+      />
 
-      {/* ── VALUES ── */}
-      <section className="bg-forest py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="values-heading">
-        <div className="container-tbc">
-          <div className="text-center max-w-2xl mx-auto mb-s6">
-            <Reveal>
-              <h2 id="values-heading" className="font-display font-bold text-[clamp(28px,3vw,36px)] text-white leading-[1.2] mb-6">
-                How we work.
-              </h2>
-              <hr className="gold-rule gold-rule--center" />
-            </Reveal>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
-            {values.map((value, i) => (
-              <Reveal key={value.title} delay={i * 0.06}>
-                <article className="flex flex-col gap-4">
-                  <ValueIcon kind={value.icon} />
-                  <h3 className="font-display font-bold text-[20px] text-white">
-                    {value.title}
-                  </h3>
-                  <p className="font-sans text-[15px] text-white/70 leading-relaxed text-pretty">
-                    {value.description}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── COMPANY FACTS ── */}
-      <section className="bg-ivory py-s6 md:py-s8 border-b border-light-grey" aria-labelledby="company-facts-heading">
-        <div className="container-tbc">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-5">
-              <Reveal>
-                <h2 id="company-facts-heading" className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-6">
-                  The organisation behind the work.
-                </h2>
-                <hr className="gold-rule mb-8" />
-              </Reveal>
-            </div>
-            <div className="lg:col-span-7">
-              <Reveal>
-                <div className="bg-white border border-light-grey rounded shadow-card overflow-hidden">
-                  <dl>
-                    {companyFacts.map((fact, index) => (
-                      <div
-                        key={fact.label}
-                        className={`grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-2 sm:gap-6 px-6 py-5 ${
-                          index < companyFacts.length - 1
-                            ? "border-b border-light-grey"
-                            : ""
-                        }`}
-                      >
-                        <dt className="font-display font-bold text-[14px] text-ink tracking-wide">
-                          {fact.label}
-                        </dt>
-                        <dd className="font-sans text-[15px] text-mid-grey">
-                          {fact.href ? (
-                            <a
-                              href={fact.href}
-                              className="text-royal hover:text-royal-mid transition-colors underline underline-offset-2"
-                              {...(fact.href.startsWith("http")
-                                ? { target: "_blank", rel: "noopener noreferrer" }
-                                : {})}
-                            >
-                              {fact.value}
-                            </a>
-                          ) : (
-                            fact.value
-                          )}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FAQS ── */}
-      <section className="bg-white py-s6 md:py-s8 border-b border-light-grey">
-        <div className="container-tbc max-w-4xl">
-          <hr className="gold-rule mb-6" />
-          <h2 className="font-display font-bold text-[clamp(26px,2.5vw,36px)] text-ink leading-[1.2] mb-4">
-            Frequently asked questions about TBC.
-          </h2>
-          <p className="text-body text-mid-grey leading-relaxed max-w-2xl mb-12">
-            Clear facts on how we engage with enterprise clients, intellectual property ownership, and our service delivery model.
+      <Block title="What we do">
+        <div className="space-y-5 text-[17px] text-mid-grey leading-relaxed max-w-3xl">
+          <p>
+            We train private AI models on a company&apos;s own documents, records and history, and run them on the client&apos;s own servers or private cloud. That model becomes the company brain: it answers questions, prepares reports and forecasts, and runs routine processes. It never trains anyone else&apos;s model, and the client owns it.
           </p>
+          <p>
+            On top of it we automate processes and switch on ready-made applications for proposals, technical questions, orders, quality and service. The same team builds custom software, leads digital transformation and handles search and AI visibility. We build in-house where we can, so fewer outside tools touch client data.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+          <figure>
+            <ProcessToday />
+          </figure>
+          <figure>
+            <ProcessWithSoftware />
+          </figure>
+        </div>
+      </Block>
 
-          <div className="space-y-4">
-            {faqs.map((f, i) => (
-              <details key={i} className="group bg-ivory border border-light-grey rounded-[8px] p-6 open:shadow-card transition-all">
-                <summary className="font-display font-bold text-[18px] text-ink cursor-pointer list-none flex items-center justify-between">
-                  <span>{f.question}</span>
-                  <span className="text-mid-grey text-[20px] transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <p className="text-body text-mid-grey leading-relaxed mt-4 pt-4 border-t border-light-grey text-pretty">
-                  {f.answer}
-                </p>
-              </details>
+      {founderNote.length > 0 && (
+        <Block title="Who runs TBC" tone="ivory">
+          <div className="space-y-5 text-[17px] text-mid-grey leading-relaxed max-w-3xl">
+            {founderNote.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
             ))}
           </div>
-        </div>
-      </section>
+        </Block>
+      )}
 
-      {/* ── CTA BAND ── */}
-      <SectionInk className="text-center" aria-labelledby="about-cta-heading">
-        <div className="container-tbc">
-          <Reveal>
-            <h2 id="about-cta-heading" className="font-display font-bold text-[clamp(26px,3.5vw,40px)] text-white leading-[1.2] mb-6 text-balance">
-              Work with us.
-            </h2>
-            <p className="text-body text-white/70 max-w-lg mx-auto mb-10 text-pretty">
-              Tell us which process is costing you the most. The first
-              conversation is free and comes with no obligation.
-            </p>
-            <Link href="/book-consultation" className="btn-gold px-10 py-4.5 text-[16px]">
-              Book a consultation
-            </Link>
-          </Reveal>
-        </div>
-      </SectionInk>
+      <Block
+        title="Consulting that ends in working software"
+        intro="A consultancy tells you what to fix. A software house builds what you specify. We do both, and then we stay to run and maintain it."
+        aside={<BothHalves />}
+      >
+        <Items items={values.map((v) => ({ title: v.title, text: v.description }))} />
+      </Block>
+
+      <Block title="Company details" tone="ivory">
+        <dl className="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-x-8 gap-y-4 text-[16px] max-w-3xl">
+          {companyFacts.map((fact) => (
+            <div key={fact.label} className="contents">
+              <dt className="font-display font-semibold text-ink">{fact.label}</dt>
+              <dd className="text-mid-grey">
+                {fact.href ? (
+                  <a
+                    href={fact.href}
+                    className="text-royal underline underline-offset-2"
+                    {...(fact.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    {fact.value}
+                  </a>
+                ) : (
+                  fact.value
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Block>
+
+      <Faqs faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
+
+      <CtaBand
+        title="Tell us which process costs you the most"
+        text="The first conversation is free, and you're under no obligation."
+        cta={{ href: "/book-consultation", label: "Book a first call" }}
+      />
     </>
   );
 }

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import AdminLogout from "./AdminLogout";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
+  await requireAdmin("/admin/login");
   const queries = await prisma.contactQuery.findMany({
     orderBy: { createdAt: "desc" },
   });

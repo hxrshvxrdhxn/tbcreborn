@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { contactRateLimiter } from "@/lib/rate-limit";
-import { getClientIp } from "@/lib/security";
+import { contactRateLimiter, globalFormLimiter, GLOBAL_KEY } from "@/lib/rate-limit";
+import { allowedOrigin, cleanStrings } from "@/lib/formGuard";
+import { getClientIp, cleanLine } from "@/lib/security";
 import { sendNotificationEmail } from "@/lib/mailer";
 
 function esc(str: string): string {
@@ -33,19 +34,6 @@ const schema = z.object({
   referrerPath: z.string().trim().max(500).nullable().optional(),
 });
 
-function allowedOrigin(value: string): boolean {
-  try {
-    const host = new URL(value).hostname;
-    return (
-      host === "turbobytesconsulting.com" ||
-      host === "www.turbobytesconsulting.com" ||
-      host === "localhost" ||
-      (host.startsWith("tbcreborn") && host.endsWith("-hxrshvxrdhxns-projects.vercel.app"))
-    );
-  } catch {
-    return false;
-  }
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -57,7 +45,7 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const data = schema.parse(body);
+    const data = cleanStrings(schema.parse(body));
 
     // Honeypot check: If bot filled 'website', drop silently with 200 OK
     if (data.website) {
@@ -70,6 +58,13 @@ export async function POST(req: NextRequest) {
     if (contactRateLimiter.isRateLimited(`contact_${ip}`)) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
+        { status: 429 }
+      );
+    }
+    // Site-wide ceiling, so rotating addresses cannot flood the inbox or database
+    if (globalFormLimiter.isRateLimited(GLOBAL_KEY)) {
+      return NextResponse.json(
+        { error: "We're getting a lot of requests right now. Please try again in a little while." },
         { status: 429 }
       );
     }
@@ -124,13 +119,24 @@ export async function POST(req: NextRequest) {
     // ── Shared Mail Helper with 100 emails/day cap ──────────────────────────
     const isVisibilityCheck = data.service.toLowerCase().includes("visibility");
     const emailType = isVisibilityCheck ? "visibility_check" : "contact";
-    const subjectCompany = data.company ? ` — ${esc(data.company)}` : "";
+    const subjectCompany = data.company ? ` (${cleanLine(data.company, 80)})` : "";
 
     await sendNotificationEmail({
       type: emailType,
       subject: isVisibilityCheck
-        ? `Free AI Visibility Check: ${esc(data.company || data.name)}`
-        : `New enquiry from ${esc(data.name)}${subjectCompany}`,
+        ? `Free AI Visibility Check: ${cleanLine(data.company || data.name, 120)}`
+        : `New enquiry from ${cleanLine(data.name, 80)}${subjectCompany}`,
+      text: [
+        `Name: ${data.name}`,
+        data.company ? `Company: ${data.company}` : null,
+        `Email: ${data.email}`,
+        data.phone ? `Phone: ${data.phone}` : null,
+        `Service: ${data.service}`,
+        data.foundVia ? `Found us via: ${data.foundVia}` : null,
+        data.budget ? `Budget: ${data.budget}` : null,
+        "",
+        data.message,
+      ].filter((line) => line !== null).join("\n"),
       html: `
         <h2>${isVisibilityCheck ? "New AI Visibility Check Request" : "New Contact Form Submission"}</h2>
         <p><strong>Name:</strong> ${esc(data.name)}</p>

@@ -77,7 +77,7 @@ export default async function SolutionsIndexPage() {
       />
 
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -94,7 +94,6 @@ export default async function SolutionsIndexPage() {
       {/* ── HERO ── */}
       <section className="bg-forest py-16">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-white text-[clamp(28px,4vw,44px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-4">
             Software Solutions by Industry
           </h1>
@@ -130,7 +129,7 @@ export default async function SolutionsIndexPage() {
                         href={`/solutions/${group.industrySlug}`}
                         className="font-sans text-[14px] text-royal hover:underline font-medium"
                       >
-                        All {industry} solutions →
+                        All {industry} solutions
                       </Link>
                     </div>
                     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -147,7 +146,7 @@ export default async function SolutionsIndexPage() {
                             {entry.summary}
                           </p>
                           <span className="font-sans text-[13px] text-royal font-medium flex items-center gap-1 group-hover:underline">
-                            Explore solution →
+                            Explore solution
                           </span>
                         </Link>
                       ))}

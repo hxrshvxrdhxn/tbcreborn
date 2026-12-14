@@ -39,7 +39,7 @@ export default function ProcessCostCalculatorPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <section className="bg-ivory border-b border-light-grey">
+      <section className="bg-ivory">
         <div className="container-tbc py-s6 md:py-s7">
           <h1 className="font-display font-bold text-[clamp(30px,4.2vw,48px)] text-ink leading-[1.1] tracking-[-0.5px] max-w-3xl mb-4 text-balance">
             What does your slowest process cost you each year?

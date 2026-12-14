@@ -15,7 +15,7 @@ export const toolPages: ProductPage[] = [
     description:
       "Ask a product question in plain words and get the answer from your own catalogues, datasheets and manuals, with the page it came from.",
     eyebrow: "For companies with a large technical product range",
-    headline: "Every answer, with the page it came from.",
+    headline: "Every answer, with the page it came from",
     lead:
       "Vantage reads your catalogues, datasheets, manuals, certificates and application notes. Your sales engineers, support team and new hires ask in plain words and get a short answer that quotes the exact page. If your documents do not cover it, Vantage says so and passes the question to an expert, instead of guessing.",
     steps: [
@@ -59,7 +59,7 @@ export const toolPages: ProductPage[] = [
     description:
       "Every customer order from PO to dispatch on one board, with stage owners, delays flagged early and a customer update in one tap.",
     eyebrow: "For manufacturers who make to order",
-    headline: "Know where every order is, before the customer asks.",
+    headline: "Know where every order is, before the customer asks",
     lead:
       "Cadence puts every customer order on one board, from the purchase order to the truck leaving the gate. Each stage has an owner and a date. When material is late or a lot is on QC hold, the order turns amber days before the promised date, not on it. Your team answers \"where is my order\" in seconds, and the MD sees what is late and who holds it.",
     steps: [
@@ -147,7 +147,7 @@ export const toolPages: ProductPage[] = [
     description:
       "One record for every machine you have sold, with AMC dates, service history and spares. Engineers arrive prepared and renewals are never missed.",
     eyebrow: "For equipment and machinery makers",
-    headline: "Look after every machine you have sold.",
+    headline: "Look after every machine you have sold",
     lead:
       "Steward keeps one record for each machine in the field: where it is, its warranty and AMC dates, every visit and every part replaced. Complaints become tickets with a response clock. Preventive visits are scheduled from the contract. Renewals show up months ahead with a quote ready. Your engineers open the machine's history on their phone before they arrive, and service becomes steady revenue rather than a cost of answering calls.",
     steps: [
@@ -191,7 +191,7 @@ export const toolPages: ProductPage[] = [
     description:
       "Deliverables, client comments, timesheets and fee against hours for consultancies and design firms, with progress reports drafted from the data.",
     eyebrow: "For engineering consultancies and design firms",
-    headline: "Know which projects are slipping, and which are losing money.",
+    headline: "Know which projects are slipping, and which are losing money",
     lead:
       "Compass runs a consultancy's projects in one place: the deliverables register, client comments, weekly timesheets, and fee earned against hours spent. The weekly or monthly progress report is drafted from what actually happened that period, and the project manager finishes it in minutes. Partners see every project's health and margin on one screen, before the invoice goes out.",
     steps: [
@@ -235,7 +235,7 @@ export const toolPages: ProductPage[] = [
     description:
       "Dealers order from their phone with their prices and schemes applied, see their dues and track every dispatch, without calling your office.",
     eyebrow: "For brands that sell through dealers and distributors",
-    headline: "Let your dealers order without calling the office.",
+    headline: "Let your dealers order without calling the office",
     lead:
       "Relay gives your dealers and distributors their own ordering app. They see your catalogue with their price list, the schemes running this month, what is in stock and what they owe. Schemes and credit limits are applied as they order, so nothing gets held later by surprise. Every order is tracked to delivery, and your sales team sees which dealers are going quiet.",
     steps: [

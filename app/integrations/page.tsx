@@ -74,7 +74,7 @@ export default async function IntegrationsIndexPage() {
       />
 
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -91,7 +91,6 @@ export default async function IntegrationsIndexPage() {
       {/* ── HERO ── */}
       <section className="bg-forest py-16">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-white text-[clamp(28px,4vw,44px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-4">
             Business Software Integrations Guide
           </h1>
@@ -105,7 +104,7 @@ export default async function IntegrationsIndexPage() {
       <section className="bg-ivory py-16 min-h-[400px]">
         <div className="container-tbc">
           {sortedTools.length === 0 ? (
-            <div className="rounded-lg border border-light-grey bg-white p-8 text-center max-w-xl mx-auto">
+            <div className="rounded-lg text-center max-w-xl mx-auto">
               <p className="font-sans text-[16px] text-ink/80 mb-4">
                 Detailed guides on connecting business tools and ERPs are published weekly.
               </p>
@@ -121,12 +120,12 @@ export default async function IntegrationsIndexPage() {
                     <span className="font-display text-2xl font-bold text-ink">{tool} Integrations</span>
                     <hr className="flex-1 border-light-grey" />
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
                     {grouped[tool].map((entry) => (
                       <Link
                         key={entry.slug}
                         href={`/integrations/${entry.slug}`}
-                        className="block p-5 rounded-lg border border-light-grey bg-white hover:border-royal hover:shadow-sm transition-all group"
+                        className="block group"
                       >
                         <h2 className="font-display font-semibold text-[17px] text-ink group-hover:text-royal transition-colors mb-2">
                           {entry.title}
@@ -135,7 +134,7 @@ export default async function IntegrationsIndexPage() {
                           {entry.summary}
                         </p>
                         <span className="mt-3 inline-block font-sans text-xs font-semibold text-royal group-hover:underline">
-                          View integration details →
+                          View integration details
                         </span>
                       </Link>
                     ))}

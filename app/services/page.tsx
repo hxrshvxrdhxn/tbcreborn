@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
-import SectionInk from "@/components/SectionInk";
 import CallProcess from "@/components/CallProcess";
-import MethodFlowDiagram from "@/components/MethodFlowDiagram";
-import BeforeAfterComparison from "@/components/BeforeAfterComparison";
 
 export const metadata: Metadata = {
   title: { absolute: "Services: Company Brain, Process Automation and Software | Turbo Bytes Consulting" },
@@ -28,84 +24,84 @@ export const metadata: Metadata = {
 
 const servicePillars = [
   {
-    number: "01",
+    id: "company-brain",
     heading: "Company brain and applications",
-    lead: "Our main offer. We train your company its own private language model on your documents, emails, orders and know-how, run it on infrastructure you control, and build agents that do real work for every team.",
+    lead: "Our main work. We train a private language model on your documents, emails, orders and know-how, run it on infrastructure you control, and build the applications each team uses on top of it.",
     items: [
-      { title: "Company brain", href: "/services/custom-llm", blurb: "A private AI model trained on your company data, deployed on your premises and owned by you." },
-      { title: "AI agents and applications", href: "/services/ai-applications", blurb: "Agents that draft, check, follow up and report, built on your own model and supervised by your team." },
-      { title: "AI readiness assessment", href: "/services/ai-readiness-assessment", blurb: "Find where your data is ready and where a private model will pay off first." },
-      { title: "AI capability building", href: "/services/ai-training", blurb: "Teach your teams to use and improve their own model in daily work." },
+      { title: "Company brain", href: "/services/custom-llm", blurb: "a private AI model trained on your data, deployed on your premises and owned by you" },
+      { title: "AI agents and applications", href: "/services/ai-applications", blurb: "software that drafts, checks, follows up and reports, with your team approving the output" },
+      { title: "AI readiness assessment", href: "/services/ai-readiness-assessment", blurb: "where your data is ready, and where a private model will pay off first" },
+      { title: "AI training for teams", href: "/services/ai-training", blurb: "teaching your people to use and improve their own model in daily work" },
     ],
   },
   {
-    number: "02",
-    heading: "Technology consulting and process automation",
-    lead: "We work with every team, from the MD to the interns, understand the challenges each faces, and eliminate operational bottlenecks through disciplined automation.",
+    id: "consulting",
+    heading: "Consulting and process automation",
+    lead: "We talk to every team, from the MD to the interns, find where work gets stuck, and automate the steps that should not need a person.",
     items: [
-      { title: "Business process automation", href: "/services/business-automation", blurb: "Automate manual entry, approvals, and handoffs between teams and systems." },
-      { title: "Technology strategy & advisory", href: "/services/technology-consulting", blurb: "Independent roadmaps, build-or-buy decisions, and systems evaluation." },
-      { title: "Technology and systems audit", href: "/services/technology-audit", blurb: "Code quality, data flows, security access, and cloud cost optimisation." },
-      { title: "Business diagnostic", href: "/services/business-diagnostic", blurb: "Structured operational reviews that uncover decision bottlenecks." },
+      { title: "Business process automation", href: "/services/business-automation", blurb: "manual entry, approvals and hand-offs between teams and systems" },
+      { title: "Technology strategy and advice", href: "/services/technology-consulting", blurb: "roadmaps, build-or-buy decisions and choosing between systems" },
+      { title: "Technology and systems audit", href: "/services/technology-audit", blurb: "code quality, data flows, access and cloud costs" },
+      { title: "Business diagnostic", href: "/services/business-diagnostic", blurb: "an operational review that shows where decisions slow down" },
     ],
   },
   {
-    number: "03",
+    id: "software",
     heading: "Custom software",
-    lead: "We build software, automated processes, and models in-house around how your business works — reducing outside dependencies so your data stays with you.",
+    lead: "Web platforms, mobile tools and integrations, built by our own team around how your business works, so your data stays with you.",
     items: [
-      { title: "Custom software development", href: "/services/custom-software-development", blurb: "Dedicated internal web platforms, mobile dispatch tools, and tailored systems." },
+      { title: "Custom software development", href: "/services/custom-software-development", blurb: "internal platforms, dispatch apps and integrations with Tally or your ERP" },
     ],
   },
   {
-    number: "04",
-    heading: "AEO, SEO and GEO readiness",
-    lead: "Ensure your company is found, cited, and recommended across classical search engines, voice assistants, and generative AI models.",
+    id: "search",
+    heading: "Search and AI visibility",
+    lead: "Making sure your company is found and named in Google results and in the answers ChatGPT, Gemini and Perplexity give.",
     items: [
-      { title: "AEO, SEO & GEO readiness", href: "/services/aeo-seo-geo", blurb: "Being named and cited by Google, ChatGPT, Gemini, Perplexity and Copilot." },
-      { title: "Search Engine Optimisation (SEO)", href: "/services/seo", blurb: "Technical crawl health, entity structure, and authoritative search rankings." },
-      { title: "Answer Engine Optimisation (AEO)", href: "/services/answer-engine-optimisation", blurb: "Answer-first architecture for featured snippets and voice search." },
-      { title: "Generative Engine Optimisation (GEO)", href: "/services/generative-engine-optimisation", blurb: "Entity citations and knowledge base trust so LLMs recommend your firm." },
-      { title: "Free AI visibility check", href: "/free-ai-visibility-check", blurb: "Audit your company's visibility across major AI assistants." },
+      { title: "AEO, SEO and GEO", href: "/services/aeo-seo-geo", blurb: "the combined service, covering search engines and AI assistants" },
+      { title: "Search engine optimisation", href: "/services/seo", blurb: "crawl health, site structure and rankings" },
+      { title: "Answer engine optimisation", href: "/services/answer-engine-optimisation", blurb: "pages written to be quoted in featured snippets and voice answers" },
+      { title: "Generative engine optimisation", href: "/services/generative-engine-optimisation", blurb: "being cited when people ask AI assistants about your field" },
+      { title: "Free AI visibility check", href: "/free-ai-visibility-check", blurb: "what the main AI assistants say about your company today" },
     ],
   },
   {
-    number: "05",
+    id: "transformation",
     heading: "Digital transformation",
-    lead: "End-to-end transformation from diagnostic to running systems and trained teams. Five disciplined phases with clear deliverables.",
+    lead: "A full programme, from the first diagnosis to systems in daily use and teams trained to run them.",
     items: [
-      { title: "Full digital transformation programme", href: "/digital-transformation", blurb: "Diagnose, Design, Build, Run, and Hand over with ongoing SLA maintenance." },
+      { title: "Digital transformation programme", href: "/digital-transformation", blurb: "diagnose, design, build, run and hand over, with support afterwards" },
     ],
   },
   {
-    number: "06",
-    heading: "Software products",
-    lead: "Products are proof that we ship. Alongside advisory, we build and run dedicated software platforms for commercial operations.",
+    id: "products",
+    heading: "Our own software products",
+    lead: "Products we build and run ourselves, mostly for engineering, manufacturing and solar businesses.",
     items: [
-      { title: "Distil", href: "/products/distil", blurb: "Complex proposal engine assembling verified quotes for engineering firms." },
-      { title: "Sunscout", href: "/products/sunscout", blurb: "Commercial and industrial rooftop solar prospecting and sizing." },
-      { title: "Meridian", href: "/products/meridian", blurb: "All-in-one operating platform with private company brain." },
-      { title: "All software products", href: "/products", blurb: "Explore the full product suite: Cadence, Assay, Steward, Compass, Relay, Rapport." },
+      { title: "Distil", href: "/products/distil", blurb: "turns a client enquiry into a full proposal from your approved sections and rates" },
+      { title: "Sunscout", href: "/products/sunscout", blurb: "finds and sizes commercial rooftop solar prospects" },
+      { title: "Meridian", href: "/products/meridian", blurb: "orders, quality and service on one platform with a private company brain" },
+      { title: "All products", href: "/products", blurb: "including Cadence, Assay, Steward, Compass, Relay and Rapport" },
     ],
   },
 ];
 
 const faqs = [
   {
-    q: "How does Turbo Bytes Consulting engage with new clients?",
-    a: "We start with a structured discovery process across your organisation. We work with every team, from the MD to the interns, understand the challenges each faces to map the bottlenecks before proposing an implementation roadmap.",
+    q: "How does Turbo Bytes Consulting start with a new client?",
+    a: "With a scoping call, then a short discovery across your organisation. We speak to every team, from the MD to the interns, find where the work gets stuck, and only then propose what to build and in what order.",
   },
   {
-    q: "Can we engage you for custom software without a full transformation programme?",
-    a: "Yes. Many clients engage us to build one high-impact operational system, such as a quotation engine, dispatch board, or custom integration. We scope each project in fixed phases.",
+    q: "Can we hire you for one piece of software without a full transformation programme?",
+    a: "Yes. Many clients start with one system, such as a quotation engine, a dispatch board or an integration. We scope each project in fixed phases.",
   },
   {
-    q: "What makes your consulting approach different from traditional agencies?",
-    a: "We fix the process first, then we build the software. In pilot engagements we have taken work that needed a 40-person technology team and run it with 4 people plus machines. We do not deliver slide decks and leave; we build, deploy, and maintain the software ourselves.",
+    q: "How is this different from a consulting firm or an agency?",
+    a: "We fix the process first and then build the software ourselves. We don't hand over a slide deck and leave: we build it, deploy it and keep it running.",
   },
   {
-    q: "Do you guarantee search engine rankings or AI mentions?",
-    a: "No. Search algorithms and generative AI models evolve continuously. We guarantee rigorous technical execution, entity trust architecture, and answer-first content, tracking progress through transparent metrics rather than false ranking guarantees.",
+    q: "Do you guarantee search rankings or mentions in AI answers?",
+    a: "No. Search engines and AI models change all the time, and nobody can promise a ranking. We do the technical work and the content properly and report progress against measures we agree with you.",
   },
 ];
 
@@ -141,163 +137,75 @@ const schema = {
 export default function ServicesPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
       {/* ── PAGE HERO ── */}
-      <section className="relative bg-forest overflow-hidden min-h-[380px] flex items-center border-b border-light-grey">
+      <section className="relative bg-forest overflow-hidden min-h-[400px] flex items-center">
         <div className="container-tbc py-s6 relative z-10">
-          <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] tracking-[-0.5px] max-w-3xl mb-6 text-balance">
-            How we work with you.
+          <h1 className="font-display font-bold text-[clamp(34px,5vw,58px)] text-white leading-[1.06] tracking-[-0.025em] max-w-3xl mb-6 text-balance">
+            What we do for you
           </h1>
-          <p className="text-body text-white/75 leading-relaxed max-w-2xl text-pretty">
-            Our principal offer is the company brain: a private AI model trained on your company&apos;s data, deployed on your premises and used for decisions, forecasting, reporting and process automation.
-            Around it, the same team handles process automation, custom software, search and AI visibility (AEO/SEO/GEO),
-            digital transformation and our own software products.
+          <p className="text-[19px] text-white/80 leading-relaxed max-w-2xl text-pretty">
+            Most of our work is the company brain: a private AI model trained on your company&apos;s data, running on your premises and used for decisions, forecasts, reports and automated processes. The same team also builds custom software, automates processes and handles search and AI visibility.
           </p>
         </div>
       </section>
 
-      {/* ── METHOD FLOW DIAGRAM AT TOP ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
-        <div className="container-tbc">
-          <MethodFlowDiagram
-            title="Our method"
-            subtitle="Four stages that connect diagnosis directly to systems in production."
-          />
-        </div>
-      </section>
-
-      {/* ── BEFORE / AFTER CONTRAST ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
-        <div className="container-tbc">
-          <BeforeAfterComparison
-            title="The operating model we replace"
-            subtitle="Why growing companies move away from fragmented spreadsheets and advice that stops at a slide deck."
-            beforeTitle="Without a company brain"
-            beforeItems={[
-              "Critical order, dispatch and quotation data sits in spreadsheets and messaging groups.",
-              "Off-the-shelf software adds per-seat costs and forces compromises on how you work.",
-              "Consultants recommend change but leave the software and integrations to someone else.",
-            ]}
-            afterTitle="With TBC"
-            afterItems={[
-              "One private model and one set of systems built around your business logic.",
-              "In-house engineering with minimal external dependencies, so your data stays with you.",
-              "Advice, delivery and ongoing operation from the same senior team.",
-            ]}
-          />
-        </div>
-      </section>
-
-      {/* ── 5 OFFER PILLARS (Clean Cards + Folded Detail) ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
-        <div className="container-tbc">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="font-display font-semibold text-[clamp(26px,3vw,36px)] text-ink mb-3">
-              Six practice areas.
-            </h2>
-            <p className="text-[16px] text-mid-grey">
-              Engage us for a single priority process or for a complete transformation.
-            </p>
-          </div>
-
-          <div className="space-y-6">
+      {/* ── PRACTICE AREAS ── */}
+      <section className="bg-white py-s7">
+        <div className="container-tbc max-w-5xl">
+          <div className="space-y-20">
             {servicePillars.map((p) => (
-              <div
-                key={p.heading}
-                className="bg-ivory border border-light-grey rounded-[8px] p-6 lg:p-8 transition-colors hover:border-[#167A4E]/40"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start">
-                  <div>
-                    <span className="font-mono font-bold text-[#167A4E] text-[15px] block mb-1">{p.number}</span>
-                    <h3 className="font-display font-semibold text-[22px] text-ink leading-snug mb-2">{p.heading}</h3>
-                    <p className="text-[14px] text-mid-grey leading-relaxed">{p.lead}</p>
-                  </div>
-
-                  <div>
-                    {/* Primary visible service items (first 2) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-                      {p.items.slice(0, 2).map((it) => (
-                        <Link prefetch={false}
-                          key={it.href}
-                          href={it.href}
-                          className="group block bg-white p-4 rounded border border-light-grey hover:border-[#167A4E] transition-colors"
-                        >
-                          <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] flex items-center justify-between">
-                            <span>{it.title}</span>
-                            <span className="text-[#167A4E] transition-transform group-hover:translate-x-0.5">→</span>
-                          </span>
-                          <span className="block text-[13px] text-mid-grey leading-snug mt-1">{it.blurb}</span>
-                        </Link>
-                      ))}
-                    </div>
-
-                    {/* Folded accordion for remaining sub-services */}
-                    {p.items.length > 2 && (
-                      <details className="group [&_summary::-webkit-details-marker]:hidden">
-                        <summary className="cursor-pointer text-[14px] font-semibold text-[#167A4E] hover:underline flex items-center gap-1.5 py-1 select-none">
-                          <span>All {p.items.length} services in {p.heading.charAt(0).toLowerCase() + p.heading.slice(1)}</span>
-                          <span className="group-open:rotate-180 transition-transform">↓</span>
-                        </summary>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-light-grey/80">
-                          {p.items.slice(2).map((it) => (
-                            <Link prefetch={false}
-                              key={it.href}
-                              href={it.href}
-                              className="group block bg-white p-4 rounded border border-light-grey hover:border-[#167A4E] transition-colors"
-                            >
-                              <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] flex items-center justify-between">
-                                <span>{it.title}</span>
-                                <span className="text-[#167A4E] transition-transform group-hover:translate-x-0.5">→</span>
-                              </span>
-                              <span className="block text-[13px] text-mid-grey leading-snug mt-1">{it.blurb}</span>
-                            </Link>
-                          ))}
-                        </div>
-                      </details>
-                    )}
-                  </div>
+              <div key={p.id} id={p.id} className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 lg:gap-16 scroll-mt-28">
+                <div>
+                  <h2 className="font-display font-semibold text-[clamp(24px,2.4vw,30px)] text-ink leading-snug mb-3 text-balance">{p.heading}</h2>
+                  <p className="text-[16px] text-mid-grey leading-relaxed text-pretty">{p.lead}</p>
                 </div>
+                <ul className="space-y-4 lg:pt-1">
+                  {p.items.map((it) => (
+                    <li key={it.href} className="text-[16px] text-mid-grey leading-relaxed">
+                      <Link prefetch={false} href={it.href} className="font-display font-semibold text-royal underline-offset-4 hover:underline">
+                        {it.title}
+                      </Link>
+                      {": "}
+                      {it.blurb}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── INTEGRATED CAPABILITY BAND (Dark Section) ── */}
-      <SectionInk>
-        <div className="container-tbc text-center">
-          <Reveal>
-            <h2 className="font-display font-bold text-[clamp(26px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-              Advice and delivery from the same people.
-            </h2>
-            <p className="text-body text-white/70 max-w-2xl mx-auto text-pretty">
-              We do not hand over a strategy deck and leave. We build in-house wherever we can to reduce outside dependencies: fewer third-party tools, no recurring per-seat fees, and your proprietary data stays strictly with you.
-            </p>
-          </Reveal>
-        </div>
-      </SectionInk>
-
-      {/* ── FAQS (Preserved Accordions & Schema) ── */}
-      <section className="bg-white py-s7 border-b border-light-grey" aria-labelledby="faq-heading">
+      {/* ── ONE TEAM ── */}
+      <section className="bg-forest py-s7">
         <div className="container-tbc max-w-3xl">
-          <div className="text-center mb-10">
-            <h2 id="faq-heading" className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-4">
-              Frequently Asked Questions
-            </h2>
-          </div>
-          <div className="space-y-4">
+          <h2 className="font-display font-bold text-[clamp(26px,3vw,38px)] text-white leading-[1.15] mb-4 text-balance">
+            The people who advise you are the people who build it
+          </h2>
+          <p className="text-[17px] text-white/80 leading-relaxed text-pretty">
+            We don&apos;t hand over a strategy deck and leave. We build in-house wherever we can, which means fewer third-party tools, no per-seat fees, and your data staying with you.
+          </p>
+        </div>
+      </section>
+
+      {/* ── FAQS ── */}
+      <section className="bg-white py-s7" aria-labelledby="faq-heading">
+        <div className="container-tbc max-w-3xl">
+          <h2 id="faq-heading" className="font-display font-bold text-[clamp(26px,3vw,34px)] text-ink leading-[1.2] mb-8">
+            Common questions
+          </h2>
+          <div>
             {faqs.map((f) => (
-              <details key={f.q} className="group border border-light-grey rounded-[8px] bg-ivory/50 [&_summary::-webkit-details-marker]:hidden">
-                <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] hover:bg-ivory select-none rounded transition-colors">
+              <details key={f.q} className="group py-5 border-b border-light-grey last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-ink text-[17px] select-none">
                   <span>{f.q}</span>
-                  <span className="text-royal group-open:rotate-180 transition-transform duration-300">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
-                  </span>
+                  <span className="text-mid-grey text-[20px] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
-                <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">
+                <p className="mt-3 font-sans text-[15px] text-mid-grey leading-relaxed">
                   {f.a}
-                </div>
+                </p>
               </details>
             ))}
           </div>
@@ -309,20 +217,15 @@ export default function ServicesPage() {
       {/* ── CTA BAND ── */}
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
-          <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-            Not sure where to begin? Start with a consultation.
+          <h2 className="font-display font-bold text-[clamp(28px,3.6vw,44px)] text-white leading-[1.12] mb-4 text-balance">
+            Not sure where to start? Talk it through with us
           </h2>
-          <p className="text-body text-white/80 mb-10 text-pretty max-w-2xl mx-auto">
-            Book a 30-minute consultation. We will respond within one business day.
+          <p className="text-[17px] text-white/80 mb-10 text-pretty max-w-2xl mx-auto">
+            A 30-minute call, under NDA if you need one. We reply within one business day.
           </p>
-          <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[48px] px-8 text-[16px]">
+          <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[56px] px-10 text-[17px]">
             Book a consultation
           </Link>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-[14px] text-white/80 mt-6">
-            <span className="inline-flex items-center gap-1.5"><svg className="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>30-minute scoping call</span>
-            <span className="inline-flex items-center gap-1.5"><svg className="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>Confidential & NDA-backed</span>
-            <span className="inline-flex items-center gap-1.5"><svg className="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>Response within 1 business day</span>
-          </div>
         </div>
       </section>
     </>

@@ -88,7 +88,7 @@ export default function AiVisibilityForm() {
           </svg>
         </div>
         <h3 className="font-display font-bold text-[24px] text-ink mb-2">
-          Visibility check request received.
+          Visibility check request received
         </h3>
         <p className="text-body text-mid-grey leading-relaxed max-w-md mx-auto mb-6">
           Our team will analyze your company presence across ChatGPT, Gemini, and Perplexity for your specified queries and send your diagnostic report within one business day.

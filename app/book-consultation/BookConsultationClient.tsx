@@ -32,9 +32,8 @@ export default function BookConsultationClient() {
       {/* ── HERO ── */}
       <section className="bg-forest py-20">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-white text-[clamp(32px,4.5vw,48px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-5">
-            Book a readiness call.
+            Book a readiness call
           </h1>
           <p className="font-sans text-[17px] text-white/70 leading-relaxed max-w-2xl">
             A focused 30-minute conversation about a company brain for your business, the processes it could automate, or any other technology plans. We respond within one business day.
@@ -76,11 +75,10 @@ export default function BookConsultationClient() {
 
             {/* Right: Calendly embed (on mobile: order-1, on desktop: order-2) */}
             <div className="order-1 lg:order-2">
-              <hr className="gold-rule mb-6" />
               <h2 className="font-display font-bold text-[26px] text-ink leading-[1.25] mb-6">
-                Pick a time that works for you.
+                Pick a time that works for you
               </h2>
-              <div className="bg-white rounded-[8px] border border-light-grey shadow-card overflow-hidden w-full">
+              <div className="overflow-hidden w-full">
                 <div
                   className="calendly-inline-widget w-full"
                   data-url={CALENDLY_URL}

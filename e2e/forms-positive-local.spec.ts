@@ -14,7 +14,7 @@ test.describe('Forms - Positive Testing (Local Dev Only)', () => {
     await submitBtn.click();
 
     // Verify success banner appears
-    await expect(page.locator('text=Message sent.')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('text=Message sent')).toBeVisible({ timeout: 15000 });
     await expect(page.locator('text=Thank you. We will be in touch within one business day.')).toBeVisible();
   });
 
@@ -33,6 +33,6 @@ test.describe('Forms - Positive Testing (Local Dev Only)', () => {
     await submitBtn.click();
 
     // Verify success state appears
-    await expect(page.locator('text=Visibility check request received.')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('text=Visibility check request received')).toBeVisible({ timeout: 15000 });
   });
 });

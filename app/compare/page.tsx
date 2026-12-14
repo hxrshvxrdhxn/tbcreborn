@@ -74,7 +74,7 @@ export default async function CompareIndexPage() {
       />
 
       {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
+      <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
           <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
             <li>
@@ -91,7 +91,6 @@ export default async function CompareIndexPage() {
       {/* ── HERO ── */}
       <section className="bg-forest py-16">
         <div className="container-tbc">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-white text-[clamp(28px,4vw,44px)] leading-[1.15] tracking-[-0.5px] max-w-3xl mb-4">
             Software Comparisons for Indian Businesses
           </h1>
@@ -116,16 +115,16 @@ export default async function CompareIndexPage() {
                 <div key={category} className="border-b border-light-grey pb-10 last:border-b-0 last:pb-0">
                   <h2 className="font-display font-bold text-[22px] text-ink mb-6 flex items-center gap-3">
                     <span>{category}</span>
-                    <span className="text-xs font-sans font-normal text-mid-grey px-2.5 py-0.5 rounded-full bg-light-grey/40">
+                    <span className="text-[13px] font-sans font-normal text-mid-grey">
                       {grouped[category].length} {grouped[category].length === 1 ? "comparison" : "comparisons"}
                     </span>
                   </h2>
-                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                     {grouped[category].map((entry) => (
                       <Link
                         key={entry.slug}
                         href={`/compare/${entry.slug}`}
-                        className="block p-6 rounded-lg border border-light-grey bg-white hover:border-royal hover:shadow-md transition-all group"
+                        className="block group"
                       >
                         <h3 className="font-display font-semibold text-[18px] text-ink group-hover:text-royal transition-colors mb-2">
                           {entry.title}
@@ -134,7 +133,7 @@ export default async function CompareIndexPage() {
                           {entry.summary}
                         </p>
                         <span className="font-sans text-[13px] text-royal font-medium flex items-center gap-1 group-hover:underline">
-                          Read comparison &amp; verdict →
+                          Read comparison &amp; verdict
                         </span>
                       </Link>
                     ))}

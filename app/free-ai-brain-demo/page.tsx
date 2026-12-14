@@ -42,9 +42,8 @@ export default function FreeAiBrainDemoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="bg-forest pt-s7 pb-s6">
         <div className="container-tbc max-w-3xl">
-          <hr className="gold-rule mb-6" />
           <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-white leading-[1.1] mb-6 text-balance">
-            See your company&apos;s own AI brain working, free.
+            See your company&apos;s own AI brain working, free
           </h1>
           <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed text-pretty">
             Tell us the questions your team asks every week. We build a working version on sample data shaped like your business
@@ -53,13 +52,13 @@ export default function FreeAiBrainDemoPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey">
+      <section className="bg-ivory py-s6 md:py-s7">
         <div className="container-tbc grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
-            <h2 className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink mb-6">How it works.</h2>
+            <h2 className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink mb-6">How it works</h2>
             <ol className="space-y-6">
               {steps.map(([t, d], i) => (
-                <li key={t} className="border-l-2 border-forest pl-4">
+                <li key={t} >
                   <p className="font-display font-bold text-royal text-[14px] mb-1">Step {i + 1}</p>
                   <h3 className="font-semibold text-ink text-[17px] mb-1">{t}</h3>
                   <p className="text-[15px] text-mid-grey leading-relaxed">{d}</p>
@@ -78,7 +77,7 @@ export default function FreeAiBrainDemoPage() {
 
       <section className="bg-white py-s6 md:py-s7">
         <div className="container-tbc max-w-3xl">
-          <h2 className="section-heading mb-8">Questions owners ask us.</h2>
+          <h2 className="section-heading mb-8">Questions owners ask us</h2>
           <div className="space-y-3">
             {faqs.map(([q, a]) => (
               <details key={q} className="group border border-light-grey rounded-[8px] bg-white">

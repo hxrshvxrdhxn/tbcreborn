@@ -5,14 +5,14 @@ export default function WhereBuyersLookDiagram() {
     <div className="w-full">
       <div className="text-center max-w-2xl mx-auto mb-8">
         <h3 className="font-display font-semibold text-[clamp(22px,2.6vw,30px)] text-ink mb-2">
-          Where commercial buyers look now.
+          Where commercial buyers look now
         </h3>
         <p className="text-[15px] text-mid-grey">
           Search has fragmented into three distinct channels. Winning enterprise buyers requires coverage across all three.
         </p>
       </div>
 
-      <div className="bg-ivory border border-light-grey rounded-[12px] p-6 sm:p-8 max-w-4xl mx-auto shadow-sm">
+      <div className="max-w-4xl mx-auto">
         {/* Top Trigger: Buyer Enquiry */}
         <div className="bg-white border border-[#167A4E]/30 rounded-[8px] p-4 text-center max-w-md mx-auto mb-6 shadow-xs">
           <span className="text-[12px] font-semibold text-[#167A4E] block mb-0.5">Commercial buyer query</span>
@@ -51,7 +51,7 @@ export default function WhereBuyersLookDiagram() {
         {/* 3 Channel Columns */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {/* Channel 1: SEO */}
-          <div className="bg-white border border-light-grey rounded-[8px] p-5 flex flex-col justify-between">
+          <div className="flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[11px] font-bold text-[#0C3D2A] bg-[#0C3D2A]/10 px-2 py-0.5 rounded">SEO</span>
@@ -70,7 +70,7 @@ export default function WhereBuyersLookDiagram() {
           </div>
 
           {/* Channel 2: AEO */}
-          <div className="bg-white border border-light-grey rounded-[8px] p-5 flex flex-col justify-between">
+          <div className="flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[11px] font-bold text-[#0C3D2A] bg-[#0C3D2A]/10 px-2 py-0.5 rounded">AEO</span>
@@ -89,7 +89,7 @@ export default function WhereBuyersLookDiagram() {
           </div>
 
           {/* Channel 3: GEO */}
-          <div className="bg-white border border-light-grey rounded-[8px] p-5 flex flex-col justify-between">
+          <div className="flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[11px] font-bold text-[#0C3D2A] bg-[#0C3D2A]/10 px-2 py-0.5 rounded">GEO</span>

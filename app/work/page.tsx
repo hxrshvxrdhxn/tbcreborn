@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Reveal from "@/components/Reveal";
-import SectionInk from "@/components/SectionInk";
+import { Breadcrumb, CtaBand, jsonLd } from "@/components/page/Sections";
 import { CaseArt, type CaseKind } from "@/components/Illustrations";
 
 export const metadata: Metadata = {
-  title: { absolute: "Our Work & Client Outcomes | Turbo Bytes Consulting" },
+  title: { absolute: "Our work | Turbo Bytes Consulting" },
   description:
-    "Selected client engagements and case studies. Client names are anonymised for confidentiality. Every operational outcome is measured and verifiable.",
+    "Client projects from Turbo Bytes Consulting: the problem, what we built or changed, and for whom. Client names are left out at their request.",
   alternates: {
     canonical: "/work",
   },
@@ -163,15 +161,6 @@ const caseStudies = [
   }
 ];
 
-// The first before-and-after outcome, split into label and "before → after" for the large figure.
-function headline(outcomes: string[]) {
-  const outcome = outcomes.find((o) => o.includes("→")) ?? outcomes[0];
-  const [label, ...rest] = outcome.split(":");
-  const value = rest.join(":").trim();
-  const [before, after] = value.split("→").map((s) => s.replace(/\s*\(.*?\)/g, "").trim());
-  return { label, before: after ? before : undefined, after: after ?? value.replace(/\s*\(.*?\)/g, "") };
-}
-
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -179,8 +168,8 @@ const schema = {
       "@type": "CollectionPage",
       "@id": "https://turbobytesconsulting.com/work#webpage",
       url: "https://turbobytesconsulting.com/work",
-      name: "Our Work & Client Outcomes | Turbo Bytes Consulting",
-      description: "Selected client engagements and case studies. Every operational outcome is measured and verifiable.",
+      name: "Our work | Turbo Bytes Consulting",
+      description: "Client projects from Turbo Bytes Consulting. Client names are left out at their request.",
       publisher: { "@id": "https://turbobytesconsulting.com/#organization" },
     },
     {
@@ -193,221 +182,87 @@ const schema = {
   ],
 };
 
+/*
+ * The figures in each case's `outcomes` have not been confirmed for publication.
+ * They stay out of the page until the founder checks each one with the client
+ * and sets `confirmed: true` on that case.
+ */
+const confirmedCases = new Set<string>([]);
+
 export default function WorkPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      {/* ── BREADCRUMB ── */}
-      <nav aria-label="Breadcrumb" className="bg-ivory border-b border-light-grey">
-        <div className="container-tbc py-3">
-          <ol className="flex items-center gap-2 font-sans text-[13px] text-mid-grey">
-            <li>
-              <Link href="/" className="hover:text-ink transition-colors duration-150">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true" className="text-light-grey select-none">
-              /
-            </li>
-            <li className="text-ink font-semibold">
-              Work
-            </li>
-          </ol>
-        </div>
-      </nav>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
 
-      {/* ── HERO ── */}
-      <section className="bg-ivory pt-s6 md:pt-s8 pb-s6">
-        <div className="container-tbc">
-          <Reveal>
-            <hr className="gold-rule mb-6" />
-            <h1 className="font-display font-bold text-[clamp(32px,4.5vw,52px)] text-ink leading-[1.1] tracking-[-0.5px] max-w-4xl mb-6">
-              Outcomes, documented.
-            </h1>
-            <p className="font-sans text-[18px] text-mid-grey leading-relaxed max-w-3xl">
-              Selected client engagements. Names are anonymised where confidentiality is preserved by mandate. Every outcome below is measured and verifiable on request.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "Our work" }]} />
 
-      {/* ── CASE INDEX ── */}
-      <section className="bg-ivory pb-s6 md:pb-s8" aria-label="All cases">
-        <div className="container-tbc">
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-            {caseStudies.map((study) => {
-              const h = headline(study.outcomes);
-              return (
-                <li key={study.number}>
-                  <a href={`#case-${study.number}`} className="group flex flex-col h-full rounded-[8px] overflow-hidden bg-white border border-light-grey hover:shadow-card transition-shadow">
-                    <div className="relative aspect-[16/10]">
-                      <CaseArt kind={study.art} />
-                    </div>
-                    <div className="p-5 flex flex-col gap-2 flex-1">
-                      <span className="text-[12px] font-semibold text-royal">Case {study.number}</span>
-                      <span className="font-display font-semibold text-[17px] text-ink leading-snug group-hover:text-royal transition-colors">{study.title}</span>
-                      <span className="mt-auto pt-2 text-[14px] text-mid-grey">{h.label}: <span className="font-semibold text-ink">{h.after}</span></span>
-                    </div>
-                  </a>
-                </li>
-              );
-            })}
+      <section className="bg-ivory">
+        <div className="container-tbc py-s6 md:py-s7">
+          <h1 className="font-display font-bold text-[clamp(34px,5vw,58px)] text-ink leading-[1.06] tracking-[-0.025em] max-w-4xl mb-6 text-balance">
+            Work we have done for clients
+          </h1>
+          <p className="text-[19px] text-mid-grey leading-relaxed max-w-2xl text-pretty">
+            Client names are left out because most of our clients ask us not to name them. We can put you in touch with a client when you are close to a decision.
+          </p>
+          <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3 max-w-4xl">
+            {caseStudies.map((study) => (
+              <li key={study.number}>
+                <a href={`#case-${study.number}`} className="text-[16px] text-royal underline-offset-4 hover:underline">
+                  {study.title}
+                </a>
+                <span className="text-[14px] text-mid-grey">, {study.subtitle.split(".")[0].toLowerCase()}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      {/* ── CASE STUDIES FEED ── */}
-      <section className="bg-white py-s6 md:py-s8">
-        <div className="container-tbc">
-          <div className="space-y-s8 max-w-6xl mx-auto">
-            {caseStudies.map((study) => (
-              <Reveal key={study.number}>
-                <article id={`case-${study.number}`} className="group relative border-t border-light-grey pt-12 lg:pt-16 scroll-mt-28">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-                    
-                    {/* Left Column: Number, Title, Metadata */}
-                    <div className="lg:col-span-4 flex flex-col">
-                      <div className="relative aspect-[16/10] rounded-[8px] overflow-hidden mb-8">
-                        <CaseArt kind={study.art} />
-                      </div>
-                      <div className="mb-6">
-                        <span className="font-display font-semibold text-[14px] text-gold mb-3 block">
-                          Case {study.number}
-                        </span>
-                        <h2 className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink leading-[1.2] mb-3">
-                          {study.title}
-                        </h2>
-                        <p className="font-sans text-[15px] font-medium text-ink/80 leading-relaxed border-l-2 border-gold pl-4 mt-4">
-                          {study.subtitle}
-                        </p>
-                      </div>
-
-                      <div className="mt-auto hidden lg:block">
-                        <hr className="gold-rule mb-4" />
-                        <ul className="space-y-2">
-                          {study.meta.map((m, idx) => (
-                            <li key={idx} className="font-sans text-[13px] text-mid-grey">
-                              {m}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Right Column: Context, Solution, Outcomes */}
-                    <div className="lg:col-span-8">
-                      {/* The Context */}
-                      <div className="mb-10">
-                        <h3 className="font-display font-semibold text-[14px] text-mid-grey mb-3">The context</h3>
-                        <div className="space-y-4">
-                          {study.context.map((para, idx) => (
-                            <p key={idx} className="font-sans text-[17px] text-ink leading-relaxed">
-                              {para}
-                            </p>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* The Work */}
-                      <div className="mb-10">
-                        <h3 className="font-display font-semibold text-[14px] text-mid-grey mb-3">The work</h3>
-                        <p className="font-sans text-[17px] text-ink leading-relaxed">
-                          {study.solution}
-                        </p>
-                      </div>
-
-                      {/* Headline figure */}
-                      {(() => {
-                        const h = headline(study.outcomes);
-                        return (
-                          <div className="mb-8 flex flex-wrap items-end gap-x-5 gap-y-2">
-                            {h.before && (
-                              <>
-                                <span className="font-display font-bold text-[clamp(28px,3.5vw,40px)] leading-none text-mid-grey/60">{h.before}</span>
-                                <span className="font-display text-[28px] leading-none text-royal" aria-hidden="true">→</span>
-                              </>
-                            )}
-                            <span className="font-display font-bold text-[clamp(36px,5vw,56px)] leading-none text-royal">{h.after}</span>
-                            <span className="basis-full text-[14px] text-mid-grey">{h.label}</span>
-                          </div>
-                        );
-                      })()}
-
-                      {/* The Outcomes */}
-                      <div className="bg-ivory border border-light-grey rounded-[8px] p-6 sm:p-8 shadow-card">
-                        <h3 className="font-display font-semibold text-[17px] text-ink mb-6">
-                          Measured Outcomes
-                        </h3>
-                        <ul className="space-y-4">
-                          {study.outcomes.map((outcome, idx) => {
-                            const [metric, ...rest] = outcome.split(':');
-                            const value = rest.join(':');
-                            
-                            if (value) {
-                              return (
-                                <li key={idx} className="flex items-start gap-3">
-                                  <span className="mt-[6px] w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" aria-hidden="true" />
-                                  <span className="font-sans text-[16px] leading-relaxed text-ink">
-                                    <strong>{metric}:</strong> <span className="text-royal font-medium">{value}</span>
-                                  </span>
-                                </li>
-                              );
-                            }
-                            return (
-                              <li key={idx} className="flex items-start gap-3">
-                                <span className="mt-[6px] w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" aria-hidden="true" />
-                                <span className="font-sans text-[16px] leading-relaxed text-ink font-medium">
-                                  {outcome}
-                                </span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-
-                      {/* Mobile Meta Block */}
-                      <div className="mt-10 block lg:hidden">
-                        <hr className="gold-rule mb-4" />
-                        <ul className="space-y-2">
-                          {study.meta.map((m, idx) => (
-                            <li key={idx} className="font-sans text-[13px] text-mid-grey">
-                              {m}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
+      <section className="bg-white py-s6 md:py-s7">
+        <div className="container-tbc space-y-s7 max-w-6xl">
+          {caseStudies.map((study) => (
+            <article key={study.number} id={`case-${study.number}`} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 scroll-mt-28">
+              <div className="lg:col-span-4">
+                <div className="relative aspect-[16/10] rounded-[8px] overflow-hidden mb-6">
+                  <CaseArt kind={study.art} />
+                </div>
+                <h2 className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink leading-[1.2] mb-2">{study.title}</h2>
+                <p className="text-[15px] text-mid-grey leading-relaxed mb-4">{study.subtitle}</p>
+                <p className="text-[14px] text-mid-grey leading-relaxed">{study.meta.join(". ")}.</p>
+              </div>
+              <div className="lg:col-span-8 space-y-8">
+                <div>
+                  <h3 className="font-display font-semibold text-[18px] text-ink mb-3">What was going wrong</h3>
+                  <div className="space-y-4">
+                    {study.context.map((para) => (
+                      <p key={para.slice(0, 40)} className="text-[17px] text-ink leading-relaxed">{para}</p>
+                    ))}
                   </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+                </div>
+                <div>
+                  <h3 className="font-display font-semibold text-[18px] text-ink mb-3">What we did</h3>
+                  <p className="text-[17px] text-ink leading-relaxed">{study.solution}</p>
+                </div>
+                {confirmedCases.has(study.number) && (
+                  <div>
+                    <h3 className="font-display font-semibold text-[18px] text-ink mb-3">What changed</h3>
+                    <ul className="list-disc pl-5 marker:text-forest space-y-2 text-[16px] text-ink leading-relaxed">
+                      {study.outcomes.map((o) => (
+                        <li key={o}>{o.replace("→", "to")}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* ── ENGAGEMENT MODEL & CTA ── */}
-      <SectionInk className="text-center">
-        <div className="container-tbc">
-          <Reveal>
-            <hr className="gold-rule gold-rule--center mb-8" />
-            <h2 className="font-display font-bold text-[clamp(26px,3.5vw,40px)] text-white leading-[1.2] max-w-3xl mx-auto mb-6">
-              Every engagement begins with a defined outcome.
-            </h2>
-            <div className="max-w-2xl mx-auto text-white/70 font-sans text-[16px] leading-relaxed space-y-4 mb-10">
-              <p>
-                We do not start work until we agree on what success looks like — in specific, measurable terms. That agreement drives every decision from the first day to the last.
-              </p>
-              <p>
-                If you do not know yet exactly what success looks like for your organisation, that is where we start. Defining it is part of the work.
-              </p>
-            </div>
-            <Link href="/book-consultation" className="btn-gold px-10 py-4.5 text-[16px]">
-              Start a Conversation →
-            </Link>
-          </Reveal>
-        </div>
-      </SectionInk>
+      <CtaBand
+        title="We agree what success means before any work starts"
+        text="If you don't know yet what success looks like for your business, working that out is where we begin."
+        cta={{ href: "/book-consultation", label: "Book a first call" }}
+      />
     </>
   );
 }

@@ -23,7 +23,7 @@ export default function BackToTop() {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-24 right-6 z-50 p-3 bg-gold text-ink rounded-full shadow-lg hover:bg-gold/90 hover:shadow-xl transition-[opacity,transform] duration-200 ${
+      className={`hidden md:block fixed bottom-24 right-6 z-50 p-3 bg-gold text-ink rounded-full shadow-lg hover:bg-gold/90 hover:shadow-xl transition-[opacity,transform] duration-200 ${
         isVisible ? "opacity-100 translate-y-0 visible" : "opacity-0 translate-y-4 invisible pointer-events-none"
       }`}
       aria-label="Go to top"

@@ -89,7 +89,7 @@ export default function TermsPage() {
       <section className="bg-ivory py-16">
         <div className="container-tbc">
           <div className="mx-auto max-w-[760px]">
-            <p className="font-sans text-[16px] text-mid-grey leading-relaxed mb-10 border-l-4 border-gold pl-5 italic">
+            <p className="font-sans text-[16px] text-mid-grey leading-relaxed mb-10 italic">
               Please read these terms carefully before using this Website. By
               continuing to browse or use turbobytesconsulting.com you indicate
               your acceptance of these terms.

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import FivePhaseFlowDiagram from "@/components/FivePhaseFlowDiagram";
-import BeforeAfterComparison from "@/components/BeforeAfterComparison";
+import { Breadcrumb, Hero, Block, Items, Steps, BeforeAfter, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
 
 export const metadata: Metadata = {
   title: { absolute: "Digital Transformation Consulting | Turbo Bytes" },
@@ -44,28 +43,28 @@ const breadcrumbSchema = {
 
 const faqs = [
   {
-    question: "What makes TBC's digital transformation approach different from big IT consultancies?",
-    answer: "Most traditional IT consultancies deliver multi-hundred-page strategy slide decks and leave execution to third-party sub-contractors. We work with every team, from the MD to the interns, understand the challenges each faces, diagnose the costliest bottlenecks, build software, automations and models in-house around how your business works, run the systems in production, and hand over full source code ownership. Building in-house cuts outside tool dependencies and keeps client data in client custody.",
+    q: "How is this different from what the big IT consultancies do?",
+    a: "Many large consultancies deliver a long strategy document and leave the building to subcontractors. We talk to every team, from the MD to the interns, find the costliest bottlenecks, build the software, automation and models ourselves, run them in production, and hand you the source code. Building in-house also means fewer outside tools and your data staying with you.",
   },
   {
-    question: "Do we have to replace our existing ERP or accounting system like Tally?",
-    answer: "No. Replacing a stable accounting system is disruptive and unnecessary. We build modern workflow, approval, and mobile data capture layers that sit above your existing ERP or Tally, synchronising data bi-directionally without disrupting daily financial operations.",
+    q: "Do we have to replace our ERP or Tally?",
+    a: "No. Replacing a stable accounting system is disruptive and usually unnecessary. We build the workflow, approval and mobile data-entry layers on top of your existing ERP or Tally and keep the two in step.",
   },
   {
-    question: "How long does an end-to-end transformation engagement take?",
-    answer: "Our diagnostic phase takes two to three weeks. We deliver initial production automation wins within six to eight weeks. Full multi-department modernisations are delivered in iterative quarterly phases, ensuring commercial value is realised early.",
+    q: "How long does it take?",
+    a: "Diagnosis takes two to three weeks. The first automation is usually live within six to eight weeks. Changes across several departments are delivered in phases, roughly a quarter at a time, so you see results early.",
   },
   {
-    question: "Who owns the software and intellectual property created during the engagement?",
-    answer: "You do. From day one, all repositories, database schemas, custom automation scripts, and intellectual property sit in your accounts. Upon handover, your team receives complete ownership, architectural runbooks, and staff training.",
+    q: "Who owns the software we build together?",
+    a: "You do. Repositories, database designs and automation scripts sit in your accounts from the first day. At hand-over your team gets the documentation and the training to run it.",
   },
   {
-    question: "What is your real-world delivery benchmark for operational leverage?",
-    answer: "In pilot engagements we have taken work that needed a 40-person technology team and run it with 4 people plus machines. We achieve this by eliminating redundant data entry, connecting fragmented handoffs, and deploying targeted automation.",
+    q: "How much can it change the size of team a process needs?",
+    a: "In pilot engagements we have taken work that needed a 40-person technology team and run it with four people plus software. That comes from removing double entry, connecting hand-overs and automating the repetitive steps.",
   },
   {
-    question: "What geographical regions do you support?",
-    answer: "We support mid-market enterprises, industrial manufacturers, and high-growth organisations worldwide, including clients in India, the Middle East, Asia-Pacific, the UK and the US.",
+    q: "Where do you work?",
+    a: "We are based in Greater Noida and work with companies across India, and with clients in the Middle East, Asia-Pacific, the UK and the US.",
   },
 ];
 
@@ -74,235 +73,97 @@ const faqSchema = {
   "@type": "FAQPage",
   mainEntity: faqs.map((f) => ({
     "@type": "Question",
-    name: f.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: f.answer,
-    },
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
+
+const phases = [
+  { title: "Diagnose", text: "Two to three weeks talking to every team and mapping where work stalls, gets re-typed or waits for approval. You get a short written diagnosis and a priority list." },
+  { title: "Design", text: "The target process and the systems behind it, including what to keep, what to build and what to buy, with a fixed price for the first phase." },
+  { title: "Build", text: "We build the software, automation and connections in-house, with something working to try every two weeks." },
+  { title: "Run", text: "The new system runs alongside the old process until your team signs off, and we keep it running in production." },
+  { title: "Hand over", text: "Your team gets the code, documentation and training, or keeps us on a support agreement." },
+];
+
+const commitments = [
+  { title: "No big-bang switch-over", text: "New software runs alongside the old process until the people using it sign off." },
+  { title: "The code is yours", text: "Source code, database designs and credentials sit in your company's own cloud account." },
+  { title: "Your accounts stay intact", text: "We connect to Tally and your accounting system and log every change, rather than replacing them." },
+  { title: "Training for every role", text: "Sessions for each role, plus short recorded videos your team can refer back to." },
+];
+
+const beforeAfter = [
+  {
+    before: "A long strategy document, with the software and integrations left to someone else.",
+    after: "We diagnose, build, deploy and keep the systems running ourselves.",
+  },
+  {
+    before: "A full ERP replacement that disrupts billing and delays deliveries.",
+    after: "New layers on top of the systems that already work, built in phases.",
+  },
+  {
+    before: "Billing by the hour, changing teams, and the vendor holding the code.",
+    after: "A fixed price per phase, and the code is yours from the first day.",
+  },
+];
+
+const practices = [
+  { href: "/services/technology-consulting", title: "Technology strategy and diagnosis", text: "process mapping and build-or-buy decisions before you spend" },
+  { href: "/services/custom-software-development", title: "Custom software", text: "built in-house around how your business works" },
+  { href: "/services/business-automation", title: "Process automation", text: "removing re-typing, paper approvals and waiting between departments" },
+];
 
 export default function DigitalTransformationPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
 
-      {/* ── HERO ── */}
-      <section className="bg-forest pt-s7 pb-s6 relative overflow-hidden">
-        <div className="container-tbc relative z-10">
-          <nav aria-label="Breadcrumbs" className="mb-6">
-            <ol className="flex items-center gap-2 text-[14px] text-white/60">
-              <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-              <li>/</li>
-              <li className="text-white font-medium">Digital Transformation</li>
-            </ol>
-          </nav>
+      <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "Digital transformation" }]} />
 
-          <div className="max-w-3xl">
-            <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.1] mb-6 text-balance">
-              Digital transformation: from diagnostic to running systems and trained teams.
-            </h1>
-            <p className="text-[clamp(17px,1.2vw,20px)] text-white/80 leading-relaxed text-pretty mb-8">
-              We do not write advisory slide decks and walk away. We work with every team, from the MD to the interns, understand the challenges each faces, engineer software and models in-house around how your business works, reduce outside dependencies, and run systems in production.
-            </p>
+      <Hero
+        title="Digital transformation, from diagnosis to systems your team runs every day"
+        lead="We don't write a strategy document and walk away. We talk to every team, build the software and models in-house around how your business works, and run them in production until your team is ready to take over."
+        cta={{ href: "/book-consultation", label: "Book a consultation" }}
+        secondary={{ href: "/services/technology-consulting", label: "Or start with technology consulting" }}
+      />
 
-            <div className="flex flex-wrap items-center gap-4">
-              <Link href="/book-consultation" className="btn-gold min-h-[48px] px-8 text-[16px]">
-                Book a transformation consultation
-              </Link>
-              <Link href="/services/technology-consulting" className="btn-ghost-white min-h-[48px] px-6 text-[16px]">
-                Explore technology consulting
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Block
+        title="Five phases, each with something you can use"
+        intro="In pilot engagements we have taken work that needed a 40-person technology team and run it with four people plus software."
+      >
+        <Steps steps={phases} />
+      </Block>
 
-      {/* ── 40-TO-4 PROOF POINT STAT BLOCK (Sits here only, per owner rules) ── */}
-      <section className="bg-white py-s6 border-b border-light-grey">
-        <div className="container-tbc">
-          <div className="max-w-4xl mx-auto bg-ivory border-l-4 border-[#167A4E] p-6 sm:p-8 rounded-r-[8px] shadow-sm">
-            <span className="font-mono text-[13px] font-semibold text-[#167A4E] block mb-2">
-              Operational Leverage In Practice
-            </span>
-            <p className="font-display font-bold text-[clamp(20px,2.2vw,28px)] text-ink leading-[1.3] mb-3 text-balance">
-              In pilot engagements we have taken work that needed a 40-person technology team and run it with 4 people plus machines.
-            </p>
-            <p className="text-[15px] text-mid-grey leading-relaxed text-pretty">
-              By eliminating double data entry, connecting fragmented handoffs, and deploying custom software layers, we deliver radical workforce efficiency without operational disruption.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Block title="How it differs from a traditional IT project" tone="ivory">
+        <BeforeAfter beforeLabel="A traditional IT project" afterLabel="Working with us" rows={beforeAfter} />
+      </Block>
 
-      {/* ── MAIN VISUAL: FIVE-PHASE FLOW DIAGRAM ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
-        <div className="container-tbc">
-          <FivePhaseFlowDiagram />
-        </div>
-      </section>
+      <Block title="How we protect your day-to-day business">
+        <Items items={commitments} />
+      </Block>
 
-      {/* ── BEFORE / AFTER CONTRAST ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
-        <div className="container-tbc">
-          <BeforeAfterComparison
-            title="Traditional IT Projects vs TBC Transformation"
-            subtitle="The difference between multi-year slide deck consulting and pragmatic agile delivery."
-            beforeTitle="Traditional IT Consultancies"
-            beforeItems={[
-              "Deliver hundreds of strategy slides without building the software or API connectors.",
-              "Force complete ERP replacements that disrupt billing and delay client deliveries.",
-              "Bill by person-hours with shifting teams and intellectual property held by the vendor.",
-            ]}
-            afterTitle="With Turbo Bytes Consulting"
-            afterItems={[
-              "End-to-end delivery: we diagnose, engineer in-house, deploy, and maintain the production systems.",
-              "Fewer outside dependencies: software and models built in-house with client data kept strictly in your custody.",
-              "Fixed-phase milestones with 100% intellectual property and source code owned by you.",
-            ]}
-          />
-        </div>
-      </section>
+      <Block title="What a programme draws on" tone="ivory">
+        <ul className="space-y-4">
+          {practices.map((p) => (
+            <li key={p.href} className="text-[16px] text-mid-grey leading-relaxed">
+              <Link href={p.href} className="font-display font-semibold text-royal underline-offset-4 hover:underline">{p.title}</Link>
+              {": "}
+              {p.text}
+            </li>
+          ))}
+        </ul>
+      </Block>
 
-      {/* ── TRANSFORMATION GOVERNANCE & ARCHITECTURE ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
-        <div className="container-tbc max-w-5xl">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="font-display font-semibold text-[clamp(22px,2.6vw,30px)] text-ink mb-2">
-              How We Protect Your Timeline & Systems
-            </h2>
-            <p className="text-[15px] text-mid-grey">
-              Four governance commitments that ensure production stability and zero disruption to daily revenue.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { num: "01", title: "Zero Downtime Cutover", desc: "New software runs alongside legacy processes until operators sign off." },
-              { num: "02", title: "Direct IP Custody", desc: "All source code, schemas, and credentials sit in your company's own cloud." },
-              { num: "03", title: "Bi-Directional ERP Sync", desc: "Seamless connectors for Tally and accounting with complete audit logging." },
-              { num: "04", title: "Floor & Desk Onboarding", desc: "Role-based training sessions with recorded video SOPs for daily operators." },
-            ].map((item) => (
-              <div key={item.num} className="bg-white border border-light-grey rounded-[8px] p-5 shadow-sm flex flex-col justify-between">
-                <div>
-                  <span className="font-mono text-[13px] font-bold text-[#167A4E] bg-[#167A4E]/10 px-2 py-0.5 rounded inline-block mb-3">
-                    {item.num}
-                  </span>
-                  <h3 className="font-display font-semibold text-[16px] text-ink mb-1.5">{item.title}</h3>
-                  <p className="text-[13px] text-mid-grey leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faqs faqs={faqs} />
 
-      {/* ── CORE CAPABILITIES ── */}
-      <section className="bg-white py-s7 border-b border-light-grey">
-        <div className="container-tbc">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="font-display font-semibold text-[24px] text-ink mb-2">
-              Transformation Practices
-            </h2>
-            <p className="text-[15px] text-mid-grey">
-              Digital transformation unites our primary disciplines into one accountable partnership.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-6 flex flex-col justify-between hover:border-[#167A4E]/50 transition-colors">
-              <div>
-                <h3 className="font-display font-semibold text-[18px] text-ink mb-2">
-                  Technology Strategy & Diagnostic
-                </h3>
-                <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  Process mapping and build-or-buy roadmaps before capital expenditure.
-                </p>
-              </div>
-              <Link href="/services/technology-consulting" className="text-[14px] font-semibold text-[#167A4E] hover:underline">
-                Explore Consulting &rarr;
-              </Link>
-            </div>
-
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-6 flex flex-col justify-between hover:border-[#167A4E]/50 transition-colors">
-              <div>
-                <h3 className="font-display font-semibold text-[18px] text-ink mb-2">
-                  Custom Software & Automation
-                </h3>
-                <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  Software, automations and models built in-house around how your business works, keeping your data with you.
-                </p>
-              </div>
-              <Link href="/services/custom-software-development" className="text-[14px] font-semibold text-[#167A4E] hover:underline">
-                Explore Custom Software &rarr;
-              </Link>
-            </div>
-
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-6 flex flex-col justify-between hover:border-[#167A4E]/50 transition-colors">
-              <div>
-                <h3 className="font-display font-semibold text-[18px] text-ink mb-2">
-                  Process Automation
-                </h3>
-                <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  Eliminating manual data transfer, paper approvals, and department handoff delays.
-                </p>
-              </div>
-              <Link href="/services/business-automation" className="text-[14px] font-semibold text-[#167A4E] hover:underline">
-                Explore Automation &rarr;
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FAQS (Preserved Accordions & Schema) ── */}
-      <section className="bg-ivory py-s7 border-b border-light-grey">
-        <div className="container-tbc max-w-4xl">
-          <div className="text-center mb-8">
-            <h2 className="font-display font-semibold text-[clamp(24px,2.8vw,32px)] text-ink mb-2">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-[15px] text-mid-grey">
-              Clear answers about scope, governance, technology ownership, and timelines.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            {faqs.map((f, i) => (
-              <details key={i} className="group bg-white border border-light-grey rounded-[8px] p-5 [&_summary::-webkit-details-marker]:hidden">
-                <summary className="font-display font-semibold text-[17px] text-ink cursor-pointer list-none flex items-center justify-between select-none">
-                  <span>{f.question}</span>
-                  <span className="text-[#167A4E] text-[18px] transition-transform group-open:rotate-180">↓</span>
-                </summary>
-                <p className="text-[14px] text-mid-grey leading-relaxed mt-3 pt-3 border-t border-light-grey/80 text-pretty">
-                  {f.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="bg-royal py-s7 text-center">
-        <div className="container-tbc">
-          <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-4 text-balance">
-            Talk to our partners about modernising your operations.
-          </h2>
-          <p className="text-body text-white/80 mb-10 text-pretty max-w-2xl mx-auto">
-            Book a 30-minute scoping call. We will review your current systems, calculate where manual processes cost the most, and outline a realistic transformation path.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/book-consultation" className="btn-gold min-h-[48px] px-8 text-[16px]">
-              Book a consultation
-            </Link>
-            <Link href="/free-ai-visibility-check" className="btn-ghost-white min-h-[48px] px-8 text-[16px]">
-              Free AI visibility check
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaBand
+        title="Talk to us about modernising your operations"
+        text="In a 30-minute call we look at your current systems, where manual work costs you most, and what a sensible first phase would be."
+        cta={{ href: "/book-consultation", label: "Book a consultation" }}
+      />
     </>
   );
 }

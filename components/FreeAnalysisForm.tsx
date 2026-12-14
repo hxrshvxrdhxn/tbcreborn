@@ -50,9 +50,8 @@ export default function FreeAnalysisForm() {
           
           <div className="lg:col-span-5">
             <Reveal>
-              <hr className="gold-rule mb-6" />
               <h2 className="font-display font-bold text-[clamp(28px,3vw,40px)] text-ink leading-[1.1] mb-6 text-balance">
-                Get a custom business analysis delivered to your office.
+                Get a custom business analysis delivered to your office
               </h2>
               <p className="text-body text-mid-grey leading-relaxed mb-6 text-pretty">
                 Wondering where AI can actually reduce costs or drive revenue in your specific operations? 
@@ -96,14 +95,14 @@ export default function FreeAnalysisForm() {
                           href="/products"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Explore our products &rarr;</span>
+                          <span className="font-semibold block text-forest group-hover:underline">Explore our products</span>
                           <span className="text-mid-grey text-xs">Software built for founder-led firms</span>
                         </Link>
                         <Link
                           href="/work"
                           className="flex-1 p-3 rounded border border-light-grey hover:border-forest/40 hover:bg-ivory transition-colors text-sm text-ink group"
                         >
-                          <span className="font-semibold block text-forest group-hover:underline">Client case studies &rarr;</span>
+                          <span className="font-semibold block text-forest group-hover:underline">Client case studies</span>
                           <span className="text-mid-grey text-xs">See problems we solve and results</span>
                         </Link>
                       </div>

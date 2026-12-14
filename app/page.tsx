@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import HeroLines from "@/components/HeroLines";
 import YouTubeLite from "@/components/YouTubeLite";
 import LlmFlowDiagram from "@/components/LlmFlowDiagram";
+import Tilt from "@/components/Tilt";
 
 const TITLE = "Your Company Brain: A Private AI Model Trained on Your Data | Turbo Bytes Consulting";
 const DESCRIPTION =
@@ -70,35 +70,40 @@ const faqSchema = {
 
 export const revalidate = 300;
 
-const TEAMS = [
-  { team: "Decision support", text: "Ask a business question and receive an answer grounded in your own records, with the evidence attached." },
-  { team: "Forecasting and prediction", text: "Anticipate demand, cash flow, delays and risk from your operating history before they affect the business." },
-  { team: "Dashboards and reporting", text: "Live dashboards and weekly management reports produced automatically, every figure traceable to its source." },
-  { team: "Process automation", text: "Quotations, order follow-ups, approvals and reconciliations run end to end, with people reviewing exceptions." },
-  { team: "Institutional knowledge", text: "Procedures, specifications and past decisions available to every employee, so expertise no longer sits with a few people." },
-  { team: "Ready-made applications", text: "Pre-built applications for proposals, orders, quality and service that run on the same brain and deploy in weeks." },
+const DELIVERS = [
+  { title: "Decision support", text: "Ask a business question and get an answer from your own records, with the source attached." },
+  { title: "Forecasting", text: "See demand, cash flow, delays and risk coming from your own operating history." },
+  { title: "Reporting", text: "Dashboards and weekly management reports built automatically, every figure traceable to its source." },
+  { title: "Process automation", text: "Quotations, order follow-ups, approvals and reconciliations run end to end, with people reviewing exceptions." },
+];
+
+const COMPARE = [
+  { topic: "What it knows", general: "The public internet, nothing about your products, prices or procedures", own: "Your documents, records and operating history" },
+  { topic: "Where your data goes", general: "Pasted into a third-party service", own: "Stays on your servers or a private cloud in your name" },
+  { topic: "Can you check an answer", general: "No source you can verify", own: "Every answer cites the record it came from" },
+  { topic: "Who else has it", general: "Every competitor", own: "Only you, and it improves as your business changes" },
 ];
 
 const TRUST = [
-  { title: "On your premises", text: "Deployed on servers you own, or a private cloud account registered to your company." },
-  { title: "No external training", text: "Your data is never used to train public models or models for other clients." },
-  { title: "Traceable by design", text: "Every answer cites its source record, and access follows each user's role." },
-  { title: "Full ownership", text: "You own the model, the code and the data. Export or delete everything at any time." },
+  { title: "Where it runs", text: "On servers you own, or in a private cloud account in your company's name." },
+  { title: "What it learns from", text: "Only your data, and your data never trains a public model or another client's model." },
+  { title: "How you check it", text: "Every answer cites its source, and access follows each person's role." },
+  { title: "Who owns it", text: "You own the model, the code and the data, and can export or delete it at any time." },
 ];
 
 const STEPS = [
-  { step: "01", title: "Understand every function", text: "We work with every team, from the MD to the interns, to map where knowledge sits and where work stalls." },
-  { step: "02", title: "Prepare your data", text: "Consolidate, clean and structure documents, records and operating history." },
-  { step: "03", title: "Train the model", text: "Train a private model on your data and validate it against real business questions." },
-  { step: "04", title: "Automate and integrate", text: "Connect the brain to your systems, automate priority processes and deploy the applications each team needs." },
-  { step: "05", title: "Operate and improve", text: "Monitor accuracy and outcomes, retrain as the business changes and extend to further processes." },
+  { title: "Understand every function", text: "We talk to every team, from the MD to the interns, to find where knowledge sits and where work stalls." },
+  { title: "Prepare your data", text: "Consolidate, clean and structure documents, records and operating history." },
+  { title: "Train the model", text: "Train a private model on your data and test it against real business questions." },
+  { title: "Automate and integrate", text: "Connect the brain to your systems, automate priority processes and deploy the applications each team needs." },
+  { title: "Operate and improve", text: "Monitor accuracy, retrain as the business changes and extend to further processes." },
 ];
 
 const ALSO = [
-  { href: "/services/business-automation", title: "Process automation", text: "Eliminate manual entry and hand-offs between teams and systems." },
-  { href: "/services/custom-software-development", title: "Custom software", text: "Bespoke software engineered in-house around your operating model." },
-  { href: "/services/aeo-seo-geo", title: "AEO, SEO & GEO", text: "Visibility in Google and citation in ChatGPT, Gemini and Perplexity answers." },
-  { href: "/digital-transformation", title: "Digital transformation", text: "End-to-end modernisation, from diagnosis to systems in production and trained teams." },
+  { href: "/services/business-automation", title: "Process automation", text: "removes manual entry and hand-offs between teams and systems" },
+  { href: "/services/custom-software-development", title: "Custom software", text: "built in-house around how you operate" },
+  { href: "/services/aeo-seo-geo", title: "AEO, SEO and GEO", text: "visibility in Google and in ChatGPT, Gemini and Perplexity answers" },
+  { href: "/digital-transformation", title: "Digital transformation", text: "from diagnosis to systems in production and trained teams" },
 ];
 
 const heroVideoSchema = {
@@ -120,41 +125,37 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoSchema) }}
       />
 
-      {/* ── 1. HERO (Layout & animation unchanged) ── */}
+      {/* ── 1. HERO ── */}
       <section className="relative bg-forest overflow-hidden flex flex-col md:flex-row min-h-[600px]">
-        <HeroLines />
-
         <div className="container-tbc py-s5 md:py-s7 relative z-10 flex-1 flex flex-col justify-center order-first">
           <div className="max-w-[620px]">
-            <hr className="gold-rule mb-8 hero-1" />
-            <h1 className="font-display font-bold text-white text-[clamp(32px,8vw,52px)] leading-[1.1] tracking-[-0.5px] mb-6 hero-2 text-balance">
-              The intelligence layer your business has been missing.
+            <h1 className="hero-1 font-display font-bold text-white text-[clamp(34px,5.4vw,58px)] leading-[1.06] tracking-[-0.025em] mb-7 text-balance">
+              Private AI for manufacturers and engineering firms, trained on your own documents and running on your servers
             </h1>
-            <p className="font-sans text-[18px] text-mid-grey leading-relaxed mb-10 hero-3 text-pretty">
-              We train a private AI model on your company&apos;s own data and deploy it
-              on your premises. It becomes your company brain, supporting decisions,
-              forecasts, reporting and automated processes across every team.
+            <p className="hero-2 font-sans text-[19px] text-white/80 leading-relaxed mb-10 text-pretty">
+              Your team asks a question and gets the answer with the source page attached. Proposals, order follow-ups and reports run on the same system.
             </p>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 hero-4">
-              <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[48px] px-8 text-center flex items-center justify-center text-[16px] shadow-sm">
+            <div className="hero-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[56px] px-9 text-center flex items-center justify-center text-[17px] shadow-sm">
                 Book a consultation
               </Link>
-              <Link href="/services/custom-llm" prefetch={false} className="inline-flex items-center justify-center min-h-[48px] px-6 text-[15px] font-display font-semibold text-white/90 hover:text-white transition-colors gap-2">
-                How the company brain works <span aria-hidden="true">&rarr;</span>
+              <Link href="/free-ai-brain-demo" prefetch={false} className="inline-flex items-center justify-center min-h-[48px] px-6 text-[15px] font-display font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
+                See it on sample data
               </Link>
             </div>
           </div>
         </div>
 
         <div className="container-tbc md:pl-0 pb-s5 md:py-s7 relative z-10 flex-1 flex items-center">
-          <figure className="w-full max-w-[600px] mx-auto hero-4">
+          <Tilt className="hero-4 w-full max-w-[600px] mx-auto">
+          <figure className="w-full">
             <YouTubeLite
               id="JSyYLWjX9D4"
               title="Turbo Bytes Consulting: we build the brain behind your business"
@@ -164,6 +165,7 @@ export default function HomePage() {
               What we do, in 30 seconds
             </figcaption>
           </figure>
+          </Tilt>
         </div>
       </section>
 
@@ -171,44 +173,42 @@ export default function HomePage() {
       <section className="bg-white pt-s6 md:pt-s7 pb-2" aria-labelledby="why-own-heading">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="why-own-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              Public AI knows the internet. Your business runs on what only you know.
+                        <h2 id="why-own-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+              Public AI knows the internet, but your business runs on what only you know
             </h2>
             <p className="text-body text-mid-grey text-pretty">
-              General-purpose assistants give every company the same answers and require your data to leave your control. Lasting advantage comes from a model that has learned how your organisation operates.
+              General-purpose assistants give every company the same answers and need your data to leave your control.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-[8px] border border-light-grey bg-ivory p-6">
-              <h3 className="font-display font-bold text-[17px] text-ink mb-3">General-purpose AI tools</h3>
-              <ul className="space-y-2 text-[14px] text-mid-grey leading-relaxed list-disc pl-5">
-                <li>No knowledge of your products, pricing, customers or procedures</li>
-                <li>Company data is pasted into a third-party service</li>
-                <li>Answers cannot be traced to a verifiable source</li>
-                <li>The same capability every competitor already has</li>
-              </ul>
-            </div>
-            <div className="rounded-[8px] border border-forest bg-forest p-6">
-              <h3 className="font-display font-bold text-[17px] text-white mb-3">Your company brain</h3>
-              <ul className="space-y-2 text-[14px] text-white/85 leading-relaxed list-disc pl-5">
-                <li>Trained on your documents, records and operating history</li>
-                <li>Deployed on your premises or private cloud; data never leaves</li>
-                <li>Every answer and figure traceable to its source record</li>
-                <li>Owned by you, and improving as your business evolves</li>
-              </ul>
-            </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-[15px] border-collapse">
+              <thead>
+                <tr className="border-b-2 border-ink/80">
+                  <th scope="col" className="py-3 pr-4 w-[22%]"><span className="sr-only">Question</span></th>
+                  <th scope="col" className="py-3 pr-4 font-display font-semibold text-mid-grey">General-purpose AI tools</th>
+                  <th scope="col" className="py-3 font-display font-semibold text-forest">Your company brain</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE.map((row) => (
+                  <tr key={row.topic} className="border-b border-light-grey align-top">
+                    <th scope="row" className="py-4 pr-4 font-display font-semibold text-ink">{row.topic}</th>
+                    <td className="py-4 pr-4 text-mid-grey leading-relaxed">{row.general}</td>
+                    <td className="py-4 text-ink leading-relaxed">{row.own}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
       {/* ── 2. DATA TO BRAIN ── */}
-      <section id="how-it-works" className="bg-white py-s6 md:py-s7 border-b border-light-grey scroll-mt-24" aria-labelledby="llm-heading">
+      <section id="how-it-works" className="bg-white py-s6 md:py-s7 scroll-mt-24" aria-labelledby="llm-heading">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="llm-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              From company data to company brain.
+                        <h2 id="llm-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+              From company data to company brain
             </h2>
             <p className="text-body text-mid-grey text-pretty">
               A private model trained on your records, connected to your systems and put to work on decisions and processes.
@@ -219,26 +219,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 3. WHAT IT DOES FOR EACH TEAM ── */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="teams-heading">
+      {/* ── 3. WHAT IT DELIVERS ── */}
+      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="teams-heading">
         <div className="container-tbc">
-          <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="teams-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              What the brain delivers.
-            </h2>
-            <p className="text-body text-mid-grey text-pretty">
-              One model that understands your business, available to every function under role-based access.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {TEAMS.map((t) => (
-              <div key={t.team} className="bg-white border border-light-grey rounded-[8px] p-5">
-                <h3 className="font-display font-bold text-[17px] text-ink mb-1.5">{t.team}</h3>
-                <p className="text-[14px] text-mid-grey leading-relaxed">{t.text}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-16">
+            <div>
+                            <h2 id="teams-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+                What the brain does for your teams
+              </h2>
+              <p className="text-body text-mid-grey text-pretty">
+                One model that understands your business, available to every function, with access set by role.
+              </p>
+            </div>
+            <dl className="divide-y divide-light-grey border-y border-light-grey">
+              {DELIVERS.map((d) => (
+                <div key={d.title} className="py-5 sm:grid sm:grid-cols-[180px_1fr] sm:gap-6">
+                  <dt className="font-display font-semibold text-[17px] text-ink mb-1 sm:mb-0">{d.title}</dt>
+                  <dd className="text-[15px] text-mid-grey leading-relaxed">{d.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
@@ -247,62 +247,57 @@ export default function HomePage() {
       <section className="bg-forest py-s6 md:py-s7" aria-labelledby="trust-heading">
         <div className="container-tbc">
           <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="trust-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-white leading-[1.2] mb-3 text-balance">
-              Your data never leaves your control.
+                        <h2 id="trust-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-white leading-[1.2] mb-3 text-balance">
+              Your data never leaves your control
             </h2>
-            <p className="text-body text-white/80 text-pretty">
-              A private model only has value if it remains private. Every deployment follows these principles.
-            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 text-[15px] text-white/80 leading-relaxed">
             {TRUST.map((t) => (
-              <div key={t.title} className="rounded-[8px] border border-white/20 bg-white/5 p-5">
-                <h3 className="font-display font-bold text-[16px] text-white mb-1.5">{t.title}</h3>
-                <p className="text-[14px] text-white/75 leading-relaxed">{t.text}</p>
-              </div>
+              <li key={t.title}>
+                <strong className="block font-display font-semibold text-white mb-1">{t.title}</strong>
+                {t.text}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* ── 5. TOOLS WE BUILD ON TOP ── */}
-      <section className="bg-white py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="tools-heading">
+      {/* ── 5. READY-MADE APPLICATIONS ── */}
+      <section className="bg-white py-s6 md:py-s7" aria-labelledby="tools-heading">
         <div className="container-tbc">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="max-w-2xl">
-              <hr className="gold-rule mb-4" />
-              <h2 id="tools-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-                Ready-made applications on the same brain.
+                            <h2 id="tools-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+                Ready-made applications on the same brain
               </h2>
               <p className="text-body text-mid-grey text-pretty">
-                Alongside the processes we automate for you, we offer pre-built applications that run on your company brain and deploy in weeks. Several are already in production.
+                Pre-built applications that run on your company brain and go live in weeks. Several are already in production.
               </p>
             </div>
-            <Link prefetch={false} href="/products" className="text-[15px] font-semibold text-royal hover:underline shrink-0">
-              View all applications &rarr;
+            <Link prefetch={false} href="/products" className="text-[15px] font-semibold text-royal underline underline-offset-4 shrink-0">
+              View all applications
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-5 flex flex-col justify-between">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-14">
+            <div className="flex flex-col justify-between">
               <div>
-                <div className="mb-4 aspect-video rounded overflow-hidden bg-white border border-light-grey">
+                <div className="mb-5 aspect-video rounded overflow-hidden bg-ivory">
                   <YouTubeLite id="a2w512JHBOk" title="Distil: from client enquiry to full proposal" />
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Distil</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  Converts a client enquiry into a complete techno-commercial proposal from your approved sections and rates, with engineering review on every output.
+                  Turns a client enquiry into a complete techno-commercial proposal from your approved sections and rates, with engineering review on every output.
                 </p>
               </div>
-              <Link prefetch={false} href="/products/distil" className="text-[14px] font-semibold text-royal hover:underline">
-                Explore Distil &rarr;
+              <Link prefetch={false} href="/products/distil" className="text-[14px] font-semibold text-royal underline underline-offset-4">
+                More about Distil
               </Link>
             </div>
 
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-5 flex flex-col justify-between">
+            <div className="flex flex-col justify-between">
               <div>
-                <div className="mb-4 aspect-video rounded overflow-hidden bg-white border border-light-grey flex items-center justify-center">
+                <div className="mb-5 aspect-video rounded overflow-hidden bg-ivory flex items-center justify-center">
                   <div className="w-[120px]">
                     <YouTubeLite id="AVOYy42CqBk" title="Vantage: every answer, with the page it came from" isShort={true} />
                   </div>
@@ -312,14 +307,15 @@ export default function HomePage() {
                   Answers technical questions from your catalogues and manuals, citing the exact page behind each answer.
                 </p>
               </div>
-              <Link prefetch={false} href="/products/vantage" className="text-[14px] font-semibold text-royal hover:underline">
-                Explore Vantage &rarr;
+              <Link prefetch={false} href="/products/vantage" className="text-[14px] font-semibold text-royal underline underline-offset-4">
+                More about Vantage
               </Link>
             </div>
 
-            <div className="bg-ivory border border-light-grey rounded-[8px] p-5 flex flex-col justify-between">
+            <div className="flex flex-col justify-between">
               <div>
-                <div className="mb-4 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4 border border-light-grey">
+                {/* Swap this diagram for a real Meridian screenshot when one is ready. */}
+                <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
                   <svg viewBox="0 0 280 150" className="w-full h-full text-white" aria-hidden="true">
                     {/* Central Meridian Hub */}
                     <circle cx="140" cy="75" r="32" fill="#0C3D2A" stroke="#A7EBC8" strokeWidth="2" />
@@ -347,11 +343,11 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Meridian</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  A single platform where orders, quality and service share one private company brain.
+                  One platform where orders, quality and service share one private company brain.
                 </p>
               </div>
-              <Link prefetch={false} href="/products/meridian" className="text-[14px] font-semibold text-royal hover:underline">
-                Explore Meridian &rarr;
+              <Link prefetch={false} href="/products/meridian" className="text-[14px] font-semibold text-royal underline underline-offset-4">
+                More about Meridian
               </Link>
             </div>
           </div>
@@ -359,81 +355,65 @@ export default function HomePage() {
       </section>
 
       {/* ── 6. HOW WE WORK ── */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="how-we-work-heading">
+      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="how-we-work-heading">
         <div className="container-tbc">
-          <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="how-we-work-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              Our engagement model.
-            </h2>
-            <p className="text-body text-mid-grey text-pretty">
-              Five stages from the first conversation to a company brain in daily use.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-16">
+            <div>
+                            <h2 id="how-we-work-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+                How an engagement runs
+              </h2>
+              <p className="text-body text-mid-grey text-pretty">
+                Five stages from the first conversation to a company brain in daily use.
+              </p>
+            </div>
+            <ol className="list-decimal pl-6 space-y-5 marker:font-display marker:font-semibold marker:text-forest">
+              {STEPS.map((s) => (
+                <li key={s.title} className="pl-2">
+                  <h3 className="font-display font-semibold text-[17px] text-ink mb-1">{s.title}</h3>
+                  <p className="text-[15px] text-mid-grey leading-relaxed">{s.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {STEPS.map((s) => (
-              <li key={s.step} className="bg-white border border-light-grey rounded-[8px] p-4 flex flex-col">
-                <span className="font-mono text-[13px] font-bold text-forest bg-forest/10 px-2 py-0.5 rounded self-start mb-3">{s.step}</span>
-                <h3 className="font-display font-bold text-[16px] text-ink mb-1.5">{s.title}</h3>
-                <p className="text-[13px] text-mid-grey leading-relaxed">{s.text}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
       {/* ── 7. ALSO FROM TBC ── */}
-      <section className="bg-white py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="also-heading">
-        <div className="container-tbc">
-          <div className="max-w-2xl mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="also-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-              Additional services.
-            </h2>
-            <p className="text-body text-mid-grey text-pretty">
-              The same team supports the rest of your technology estate.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <section className="bg-white py-s6 md:py-s7" aria-labelledby="also-heading">
+        <div className="container-tbc max-w-4xl">
+                    <h2 id="also-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
+            Other work we do
+          </h2>
+          <ul className="mt-6 space-y-3 text-[16px] text-mid-grey leading-relaxed">
             {ALSO.map((a) => (
-              <Link
-                key={a.href}
-                href={a.href}
-                prefetch={false}
-                className="group bg-ivory border border-light-grey rounded-[8px] p-5 hover:border-forest/40 hover:shadow-card transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <h3 className="font-display font-bold text-[17px] text-ink mb-1.5">{a.title}</h3>
-                  <p className="text-[14px] text-mid-grey leading-relaxed">{a.text}</p>
-                </div>
-                <span className="text-[13px] font-semibold text-royal mt-5 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                  Learn more &rarr;
-                </span>
-              </Link>
+              <li key={a.href}>
+                <Link href={a.href} prefetch={false} className="font-display font-semibold text-royal underline underline-offset-4">
+                  {a.title}
+                </Link>
+                {", "}
+                {a.text}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* ── 8. FAQS ── */}
-      <section className="bg-ivory py-s6 md:py-s7 border-b border-light-grey" aria-labelledby="home-faq-heading">
+      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="home-faq-heading">
         <div className="container-tbc max-w-4xl">
           <div className="mb-8">
-            <hr className="gold-rule mb-4" />
-            <h2 id="home-faq-heading" className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink leading-[1.2] mb-2">
-              Frequently asked questions.
+                        <h2 id="home-faq-heading" className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink leading-[1.2] mb-2">
+              Frequently asked questions
             </h2>
           </div>
-          <div className="space-y-4">
+          <div>
             {faqs.map((f, i) => (
-              <details key={i} className="group bg-white border border-light-grey rounded-[8px] p-5 open:shadow-card transition-all">
+              <details key={i} className="group py-5 border-b border-light-grey last:border-b-0">
                 <summary className="font-display font-bold text-[16px] text-ink cursor-pointer list-none flex items-center justify-between gap-4">
                   <span>{f.question}</span>
                   <span className="text-mid-grey text-[18px] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
-                <p className="text-mid-grey leading-relaxed mt-3 pt-3 border-t border-light-grey text-pretty text-[14px]">
+                <p className="text-mid-grey leading-relaxed mt-3 text-pretty text-[15px]">
                   {f.answer}
                 </p>
               </details>
@@ -445,19 +425,18 @@ export default function HomePage() {
       {/* ── 9. CTA BAND ── */}
       <section className="bg-royal py-s7 text-center">
         <div className="container-tbc">
-          <hr className="gold-rule gold-rule--center mb-6" />
-          <h2 className="font-display font-bold text-[clamp(24px,3vw,36px)] text-white leading-[1.2] mb-3 text-balance">
-            See what a company brain could do for your business.
+                    <h2 className="font-display font-bold text-[clamp(28px,3.6vw,44px)] text-white leading-[1.12] mb-4 text-balance">
+            See what a company brain could do for your business
           </h2>
           <p className="text-body text-white/80 mb-8 text-pretty max-w-2xl mx-auto">
             Book a 30-minute consultation. We will review where your organisation&apos;s knowledge sits and outline what a private model could deliver in a first pilot.
           </p>
           <div className="flex flex-col items-center justify-center gap-3">
-            <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[48px] px-10 text-[16px]">
+            <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[56px] px-10 text-[17px]">
               Book a consultation
             </Link>
             <Link prefetch={false} href="/free-ai-visibility-check" className="text-white/80 hover:text-white text-[14px] underline underline-offset-4 transition-colors">
-              Or request a free AI visibility check &rarr;
+              Or request a free AI visibility check
             </Link>
           </div>
         </div>
