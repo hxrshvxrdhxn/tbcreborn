@@ -33,20 +33,20 @@ export default function Navigation() {
   const [floating, setFloating] = useState(false);
   const pathname = usePathname();
 
-  // Once the reader scrolls, the bar lifts into a rounded, floating panel (desktop only).
-  // It moves with transform, so the header's height never changes and nothing below it jumps.
+  // Once the reader scrolls, the bar gains a soft shadow. Its size and position never change,
+  // so nothing jumps and no page content shows around it.
   useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 1024) return;
     let ticking = false;
     const onScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setFloating(window.scrollY > 24);
+          setFloating(window.scrollY > 8);
           ticking = false;
         });
         ticking = true;
       }
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -54,10 +54,8 @@ export default function Navigation() {
   return (
     <header className="sticky top-0 z-50">
       <div
-        className={`bg-forest border-b border-white/15 transition-[margin,border-radius,box-shadow,transform,max-width] duration-300 ease-out ${
-          floating
-            ? "lg:mx-auto lg:max-w-[1232px] lg:rounded-[2px] lg:border-b-0 lg:translate-y-3 lg:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
-            : "lg:max-w-full"
+        className={`bg-forest border-b border-white/15 transition-shadow duration-200 ${
+          floating ? "shadow-[0_8px_24px_rgba(0,0,0,0.28)]" : ""
         }`}
       >
       <div className="container-tbc">

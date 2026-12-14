@@ -9,9 +9,9 @@
   .bg-forest, .bg-royal, .from-forest { --accent: 123 149 255; --accent-bright: 160 178 255; --on-accent: 11 11 12; }
   .bg-forest .text-mid-grey, .bg-royal .text-mid-grey { color: #A8A6A1; }
   /* On black, buttons keep white type. Booking and contact buttons use the TBC green. */
-  :is(.bg-forest, .bg-royal) .btn-primary { background-color: #1E7A54; color: #FFFFFF; }
+  :is(.bg-forest, .bg-royal) .btn-primary { background-color: #2F5BFF; color: #FFFFFF; }
   :is(.bg-forest, .bg-royal) .btn-gold { background-color: #2F5BFF; color: #FFFFFF; }
-  :is(.bg-forest, .bg-royal) .btn-primary:hover { background-color: #24905F; }
+  :is(.bg-forest, .bg-royal) .btn-primary:hover { background-color: #4A70FF; }
   :is(.bg-forest, .bg-royal) .btn-gold:hover { background-color: #4A70FF; }
   /* light panels inside a dark band go back to the paper palette */
   :is(.bg-forest, .bg-royal, .from-forest) :is(.bg-white, .bg-ivory) { --accent: 42 79 224; --accent-bright: 47 91 255; --on-accent: 255 255 255; }
@@ -123,7 +123,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #13563A;
+    background-color: #2F5BFF;
     color: #FFFFFF;
     font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     font-weight: 600;
@@ -138,9 +138,9 @@
   }
 
   .btn-primary:hover {
-    background-color: #0E4430;
+    background-color: #2A4FE0;
     transform: translateY(-1.5px);
-    box-shadow: 0 4px 14px -2px rgba(19, 86, 58, 0.30);
+    box-shadow: 0 4px 14px -2px rgba(47, 91, 255, 0.30);
   }
 
   .btn-primary:active {
@@ -501,7 +501,7 @@ main h1 ~ * ~ * ~ * { animation-delay: 440ms; }
 .signal-strip > span:nth-child(4) { background: #1FC28B; }
 
 /* The TBC green, from the logo and business cards, marks the places where people reach us:
-   booking buttons, the closing call-to-action band and the contact page. Everything else
+   the closing call-to-action band and the contact page. Buttons and everything else
    keeps the reel's blue and the colour set. */
 .tone-contact { --accent: 19 86 58; --accent-bright: 30 122 84; }
 .tone-contact .text-royal { color: #13563A; }
