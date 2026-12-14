@@ -1,0 +1,13 @@
+# Private Galgotias demo (repo hxrshvxrdhxn/pilot-galgotias, deploy/demo). Access code, never indexed.
+# On the server, replace HASH with the output of:
+#   docker exec tbc-caddy-1 caddy hash-password --plaintext '<access code>'
+galgotias-demo.turbobytesconsulting.com {
+	header X-Robots-Tag "noindex, nofollow, noarchive"
+	basic_auth {
+		galgotias HASH
+	}
+	request_body {
+		max_size 10MB
+	}
+	reverse_proxy 127.0.0.1:3100
+}

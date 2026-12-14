@@ -1,0 +1,29 @@
+# Private Galgotias demo in demo mode, on 127.0.0.1:3100 only. Runs in Docker so the server needs no host Node.
+# Code: /opt/galgotias-demo (clone of pilot-galgotias, branch claude/galgotias-consolidated).
+# Data: /opt/galgotias-demo/data/galgotias/{app.sqlite,keys/} (see the repo's deploy/demo/README.md).
+# Secrets: /opt/galgotias-demo/.env (DEMO_PASSWORD, KEYRING_PASSPHRASE), mode 600.
+name: galgotias-demo
+services:
+  web:
+    build:
+      context: /opt/galgotias-demo
+      dockerfile_inline: |
+        FROM node:22-slim
+        WORKDIR /app
+        COPY . .
+        WORKDIR /app/web
+        RUN npm ci --no-audit --no-fund
+        ENV UNI=galgotias DEMO_MODE=true NODE_OPTIONS=--max-old-space-size=1536
+        RUN npx next build
+        ENV NODE_ENV=production
+        CMD ["npx", "next", "start", "-p", "3000", "-H", "0.0.0.0"]
+    env_file: /opt/galgotias-demo/.env
+    environment:
+      UNI: galgotias
+      DEMO_MODE: "true"
+    volumes:
+      - /opt/galgotias-demo/data:/app/data
+    ports:
+      - "127.0.0.1:3100:3000"
+    mem_limit: 1500m
+    restart: unless-stopped
