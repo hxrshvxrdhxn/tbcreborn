@@ -105,7 +105,7 @@ export default function ContactClient() {
   const errorBase = "mt-1 font-sans text-[12px] text-red-500";
 
   return (
-    <>
+    <div className="tone-contact">
       {/* ── HERO ── */}
       <section className="bg-forest py-s5 md:py-s6 relative overflow-hidden">
         <div className="container-tbc relative z-10">
@@ -483,6 +483,6 @@ export default function ContactClient() {
         </div>
       </section>
 
-    </>
+    </div>
   );
 }

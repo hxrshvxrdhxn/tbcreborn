@@ -50,15 +50,15 @@ export default function LlmFlowDiagram() {
         <Arrow />
         <div className="rounded-[2px] bg-forest text-white p-6 flex flex-col items-center justify-center text-center gap-3 shadow-card">
           <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-            <circle cx="28" cy="28" r="26" stroke="#8FD3AE" strokeWidth="2" />
-            <circle cx="28" cy="28" r="6" fill="#8FD3AE" />
+            <circle cx="28" cy="28" r="26" stroke="#7B95FF" strokeWidth="2" />
+            <circle cx="28" cy="28" r="6" fill="#7B95FF" />
             {[0, 60, 120, 180, 240, 300].map((deg) => {
               const r = (deg * Math.PI) / 180;
               const x = 28 + Math.cos(r) * 17;
               const y = 28 + Math.sin(r) * 17;
               return (
                 <g key={deg}>
-                  <line x1="28" y1="28" x2={x} y2={y} stroke="#8FD3AE" strokeOpacity="0.6" strokeWidth="1.5" />
+                  <line x1="28" y1="28" x2={x} y2={y} stroke="#7B95FF" strokeOpacity="0.6" strokeWidth="1.5" />
                   <circle cx={x} cy={y} r="3.5" fill="#FFFFFF" />
                 </g>
               );

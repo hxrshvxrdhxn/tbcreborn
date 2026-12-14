@@ -17,7 +17,7 @@ function Field({ id, label, hint, value, onChange, min = 0, max, step = 1, prefi
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="font-display font-semibold text-[15px] text-ink">{label}</label>
       <div className="flex items-center gap-4">
-        <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="flex-1 accent-[#13563A]" />
+        <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="flex-1 accent-[#2F5BFF]" />
         <input
           aria-label={label}
           type="number" min={min} max={max * 10} step={step} value={value}
