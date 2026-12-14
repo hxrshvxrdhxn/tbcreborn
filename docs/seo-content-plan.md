@@ -20,7 +20,7 @@ Rules for every post:
 | 3 | is it safe to put company data in ChatGPT | Is It Safe to Put Your Company Data Into ChatGPT? | /industries/professional-services | done 2026-12-11 is-it-safe-to-put-company-data-into-chatgpt |
 | 4 | AI for manufacturing companies India | Five Places AI Saves Time in an Indian Factory Office | /industries/manufacturing | done 2026-12-11 five-places-ai-saves-time-in-an-indian-factory-office |
 | 5 | AI with Tally data | Can AI Answer Questions From Your Tally Data? | /industries/distribution | done 2026-12-12 can-ai-answer-questions-from-your-tally-data |
-| 6 | on-premise AI India | On-Premise AI: Running Your Own Model on Your Own Server | /industries | todo |
+| 6 | on-premise AI India | On-Premise AI: Running Your Own Model on Your Own Server | /industries | done 2026-12-14 on-premise-ai-running-your-own-model-on-your-own-server |
 | 7 | AI for packaging industry | Quoting Cartons in Minutes: AI for Packaging Companies | /industries/packaging-printing | todo |
 | 8 | AI for CA firms India | How CA Firms Can Use Private AI Without Risking Client Data | /industries/professional-services | todo |
 | 9 | knowledge management for small business | When Your Best Employee Leaves, Does Their Knowledge Leave Too? | /industries/engineering-fabrication | todo |
