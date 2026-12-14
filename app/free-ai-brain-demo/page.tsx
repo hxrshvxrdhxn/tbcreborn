@@ -58,7 +58,7 @@ export default function FreeAiBrainDemoPage() {
             <h2 className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink mb-6">How it works</h2>
             <ol className="space-y-6">
               {steps.map(([t, d], i) => (
-                <li key={t} className="border-l-2 border-forest pl-4">
+                <li key={t} >
                   <p className="font-display font-bold text-royal text-[14px] mb-1">Step {i + 1}</p>
                   <h3 className="font-semibold text-ink text-[17px] mb-1">{t}</h3>
                   <p className="text-[15px] text-mid-grey leading-relaxed">{d}</p>

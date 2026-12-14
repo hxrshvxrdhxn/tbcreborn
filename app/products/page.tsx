@@ -284,7 +284,7 @@ export default function ProductsPage() {
       {toolsShort && (
         <section className="bg-white py-s6">
           <div className="container-tbc max-w-3xl">
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 items-center bg-ivory p-6 rounded-[12px] border border-light-grey">
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 items-center">
               <div>
                                 <h3 className="font-display font-semibold text-[22px] text-ink mb-2">{toolsShort.title}</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">

@@ -31,7 +31,7 @@ export const industries: Industry[] = [
     processes: [
       { name: "Quotations and proposals", symptom: "Each quote takes days and depends on one senior person who knows the costing.", fix: "Costing rules written down once, rates kept current, and a quote drafted in minutes for a person to check." },
       { name: "Order to dispatch", symptom: "Nobody can say where an order is without phone calls to stores, production and transport.", fix: "One board showing every order from confirmation to invoice, updated as work happens." },
-      { name: "Stock and reorder", symptom: "Material runs out mid-batch, while other items sit for months.", fix: "Reorder points per item from real usage and supplier lead times, watched every day." },
+      { name: "Stock and reorder", symptom: "Material runs out mid-batch, while other items sit for months.", fix: "Reorder points per item from actual usage and supplier lead times, watched every day." },
       { name: "Batch traceability", symptom: "Finding which batch went to which customer takes a day of digging.", fix: "Raw material lots, production batches and dispatches linked at the time they happen." },
       { name: "Machine downtime", symptom: "Short stops are never recorded, so the biggest causes stay hidden.", fix: "Every stop logged with a reason in a few taps, summarised weekly for the plant head." },
       { name: "Reports for the MD", symptom: "The same five figures are typed into WhatsApp by hand every morning.", fix: "Those figures sent to your phone automatically, before nine." },

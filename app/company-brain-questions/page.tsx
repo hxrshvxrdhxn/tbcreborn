@@ -137,11 +137,11 @@ export default function CompanyBrainQuestionsPage() {
           </p>
           <nav aria-label="Jump to" className="mt-8 flex flex-wrap gap-2">
             {roles.map((r) => (
-              <a key={r.role} href={`#${r.role.toLowerCase().split(" ")[0]}`} className="rounded-full border border-white/30 px-3 py-1.5 text-[13px] text-white hover:bg-white/10">
+              <a key={r.role} href={`#${r.role.toLowerCase().split(" ")[0]}`} className="text-[14px] text-white/85 underline underline-offset-4 hover:text-white">
                 {r.role}
               </a>
             ))}
-            <a href="#industries" className="rounded-full border border-white/30 px-3 py-1.5 text-[13px] text-white hover:bg-white/10">
+            <a href="#industries" className="text-[14px] text-white/85 underline underline-offset-4 hover:text-white">
               By industry
             </a>
           </nav>
@@ -150,7 +150,7 @@ export default function CompanyBrainQuestionsPage() {
 
       <section className="bg-white py-s6 md:py-s7">
         <div className="container-tbc max-w-4xl space-y-14">
-          <div className="rounded-[12px] border border-light-grey bg-ivory p-6">
+          <div >
             <h2 className="font-display font-bold text-ink text-[20px] mb-2">How to use this list</h2>
             <ol className="list-decimal pl-5 space-y-1.5 text-[15px] text-ink/80">
               <li>Tick the questions your team asks every week but waits hours or days to answer.</li>
@@ -165,7 +165,7 @@ export default function CompanyBrainQuestionsPage() {
               <p className="text-[15px] text-mid-grey mb-5">{r.why}</p>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {r.questions.map((q) => (
-                  <li key={q} className="rounded-[8px] border border-light-grey p-4 text-[15px] text-ink leading-snug">
+                  <li key={q} className="text-[15px] text-ink leading-snug">
                     &ldquo;{q}&rdquo;
                   </li>
                 ))}
@@ -188,7 +188,7 @@ export default function CompanyBrainQuestionsPage() {
                     </h3>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {i.questions!.map((q) => (
-                        <li key={q} className="rounded-[8px] border border-light-grey p-4 text-[15px] text-ink leading-snug">
+                        <li key={q} className="text-[15px] text-ink leading-snug">
                           &ldquo;{q}&rdquo;
                         </li>
                       ))}

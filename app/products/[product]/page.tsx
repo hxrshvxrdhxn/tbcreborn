@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Block, Faqs, jsonLd } from "@/components/page/Sections";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import SectionInk from "@/components/SectionInk";
@@ -221,19 +222,19 @@ export default function ProductLanding({ params }: { params: { product: string }
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
 
-      {/* ── HERO: LEAD WITH THE PRODUCT SHORT ── */}
+      {/* Hero */}
       <section className="bg-forest overflow-hidden">
         <div className="container-tbc py-s6 md:py-s8 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
           <div>
-            <h1 className="font-display font-bold text-[clamp(32px,4.5vw,54px)] text-white leading-[1.08] tracking-[-0.5px] mb-6 text-balance">{p.headline}</h1>
+            <h1 className="font-display font-bold text-[clamp(34px,5vw,58px)] text-white leading-[1.06] tracking-[-0.025em] mb-6 text-balance">{p.headline}</h1>
             <p className="text-body text-white/80 leading-relaxed max-w-2xl mb-8 text-pretty">{p.lead}</p>
             <div className="flex flex-wrap gap-4">
               {p.site ? (
-                <a href={p.site.href} target="_blank" rel="noopener" className="btn-primary min-h-[48px] px-7 py-3 flex items-center justify-center">{p.site.label}</a>
+                <a href={p.site.href} target="_blank" rel="noopener" className="btn-gold min-h-[56px] px-9 text-[17px] flex items-center justify-center">{p.site.label}</a>
               ) : (
-                <Link prefetch={false} href="/book-consultation" className="btn-primary min-h-[48px] px-7 py-3 flex items-center justify-center">Start a free trial</Link>
+                <Link prefetch={false} href="/book-consultation" className="btn-gold min-h-[56px] px-9 text-[17px] flex items-center justify-center">Start a free trial</Link>
               )}
               <a href="#how-it-works" className="inline-flex items-center justify-center min-h-[48px] px-7 py-3 border border-white/40 text-white font-display font-semibold rounded-[6px] hover:bg-white/10 transition-colors">See how it works</a>
             </div>
@@ -241,10 +242,7 @@ export default function ProductLanding({ params }: { params: { product: string }
 
           <div className="flex justify-center">
             {shortVid ? (
-              <div className="w-[260px] sm:w-[280px] bg-white/5 p-3 rounded-[16px] border border-white/15 shadow-2xl backdrop-blur-sm">
-                <div className="text-center mb-2">
-                  <span className="text-[13px] font-semibold text-[#7FD1A6] block">Watch product summary</span>
-                </div>
+              <div className="w-[260px] sm:w-[280px]">
                 <div className="w-full">
                   <YouTubeLite id={shortVid.id} title={shortVid.title} isShort />
                 </div>
@@ -324,7 +322,7 @@ export default function ProductLanding({ params }: { params: { product: string }
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </a>
             </div>
-            <div className="bg-ivory p-3 rounded-[12px] border border-light-grey">
+            <div>
               <YouTubeLite id={video.id} title={video.title} poster={video.poster} />
             </div>
           </div>
@@ -340,9 +338,9 @@ export default function ProductLanding({ params }: { params: { product: string }
             </h2>
           </div>
 
-          <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 max-w-5xl mx-auto">
+          <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 max-w-5xl mx-auto">
             {p.capabilities.map((c) => (
-              <div key={c.title} className="border-t border-light-grey pt-4">
+              <div key={c.title}>
                 <dt className="font-display font-semibold text-[17px] text-ink mb-1">{c.title}</dt>
                 <dd className="text-[15px] text-mid-grey leading-relaxed">{c.body}</dd>
               </div>
@@ -362,9 +360,9 @@ export default function ProductLanding({ params }: { params: { product: string }
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
             {p.principles.map((x) => (
-              <div key={x.title} className="bg-white/5 border border-white/10 rounded-[8px] p-6 backdrop-blur-xs">
+              <div key={x.title}>
                 <h3 className="font-display font-semibold text-[18px] text-white mb-2">{x.title}</h3>
                 <p className="text-body text-white/75 text-[14px] leading-relaxed">{x.body}</p>
               </div>
@@ -387,7 +385,7 @@ export default function ProductLanding({ params }: { params: { product: string }
               ))}
             </ul>
           </div>
-          <div className="bg-white rounded-[8px] border border-light-grey p-6 sm:p-8 shadow-sm">
+          <div>
             <h3 className="font-display font-semibold text-[20px] text-ink mb-2">Getting started</h3>
             <p className="text-[14px] text-mid-grey leading-relaxed mb-6">{p.status}</p>
             {p.site ? (
@@ -398,7 +396,7 @@ export default function ProductLanding({ params }: { params: { product: string }
             ) : (
               <Link prefetch={false} href="/book-consultation" className="btn-primary min-h-[44px] inline-flex items-center justify-center">Start a free trial</Link>
             )}
-            <ul className="mt-6 pt-6 border-t border-light-grey space-y-2 text-[13px] text-mid-grey">
+            <ul className="mt-6 space-y-2 text-[13px] text-mid-grey">
               <li className="flex items-center gap-2">
                 <span className="text-[#167A4E] font-bold">✓</span>
                 <span>30-day evaluation trial with full capabilities</span>
@@ -416,70 +414,21 @@ export default function ProductLanding({ params }: { params: { product: string }
         </div>
       </section>
 
-      {/* ── FAQS (Preserved Accordions) ── */}
-      <section className="bg-white py-s7" aria-labelledby="faq-heading">
-        <div className="container-tbc max-w-3xl">
-          <div className="text-center mb-8">
-            <h2 id="faq-heading" className="font-display font-semibold text-[clamp(24px,2.8vw,32px)] text-ink mb-2">
-              Frequently asked questions
-            </h2>
-          </div>
-          <div className="space-y-3">
-            {p.faqs.map((f) => (
-              <details key={f.q} className="group border border-light-grey rounded-[8px] bg-ivory/50 p-5 [&_summary::-webkit-details-marker]:hidden">
-                <summary className="flex items-center justify-between cursor-pointer font-display font-semibold text-ink text-[16px] select-none">
-                  <span>{f.q}</span>
-                  <span className="text-[#167A4E] text-[18px] transition-transform group-open:rotate-180" aria-hidden="true">
-                    ↓
-                  </span>
-                </summary>
-                <p className="mt-3 pt-3 border-t border-light-grey text-[14px] text-mid-grey leading-relaxed">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faqs faqs={p.faqs} />
 
-      {/* ── RELATED CONSULTING SERVICES ── */}
-      <section className="bg-ivory py-s7">
-        <div className="container-tbc">
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <h2 className="font-display font-semibold text-[22px] text-ink mb-2">
-              Related consulting and engineering advice
-            </h2>
-            <p className="text-[14px] text-mid-grey">
-              Need custom integrations, proprietary adaptations, or hands-on implementation? Our engineering team works directly with yours.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {relatedServices.map((s) => (
-              <Link prefetch={false}
-                key={s.href}
-                href={s.href}
-                className="p-5 bg-white rounded-[8px] border border-light-grey hover:border-[#167A4E] hover:shadow-sm transition-all group block"
-              >
-                <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] transition-colors block mb-1">
-                  {s.title}
-                </span>
-                <p className="text-[13px] text-mid-grey leading-relaxed">
-                  {s.blurb}
-                </p>
+      <Block title="Need it adapted to your business?" tone="ivory" intro="Our engineers can connect it to your systems, change how it works, or set it up with your team.">
+        <ul className="space-y-4 text-[16px] text-mid-grey leading-relaxed">
+          {relatedServices.map((s) => (
+            <li key={s.href}>
+              <Link prefetch={false} href={s.href} className="font-display font-semibold text-royal underline-offset-4 hover:underline">
+                {s.title}
               </Link>
-            ))}
-            <Link prefetch={false}
-              href="/"
-              className="p-5 bg-white rounded-[8px] border border-light-grey hover:border-[#167A4E] hover:shadow-sm transition-all group block"
-            >
-              <span className="font-display font-semibold text-[16px] text-ink group-hover:text-[#167A4E] transition-colors block mb-1">
-                Turbo Bytes Consulting overview
-              </span>
-              <p className="text-[13px] text-mid-grey leading-relaxed">
-                Learn about our process-first approach, leadership, and full range of capabilities.
-              </p>
-            </Link>
-          </div>
-        </div>
-      </section>
+              {": "}
+              {s.blurb}
+            </li>
+          ))}
+        </ul>
+      </Block>
     </>
   );
 }

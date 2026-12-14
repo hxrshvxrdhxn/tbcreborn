@@ -224,7 +224,7 @@ export default async function BlogPostPage({ params }: Props) {
               [&_a]:text-royal [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-royal-mid
               [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ul_li]:mb-2
               [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_ol_li]:mb-2
-              [&_blockquote]:border-l-4 [&_blockquote]:border-gold [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-mid-grey [&_blockquote]:my-8
+              [&_blockquote]:pl-6 [&_blockquote]:text-[19px] [&_blockquote]:text-ink [&_blockquote]:text-mid-grey [&_blockquote]:my-8
               [&_hr]:border-light-grey [&_hr]:my-10
               [&_.table-container]:my-8 [&_.table-container]:overflow-x-auto [&_.table-container]:rounded-lg [&_.table-container]:border [&_.table-container]:border-light-grey [&_.table-container]:bg-white
               [&_table]:w-full [&_table]:border-collapse [&_table]:text-[15px]

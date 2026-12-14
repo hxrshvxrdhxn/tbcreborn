@@ -404,11 +404,11 @@ describe("Hubs Quality Gate — Rule Failure Validations", () => {
     );
 
     expect(getAllByText("CRM Development Cost").length).toBeGreaterThanOrEqual(1);
-    expect(getByText("Key Facts")).toBeInTheDocument();
-    expect(getByText("Cost Bands")).toBeInTheDocument();
+    expect(getByText("Key facts")).toBeInTheDocument();
+    expect(getByText("Cost bands")).toBeInTheDocument();
     expect(getByText("Starter")).toBeInTheDocument();
     expect(getByText("₹3–6 lakh")).toBeInTheDocument();
-    expect(getByText("Our verdict")).toBeInTheDocument();
+    expect(getByText("Our verdict:")).toBeInTheDocument();
     expect(getByText("Custom build pays off for 50+ users.")).toBeInTheDocument();
     expect(getByText("Question 1?")).toBeInTheDocument();
     expect(getByText("Fixture Related")).toBeInTheDocument();

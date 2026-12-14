@@ -104,7 +104,7 @@ export default async function CostIndexPage() {
       <section className="bg-ivory py-16">
         <div className="container-tbc">
           {/* ── ESTIMATOR PROMO CARD ── */}
-          <div className="mb-12 rounded-lg border border-light-grey bg-white p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="mb-12 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <span className="font-sans text-[13px] font-semibold text-royal">
                 Interactive calculator
@@ -136,16 +136,16 @@ export default async function CostIndexPage() {
                 <div key={category} className="border-b border-light-grey pb-10 last:border-b-0 last:pb-0">
                   <h2 className="font-display font-bold text-[22px] text-ink mb-6 flex items-center gap-3">
                     <span>{category}</span>
-                    <span className="text-xs font-sans font-normal text-mid-grey px-2.5 py-0.5 rounded-full bg-light-grey/40">
+                    <span className="text-[13px] font-sans font-normal text-mid-grey">
                       {grouped[category].length} {grouped[category].length === 1 ? "guide" : "guides"}
                     </span>
                   </h2>
-                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                     {grouped[category].map((entry) => (
                       <Link
                         key={entry.slug}
                         href={`/cost/${entry.slug}`}
-                        className="block p-6 rounded-lg border border-light-grey bg-white hover:border-royal hover:shadow-md transition-all group"
+                        className="block group"
                       >
                         <h3 className="font-display font-semibold text-[18px] text-ink group-hover:text-royal transition-colors mb-2">
                           {entry.title}

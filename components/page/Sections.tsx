@@ -79,12 +79,14 @@ export function Block({
   title,
   intro,
   tone = "white",
+  aside,
   children,
 }: {
   id?: string;
   title: ReactNode;
   intro?: ReactNode;
   tone?: "white" | "ivory";
+  aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -94,6 +96,7 @@ export function Block({
           <div>
             <h2 className="font-display font-bold text-[clamp(26px,2.6vw,36px)] text-ink leading-[1.15] mb-3 text-balance">{title}</h2>
             {intro && <p className="text-[16px] text-mid-grey leading-relaxed text-pretty">{intro}</p>}
+            {aside && <div className="mt-8">{aside}</div>}
           </div>
           <div>{children}</div>
         </div>

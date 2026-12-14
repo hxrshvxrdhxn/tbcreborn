@@ -55,7 +55,7 @@ export default function FreeAiVisibilityCheckPage() {
                 What you receive in your diagnostic report
               </h2>
               <div className="space-y-6 text-body text-mid-grey leading-relaxed">
-                <div className="border-l-2 border-forest pl-4">
+                <div >
                   <h3 className="font-semibold text-ink text-[16px] mb-1">
                     1. AI Answer Testing
                   </h3>
@@ -64,7 +64,7 @@ export default function FreeAiVisibilityCheckPage() {
                   </p>
                 </div>
 
-                <div className="border-l-2 border-forest pl-4">
+                <div >
                   <h3 className="font-semibold text-ink text-[16px] mb-1">
                     2. Schema and Entity Health
                   </h3>
@@ -73,7 +73,7 @@ export default function FreeAiVisibilityCheckPage() {
                   </p>
                 </div>
 
-                <div className="border-l-2 border-forest pl-4">
+                <div >
                   <h3 className="font-semibold text-ink text-[16px] mb-1">
                     3. Technical Crawl Readiness
                   </h3>
@@ -82,7 +82,7 @@ export default function FreeAiVisibilityCheckPage() {
                   </p>
                 </div>
 
-                <div className="border-l-2 border-forest pl-4">
+                <div >
                   <h3 className="font-semibold text-ink text-[16px] mb-1">
                     4. Practical Recommendations
                   </h3>

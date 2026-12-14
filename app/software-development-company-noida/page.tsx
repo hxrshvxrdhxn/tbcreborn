@@ -116,21 +116,21 @@ export default function LocationPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             
               <Reveal delay={0}>
-                <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
+                <article className="h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">What Noida businesses ask us for most</h3>
                   <p className="text-body text-mid-grey leading-relaxed">Replacing spreadsheets and WhatsApp coordination with proper workflow systems; field and sales apps for distributed teams; AI assistants on company knowledge; and integration between Tally, CRM and operations.</p>
                 </article>
               </Reveal>
             
               <Reveal delay={0.1}>
-                <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
+                <article className="h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">How we engage</h3>
                   <p className="text-body text-mid-grey leading-relaxed">A discovery workshop at your office, a fixed-price first phase, and working software every two weeks.</p>
                 </article>
               </Reveal>
             
               <Reveal delay={0.2}>
-                <article className="bg-white border border-light-grey rounded p-8 shadow-card h-full">
+                <article className="h-full">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug mb-4">Why not a large IT company?</h3>
                   <p className="text-body text-mid-grey leading-relaxed">Large vendors are built for large contracts. Founder-led companies of 30 to 300 people need senior attention, fast decisions and a partner who understands operations as well as code. That is who we are.</p>
                 </article>
@@ -146,56 +146,56 @@ export default function LocationPage() {
         <div className="container-tbc">
           <div className="text-center max-w-2xl mx-auto mb-s6">
             <Reveal>
-              <h2 className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">Frequently Asked Questions</h2>
+              <h2 className="font-display font-bold text-[clamp(28px,3vw,36px)] text-ink leading-[1.2] mb-6">Common questions</h2>
             </Reveal>
           </div>
           <div className="max-w-3xl mx-auto space-y-3">
             
               <Reveal delay={0}>
-                <details className="group border border-light-grey rounded bg-ivory/50 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] hover:bg-ivory select-none rounded transition-colors">
+                <details className="group py-5 border-b border-light-grey last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-ink text-[17px] select-none">
                     <span>Are you based in Noida?</span>
                     <span className="text-gold group-open:rotate-180 transition-transform duration-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Our office is at Kasana Tower, Alpha I, Greater Noida, about 30 minutes from central Noida. We meet clients on site for workshops and launches.</div>
+                  <div className="mt-3 text-[15px] text-mid-grey leading-relaxed">Our office is at Kasana Tower, Alpha I, Greater Noida, about 30 minutes from central Noida. We meet clients on site for workshops and launches.</div>
                 </details>
               </Reveal>
             
               <Reveal delay={0.06}>
-                <details className="group border border-light-grey rounded bg-ivory/50 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] hover:bg-ivory select-none rounded transition-colors">
+                <details className="group py-5 border-b border-light-grey last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-ink text-[17px] select-none">
                     <span>Which industries do you serve in Noida?</span>
                     <span className="text-gold group-open:rotate-180 transition-transform duration-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Manufacturing, distribution, professional services, education and technology companies.</div>
+                  <div className="mt-3 text-[15px] text-mid-grey leading-relaxed">Manufacturing, distribution, professional services, education and technology companies.</div>
                 </details>
               </Reveal>
             
               <Reveal delay={0.12}>
-                <details className="group border border-light-grey rounded bg-ivory/50 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] hover:bg-ivory select-none rounded transition-colors">
+                <details className="group py-5 border-b border-light-grey last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-ink text-[17px] select-none">
                     <span>Can you take over an existing software project?</span>
                     <span className="text-gold group-open:rotate-180 transition-transform duration-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">Yes. We start with a code and architecture review so you know what you have.</div>
+                  <div className="mt-3 text-[15px] text-mid-grey leading-relaxed">Yes. We start with a code and architecture review so you know what you have.</div>
                 </details>
               </Reveal>
             
               <Reveal delay={0.18}>
-                <details className="group border border-light-grey rounded bg-ivory/50 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex items-center justify-between cursor-pointer p-6 font-display font-bold text-ink text-[17px] hover:bg-ivory select-none rounded transition-colors">
+                <details className="group py-5 border-b border-light-grey last:border-b-0 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-ink text-[17px] select-none">
                     <span>What does a project cost?</span>
                     <span className="text-gold group-open:rotate-180 transition-transform duration-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </span>
                   </summary>
-                  <div className="p-6 pt-0 font-sans text-[15px] text-mid-grey leading-relaxed bg-ivory/50 rounded-b">It depends on scope. See our guide to <Link href="/blog/how-much-does-custom-software-development-cost-in-india-in-2026" className="text-gold hover:underline">custom software costs in India</Link>.</div>
+                  <div className="mt-3 text-[15px] text-mid-grey leading-relaxed">It depends on scope. See our guide to <Link href="/blog/how-much-does-custom-software-development-cost-in-india-in-2026" className="text-gold hover:underline">custom software costs in India</Link>.</div>
                 </details>
               </Reveal>
             

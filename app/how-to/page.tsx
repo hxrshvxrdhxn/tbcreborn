@@ -77,7 +77,7 @@ export default async function HowToLanding() {
               <li key={guide.id}>
                 <Link
                   href={`/how-to/${guide.slug}`}
-                  className="block p-6 h-full bg-white rounded-[8px] border border-light-grey hover:border-gold hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
+                  className="block h-full group"
                 >
                   <div className="text-xs text-royal font-semibold mb-2">
                     {guide.category}

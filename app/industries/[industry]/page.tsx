@@ -93,7 +93,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {ind.processes.map((p, i) => (
               <Reveal key={p.name} delay={Math.min(i * 0.05, 0.25)}>
-                <article className="bg-white border border-light-grey rounded-[8px] p-7 h-full flex flex-col gap-4">
+                <article className="p-7 h-full flex flex-col gap-4">
                   <h3 className="font-display font-bold text-[20px] text-ink leading-snug">{p.name}</h3>
                   <div>
                     <p className="text-[12px] font-semibold text-mid-grey mb-1">Today</p>
@@ -148,7 +148,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               ["We listen", "A conversation with you to agree the one process that costs the business most."],
-              ["We learn", "Days with the people who run it, so the software fits the real work, exceptions included."],
+              ["We learn", "Days with the people who run it, so the software fits how the work is actually done, exceptions included."],
               ["We build and stay", "We build it, deploy it, train the team and look after it through AMC and maintenance."],
             ].map(([t, d], i) => (
               <li key={t} className="rounded-[8px] border border-light-grey p-7">

@@ -78,7 +78,7 @@ export default function BookConsultationClient() {
               <h2 className="font-display font-bold text-[26px] text-ink leading-[1.25] mb-6">
                 Pick a time that works for you
               </h2>
-              <div className="bg-white rounded-[8px] border border-light-grey shadow-card overflow-hidden w-full">
+              <div className="overflow-hidden w-full">
                 <div
                   className="calendly-inline-widget w-full"
                   data-url={CALENDLY_URL}
