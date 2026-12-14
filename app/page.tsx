@@ -132,14 +132,14 @@ const FLOORS: { n: string; title: string; text: string; href: string; signal: Si
 const heroVideoSchema = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  name: "Turbo Bytes Consulting: we build the brain behind your business",
+  name: "Your company brain, in 30 seconds | Turbo Bytes Consulting",
   description:
-    "What TBC does in 30 seconds: a private AI model trained on your company data, the company brain, with automation and tools built around it.",
-  thumbnailUrl: "https://turbobytesconsulting.com/videos/tbc-what-we-do-poster.jpg",
-  uploadDate: "2026-12-02",
-  duration: "PT31S",
-  contentUrl: "https://www.youtube.com/watch?v=JSyYLWjX9D4",
-  embedUrl: "https://www.youtube-nocookie.com/embed/JSyYLWjX9D4",
+    "Your company brain is a private AI model trained on your own documents and records, running on your own servers. It answers questions with the source attached, builds your reports and runs routine work end to end.",
+  thumbnailUrl: "https://turbobytesconsulting.com/videos/tbc-brain-reel-poster.jpg",
+  uploadDate: "2026-12-14",
+  duration: "PT34S",
+  contentUrl: "https://www.youtube.com/shorts/PZHthOXvXy8",
+  embedUrl: "https://www.youtube-nocookie.com/embed/PZHthOXvXy8",
   publisher: { "@id": "https://turbobytesconsulting.com/#organization" },
 };
 
@@ -200,9 +200,10 @@ export default function HomePage() {
           </div>
           <figure className="w-full">
             <YouTubeLite
-              id="JSyYLWjX9D4"
-              title="Turbo Bytes Consulting: we build the brain behind your business"
-              poster="/videos/tbc-what-we-do-poster.jpg"
+              id="PZHthOXvXy8"
+              title="Your company brain, in 30 seconds"
+              poster="/videos/tbc-brain-reel-poster.jpg"
+              isShort={true}
             />
           </figure>
         </div>
