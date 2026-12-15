@@ -30,17 +30,14 @@ export async function POST(req: NextRequest) {
     if (action === "reject") {
       await prisma.post.delete({ where: { slug } });
 
-      const origin =
-        process.env.VERCEL_ENV === "production"
-          ? "https://turbobytesconsulting.com"
-          : process.env.VERCEL_URL
-            ? `https://${process.env.VERCEL_URL}`
-            : "http://localhost:3000";
+      // The site calls itself on its own port, the way the server's cron jobs do.
+      const origin = process.env.INTERNAL_ORIGIN || "http://127.0.0.1:3000";
       const generateUrl = `${origin}/api/cron/generate-blog`;
       
       const genReq = await fetch(generateUrl, {
         headers: {
-          authorization: `Bearer ${process.env.CRON_SECRET || ""}`
+          authorization: `Bearer ${process.env.CRON_SECRET || ""}`,
+          host: "turbobytesconsulting.com",
         }
       });
 

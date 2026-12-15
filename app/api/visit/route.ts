@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     }
 
     const visitor = visitorKey(ip, ua, day);
-    const country = req.headers.get("x-vercel-ip-country") || null;
+    const country: string | null = null; // no country header on the own server
     const ref = typeof rawBody.ref === "string" ? refHost(rawBody.ref.slice(0, 500)) : null;
 
     await Promise.all([
