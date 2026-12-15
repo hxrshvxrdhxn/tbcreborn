@@ -1,7 +1,8 @@
 # Sunscout on this server: copy to /opt/apps/sunscout/src/deploy/selfhost/compose.override.yml.
 # The website's Caddy holds ports 80/443, so Sunscout's own Caddy only listens on this server
-# (127.0.0.1) and serves plain HTTP. Set CADDY_TLS="auto_https off" in Sunscout's .env: Caddy then
-# serves every site on its HTTPS port without certificates, and that port is mapped to 127.0.0.1:8443.
+# (127.0.0.1). Set CADDY_TLS=local_certs in Sunscout's .env: Caddy then serves every site on its
+# HTTPS port with its own test certificates, mapped to 127.0.0.1:8443, and the website's Caddy
+# (apps/sunscout/front.caddy) forwards to it.
 services:
   caddy:
     ports: !override

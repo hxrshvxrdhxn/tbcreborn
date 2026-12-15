@@ -1,7 +1,16 @@
 # Sunscout: the website's Caddy terminates HTTPS for every Sunscout host and hands the request,
-# with its original host name, to Sunscout's own Caddy on 127.0.0.1:8443 (plain HTTP).
+# with its original host name, to Sunscout's own Caddy on 127.0.0.1:8443.
+# Sunscout's Caddy runs with CADDY_TLS=local_certs (its own test certificates), because Caddy keeps
+# TLS on its HTTPS port for bare host names even with auto_https off. That hop never leaves this
+# server, so the certificate check is skipped there; visitors still get Let's Encrypt from this Caddy.
 sunscout.in, www.sunscout.in, api.sunscout.in,
 ornate.sunscout.in, demo.sunscout.in, greenchip.sunscout.in, tn-solar.sunscout.in, raymagic.sunscout.in, roc-energy.sunscout.in,
 help.sunscout.in, help-ornate.sunscout.in, help-tn-solar.sunscout.in, help-greenchip.sunscout.in, help-raymagic.sunscout.in {
-	reverse_proxy 127.0.0.1:8443
+	reverse_proxy https://127.0.0.1:8443 {
+		header_up Host {host}
+		transport http {
+			tls_server_name {host}
+			tls_insecure_skip_verify
+		}
+	}
 }
