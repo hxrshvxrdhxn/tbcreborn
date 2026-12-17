@@ -143,7 +143,7 @@ export const KB: KbEntry[] = [
     id: "contact",
     q: "How can I contact you?",
     keywords: "contact phone email call whatsapp talk reach number address location where",
-    a: "Email harshvardhan@turbobytesconsulting.com, WhatsApp or call +91 93547 84377, or book a 30-minute call. We are based in Greater Noida and work with clients across India and abroad.",
+    a: "Email info@turbobytesconsulting.com, WhatsApp or call +91 93547 84377, or book a 30-minute call. We are based in Greater Noida and work with clients across India and abroad.",
     href: "/contact",
     label: "Contact",
   },

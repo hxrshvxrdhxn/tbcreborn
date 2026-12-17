@@ -89,7 +89,7 @@ export default async function HowToGuidePage({ params }: { params: { slug: strin
     "description": guide.seoDescription || guide.content.substring(0, 160).replace(/\n/g, ' '),
     "url": canonicalUrl,
     "author": {
-      "@id": "https://turbobytesconsulting.com/#harsh"
+      "@id": "https://turbobytesconsulting.com/#organization"
     },
     "publisher": {
       "@id": "https://turbobytesconsulting.com/#organization"
@@ -157,7 +157,7 @@ export default async function HowToGuidePage({ params }: { params: { slug: strin
             {guide.title}
           </h1>
           <p className="font-sans text-sm text-mid-grey mt-3">
-            By Harshvardhan Chauhan, updated {updatedDate}
+            By the TBC team, updated {updatedDate}
           </p>
         </header>
 

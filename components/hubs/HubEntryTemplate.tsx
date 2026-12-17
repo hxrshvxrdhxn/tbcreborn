@@ -133,7 +133,7 @@ export default function HubEntryTemplate({
           headline: entry.title,
           description: entry.seoDescription || entry.summary,
           author: {
-            "@id": "https://turbobytesconsulting.com/#harsh",
+            "@id": "https://turbobytesconsulting.com/#organization",
           },
           publisher: {
             "@id": "https://turbobytesconsulting.com/#organization",
@@ -155,7 +155,7 @@ export default function HubEntryTemplate({
           headline: entry.title,
           description: entry.seoDescription || entry.summary,
           author: {
-            "@id": "https://turbobytesconsulting.com/#harsh",
+            "@id": "https://turbobytesconsulting.com/#organization",
           },
           publisher: {
             "@id": "https://turbobytesconsulting.com/#organization",

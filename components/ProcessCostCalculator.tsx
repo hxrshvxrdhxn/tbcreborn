@@ -100,7 +100,7 @@ export default function ProcessCostCalculator() {
           {state === "sent" ? (
             <div role="status">
               <p className="font-display font-bold text-[20px] text-ink mb-2">Thank you. We have your numbers.</p>
-              <p className="text-[15px] text-mid-grey">Harsh will reply within one working day with how we would approach this process and what it would take.</p>
+              <p className="text-[15px] text-mid-grey">Our team will reply within one working day with how we would approach this process and what it would take.</p>
             </div>
           ) : (
             <form onSubmit={submit} className="flex flex-col gap-3">
@@ -114,7 +114,7 @@ export default function ProcessCostCalculator() {
               <button type="submit" disabled={state === "sending"} className="btn-primary justify-center py-3.5 mt-1 disabled:opacity-60">
                 {state === "sending" ? "Sending…" : "Send me a plan"}
               </button>
-              {state === "error" && <p className="text-[14px] text-[#B42318]">That did not go through. Please email harshvardhan@turbobytesconsulting.com or call +91 93547 84377.</p>}
+              {state === "error" && <p className="text-[14px] text-[#B42318]">That did not go through. Please email info@turbobytesconsulting.com or call +91 93547 84377.</p>}
             </form>
           )}
         </div>
