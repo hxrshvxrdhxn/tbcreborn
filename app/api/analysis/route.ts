@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid form data." }, { status: 400 });
     }
     return NextResponse.json(
-      { error: "Something went wrong. Please email harshvardhan@turbobytesconsulting.com or call +91 93547 84377." },
+      { error: "Something went wrong. Please email info@turbobytesconsulting.com or call +91 93547 84377." },
       { status: 500 }
     );
   }

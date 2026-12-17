@@ -52,7 +52,7 @@ export default function BrainAssistant() {
         ? { role: "bot", text: entry.a, entry }
         : {
             role: "bot",
-            text: "That isn't covered on this website, so I won't guess. Ask Harsh directly on WhatsApp and you'll get a reply from a person.",
+            text: "That isn't covered on this website, so I won't guess. Ask our team on WhatsApp and a person will reply.",
             entry: null,
           },
     ]);

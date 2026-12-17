@@ -134,9 +134,7 @@ export default async function BlogPostPage({ params }: Props) {
     "datePublished": (post as any).publishedAt || new Date(post.date).toISOString(),
     "dateModified": (post as any).updatedAt ? new Date((post as any).updatedAt).toISOString() : ((post as any).publishedAt || new Date(post.date).toISOString()),
     "author": {
-      "@id": "https://turbobytesconsulting.com/#harsh",
-      "@type": "Person",
-      "name": "Harshvardhan Chauhan"
+      "@id": "https://turbobytesconsulting.com/#organization"
     },
     "publisher": {
       "@id": "https://turbobytesconsulting.com/#organization"
@@ -244,13 +242,13 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mx-auto max-w-[760px] flex items-start gap-4">
             <div className="flex-1">
               <p className="font-display font-bold text-[18px] text-ink mb-1">
-                Harshvardhan Chauhan
+                The TBC team
               </p>
               <p className="font-sans text-[14px] text-mid-grey font-medium mb-3">
-                Founder, Turbo Bytes Consulting
+                Turbo Bytes Consulting
               </p>
               <p className="font-sans text-[15px] text-ink/80 leading-relaxed mb-3 text-balance">
-                Harshvardhan specialises in operational architecture and AI integration for mid-sized firms. He works directly with founders to remove friction and build systems that scale.
+                Our team builds private AI and process software for mid-sized firms, working directly with owners and their teams to remove manual work and build systems that scale.
               </p>
               <Link prefetch={false} href="/about" className="font-sans text-[14px] text-royal font-semibold hover:text-royal-mid underline underline-offset-2">
                 Read more about our approach
