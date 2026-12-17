@@ -8,6 +8,7 @@ import MobileActionBar from "@/components/MobileActionBar";
 import CookieBanner from "@/components/CookieBanner";
 import VisitBeacon from "@/components/VisitBeacon";
 import StickyCta from "@/components/StickyCta";
+import ScrollMotion from "@/components/ScrollMotion";
 import BackToTop from "@/components/BackToTop";
 import DeferredAnalytics from "@/components/DeferredAnalytics";
 import GTMTracker from "@/components/GTMTracker";
@@ -111,6 +112,7 @@ export default function RootLayout({
         <ExitOffer />
         <MobileActionBar />
         <BackToTop />
+        <ScrollMotion />
         <CookieBanner />
         <VisitBeacon />
 

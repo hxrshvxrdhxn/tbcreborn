@@ -179,6 +179,8 @@ export default async function BlogPostPage({ params }: Props) {
       <script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
       {faqSchema && <script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />}
 
+      <div className="read-progress" aria-hidden="true" />
+
       {/* ── BREADCRUMB ── */}
       <nav aria-label="Breadcrumb" className="bg-white">
         <div className="container-tbc py-3">
@@ -233,6 +235,7 @@ export default async function BlogPostPage({ params }: Props) {
               [&_tbody_tr:nth-child(even)]:bg-[#F6F5F1]
               [&_tbody_tr:hover]:bg-ivory/60
             "
+            data-prose
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </div>

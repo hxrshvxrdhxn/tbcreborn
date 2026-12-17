@@ -198,7 +198,7 @@ export default function HomePage() {
               One private model trained on your company&apos;s data, with the automation and tools your team uses built around it.
             </p>
           </div>
-          <figure className="w-full">
+          <figure className="w-full scroll-zoom">
             <YouTubeLite
               id="PZHthOXvXy8"
               title="Your company brain, in 30 seconds"
