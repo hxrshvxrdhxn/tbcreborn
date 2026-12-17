@@ -509,3 +509,68 @@ main h1 ~ * ~ * ~ * { animation-delay: 440ms; }
 .tone-contact section.bg-forest :is(.text-royal, .text-royal-mid, .text-gold) { color: #8FD3AE; }
 .tone-contact .btn-gold { background-color: #13563A; color: #FFFFFF; }
 .tone-contact .btn-gold:hover { background-color: #0E4430; }
+
+/* ── Scroll motion ──
+   Set up by components/ScrollMotion.tsx, which only marks blocks below the first screen, only when
+   scripts run, and never for reduced motion. Only the hidden state is styled here: when a block comes
+   into view it returns to its own styles, so anything with its own transform keeps it. */
+:root { --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1); }
+html.motion-ok [data-anim] {
+  transition:
+    opacity 760ms var(--ease-out-soft),
+    transform 900ms var(--ease-out-soft),
+    clip-path 900ms var(--ease-out-soft),
+    filter 760ms var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+html.motion-ok [data-anim="rise"]:not(.is-in) { opacity: 0; transform: translate3d(0, 22px, 0); }
+html.motion-ok [data-anim="card"]:not(.is-in) { opacity: 0; transform: translate3d(0, 34px, 0) scale(0.97); }
+html.motion-ok [data-anim="zoom"]:not(.is-in) { opacity: 0; transform: scale(0.93); }
+/* Headings rise out of a mask, like the reel's captions. */
+html.motion-ok [data-anim="text"] { clip-path: inset(-0.3em -0.3em -0.3em -0.3em); }
+html.motion-ok [data-anim="text"]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 0.45em, 0);
+  clip-path: inset(0 0 100% 0);
+  filter: blur(3px);
+}
+@media print {
+  [data-anim] { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
+}
+
+/* Scroll-linked touches where the browser supports them; elsewhere the page is simply still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The giant background word drifts slowly sideways as its band passes. */
+    @keyframes bgDrift { from { translate: 5% 0; } to { translate: -5% 0; } }
+    .poster-bgword { animation: bgDrift linear both; animation-timeline: view(); }
+
+    /* Featured media zooms in to full size as it enters, then eases back a touch as it leaves. */
+    @keyframes scrollZoom {
+      0%   { scale: 0.88; opacity: 0.4; }
+      35%  { scale: 1;    opacity: 1; }
+      75%  { scale: 1;    opacity: 1; }
+      100% { scale: 0.96; opacity: 0.85; }
+    }
+    .scroll-zoom { animation: scrollZoom linear both; animation-timeline: view(); }
+  }
+}
+
+/* Reading progress on articles: a thin blue line under the top edge. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes readProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .read-progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+      background: #2F5BFF; transform-origin: 0 50%;
+      animation: readProgress linear both; animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+  }
+}
+
+/* Video posters ease in a little on hover, inside their frame. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button.group > img.object-cover { transition: transform 700ms var(--ease-out-soft); }
+  button.group:hover > img.object-cover { transform: scale(1.035); }
+}

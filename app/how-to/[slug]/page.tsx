@@ -130,6 +130,7 @@ export default async function HowToGuidePage({ params }: { params: { slug: strin
 
   return (
     <article className="bg-ivory min-h-screen pt-24 pb-20">
+      <div className="read-progress" aria-hidden="true" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -183,6 +184,7 @@ export default async function HowToGuidePage({ params }: { params: { slug: strin
             [&_tbody_tr:nth-child(even)]:bg-[#F6F5F1]
             [&_tbody_tr:hover]:bg-ivory/60
           "
+          data-prose
           dangerouslySetInnerHTML={{ __html: wrappedHtml }} 
         />
       </div>
