@@ -24,7 +24,7 @@ Rules for every post:
 | 7 | AI for packaging industry | Quoting Cartons in Minutes: AI for Packaging Companies | /industries/packaging-printing | done 2026-12-15 quoting-cartons-in-minutes-ai-for-packaging-companies |
 | 8 | AI for CA firms India | How CA Firms Can Use Private AI Without Risking Client Data | /industries/professional-services | done 2026-12-16 how-ca-firms-can-use-private-ai-without-risking-client-data |
 | 9 | knowledge management for small business | When Your Best Employee Leaves, Does Their Knowledge Leave Too? | /industries/engineering-fabrication | done 2026-12-17 when-your-best-employee-leaves-does-their-knowledge-leave-too |
-| 10 | AI quotation software India | Faster Quotations: Using Your Past Quotes to Price New Enquiries | /industries/engineering-fabrication | todo |
+| 10 | AI quotation software India | Faster Quotations: Using Your Past Quotes to Price New Enquiries | /industries/engineering-fabrication | done 2026-12-18 faster-quotations-using-your-past-quotes-to-price-new-enquiries |
 | 11 | AI for distributors and dealers | Which Dealers Ordered Less This Month? AI for Distribution Businesses | /industries/distribution | todo |
 | 12 | AI for pharma batch records | Finding Any Batch in Seconds: AI for Chemical and Pharma Records | /industries/chemicals-pharma | todo |
 | 13 | AI for logistics companies India | Lane Rates, PODs and Payments: AI for Transport Companies | /industries/logistics | todo |
