@@ -1,0 +1,100 @@
+---
+title: "Finding Any Batch in Seconds: AI for Chemical and Pharma Records"
+date: "21 December 2026"
+category: "AI"
+readTime: "6 min read"
+excerpt: "A private AI model trained on your batch records, COAs, raw material receipts and complaint files can find any batch, show what went into it and where it went, with the source documents attached. Here is how it works for chemical and pharma makers, what it should never do, and what to prepare first."
+status: "published"
+publishedAt: "21 December 2026"
+---
+
+A private AI model trained on your own batch manufacturing records, certificates of analysis, raw material receipts and dispatch documents can answer questions like "which batches used this lot of solvent?" or "show me every batch of this product that was reworked last year" in plain language. It shows the records it used, so your QA team can check them. It runs on your own server, so formulations and customer details stay with you. It finds and reads records; it does not release, approve or change them.
+
+## Why does finding a batch take so long today?
+
+In most chemical and pharma companies, the information about one batch is spread across several places. The batch record sits in a file or a scanned PDF. The QC results sit in a lab register or a LIMS export. The raw material receipt and its COA from the supplier sit with stores or purchase. The dispatch details sit in the ERP or in Tally.
+
+When a customer complaint comes in, or an auditor asks a question, someone has to walk through each of those places by hand. If the person who knows where things are is on leave, the search takes longer. The records are all there. The time goes into connecting them.
+
+That connecting work is what a company brain is good at.
+
+## What is a "company brain" for batch records?
+
+It is an AI model trained on your own documents, running on a server you control. Your QA, QC and production staff ask it questions in ordinary language, the way they would ask a senior colleague. It answers with the batch numbers, dates and values it found, and it links each answer to the page of the source document.
+
+It is not a public chatbot. It does not learn from other companies' data, and your records are not sent to an outside AI service. We have written separately about [why pasting company data into ChatGPT is a risk](/blog/is-it-safe-to-put-company-data-into-chatgpt), which matters even more when the data is a formulation or a regulated record.
+
+## What questions can it answer?
+
+The useful questions are the ones your team already asks, but which take an hour of searching today. For example:
+
+- Which finished batches used raw material lot X from this supplier?
+- Where did batch Y go: which customers, which invoices, which dates?
+- Show me every batch of this product where assay was close to the lower limit.
+- Which batches had a deviation recorded during granulation in the last six months?
+- What did we tell the customer the last time they complained about colour, and which batch was it?
+- Which supplier COAs for this material are missing a residual solvent result?
+
+Each answer comes with the batch record pages, QC entries and invoices it was drawn from. If the records do not contain the answer, it should say so plainly instead of guessing.
+
+## What should it never do?
+
+This part matters more in regulated manufacturing than anywhere else. A batch record is evidence, and the people who sign it are accountable for it. So the rules for an AI on these records are strict:
+
+| The AI can | The AI must not |
+|---|---|
+| Find batches, lots and documents across systems | Release, approve or reject a batch |
+| Show what went into a batch and where it went | Change, correct or delete any record |
+| Summarise deviations, complaints and CAPAs it finds | Decide whether a deviation is critical |
+| Point out a missing value or a mismatch | Fill in a missing value or "fix" a mismatch |
+| Draft a reply for a person to check and send | Send anything to a customer or regulator |
+| Answer "I could not find this" | Guess when the records are silent |
+
+Read-only access is the simplest way to enforce most of this. The AI reads copies or exports of your records and has no write access to your ERP, LIMS or document system. Every answer shows its source, so a person checks before anything is acted on.
+
+None of this replaces your quality system. It is a faster way to search the records your quality system already produces.
+
+## Where does it save the most time?
+
+In chemical and pharma companies, a few moments put the most pressure on record searches.
+
+**Complaints and recalls.** When a complaint names a batch, the first questions are always the same: what went into it, which other batches share those materials, and where did they all go. Tracing that by hand across stores, production and dispatch is slow. A company brain can put the chain together in one answer, with documents attached, for QA to verify.
+
+**Audits and customer visits.** Auditors ask for records in an order that rarely matches how they are filed. Being able to ask "show me the batches of this product made on this line in March, with their cleaning records" saves the frantic search through binders.
+
+**Annual product reviews.** Pulling every batch of a product for the year, with its results, deviations and changes, is a large manual exercise. The AI can gather the records into one place for the reviewer to work from. The review itself, and its conclusions, stay with your QA team.
+
+**Supplier questions.** When a supplier changes a site or a process, you need to know which of your batches used their material. That is a lookup across receipts and batch records, and it is exactly the kind of lookup the AI does well.
+
+## What do you need to prepare?
+
+You do not need perfect data to start, but you do need to know where your records are. Before a project, it helps to work through this checklist:
+
+- **Batch records:** are they digital, scanned, or on paper? Scanned is fine if the scans are readable.
+- **QC results:** do they live in a LIMS, in spreadsheets, or in registers? Can you export them?
+- **Raw material receipts:** are supplier lot numbers recorded against your internal lot numbers?
+- **Dispatch:** can an invoice be linked to a batch number, or only to a product?
+- **Deviations, complaints and CAPAs:** are they in one log, or spread across emails and files?
+- **Naming:** does the same product or material have more than one name or code across systems?
+- **Access:** who should be able to ask questions about which products and sites?
+- **A server:** do you have, or can you buy, a machine to run the model inside your premises or private cloud?
+
+If some of these answers are "it depends" or "nobody knows", that is normal. It tells you where the first weeks of work will go. Our [AI readiness score](/ai-readiness-score) asks similar questions and gives you a short report on where to begin.
+
+## Does it work with older or scanned records?
+
+Usually, yes, within limits. Clean scans of typed or printed batch records can be read reliably. Handwritten entries are harder and need checking. The sensible approach is to start with the records that are already digital, prove the value on a recent year of batches, and then decide how far back to go.
+
+It is better to be honest about a gap than to hide it. If a value in an old scan could not be read with confidence, the answer should say that and show the page, so a person can look.
+
+## How is this different from a LIMS or a QMS?
+
+A LIMS or QMS is where records are created and controlled. It has fixed screens and reports designed around workflows: test entry, approvals, change control.
+
+A company brain sits alongside those systems and reads across all of them. Its strength is the question nobody built a report for, especially when the answer needs information from three different systems at once. It does not replace your LIMS, your QMS or your ERP, and it should not be used to create or approve records in them.
+
+To see how this fits the wider work of a chemical or pharma company, including formulations, regulatory files and customer specifications, visit our [chemicals and pharma industry page](/industries/chemicals-pharma).
+
+## How can you try it without risk?
+
+We build a working demo on sample batch records, QC results, receipts and dispatch documents shaped like your products, so your QA head can ask the questions they ask during a complaint or an audit and see the source behind every answer. No real records leave your premises for the demo. [Request a free company brain demo](/free-ai-brain-demo).

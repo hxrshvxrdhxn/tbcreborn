@@ -26,7 +26,7 @@ Rules for every post:
 | 9 | knowledge management for small business | When Your Best Employee Leaves, Does Their Knowledge Leave Too? | /industries/engineering-fabrication | done 2026-12-17 when-your-best-employee-leaves-does-their-knowledge-leave-too |
 | 10 | AI quotation software India | Faster Quotations: Using Your Past Quotes to Price New Enquiries | /industries/engineering-fabrication | done 2026-12-18 faster-quotations-using-your-past-quotes-to-price-new-enquiries |
 | 11 | AI for distributors and dealers | Which Dealers Ordered Less This Month? AI for Distribution Businesses | /industries/distribution | done 2026-12-19 which-dealers-ordered-less-this-month-ai-for-distribution-businesses |
-| 12 | AI for pharma batch records | Finding Any Batch in Seconds: AI for Chemical and Pharma Records | /industries/chemicals-pharma | todo |
+| 12 | AI for pharma batch records | Finding Any Batch in Seconds: AI for Chemical and Pharma Records | /industries/chemicals-pharma | done 2026-12-21 finding-any-batch-in-seconds-ai-for-chemical-and-pharma-records |
 | 13 | AI for logistics companies India | Lane Rates, PODs and Payments: AI for Transport Companies | /industries/logistics | todo |
 | 14 | AI for construction companies | BOQs, Site Reports and Buyer Dues: AI for Builders | /industries/construction-real-estate | todo |
 | 15 | cost of AI implementation small business | What Decides the Cost of an AI Project (and What Does Not) | /industries | todo |
