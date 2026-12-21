@@ -4,9 +4,12 @@ import BrainSphere from "@/components/BrainSphere";
 import { SIGNAL, type Signal } from "@/lib/colours";
 import { PosterMeta } from "@/components/page/Sections";
 import YouTubeLite from "@/components/YouTubeLite";
-import LlmFlowDiagram from "@/components/LlmFlowDiagram";
+import HeiliFlow from "@/components/heili/HeiliFlow";
+import CompanyMap from "@/components/heili/CompanyMap";
+import Icon from "@/components/heili/Icon";
+import { IconGrid, StepRail } from "@/components/heili/IconGrid";
 import { BrainRoadmap, RetainerPricing } from "@/components/page/BrainSections";
-import { BRAIN_NAME, BRAIN_TAGLINE } from "@/lib/brainPlan";
+import { BRAIN_NAME, BRAIN_TAGLINE, LAUNCH_MODEL } from "@/lib/brainPlan";
 
 const TITLE = "Heili by TBC: Every Company Deserves Its Own Brain | Turbo Bytes Consulting";
 const DESCRIPTION =
@@ -99,33 +102,26 @@ const faqSchema = {
 
 export const revalidate = 300;
 
-const DELIVERS = [
-  { title: "Decision support", text: "Ask a business question and get an answer from your own records, with the source attached." },
-  { title: "Forecasting", text: "See demand, cash flow, delays and risk coming from your own operating history." },
-  { title: "Reporting", text: "Dashboards and weekly management reports built automatically, every figure traceable to its source." },
-  { title: "Process automation", text: "Follow-ups, approvals, reminders and reconciliations run end to end, with people reviewing exceptions." },
-];
 
 const COMPARE = [
-  { topic: "What it knows", general: "The public internet, nothing about your products, prices or procedures", own: "Your documents, records and operating history" },
-  { topic: "Where your data goes", general: "Pasted into a third-party service", own: "Stays on your servers or a private cloud in your name" },
-  { topic: "Can you check an answer", general: "No source you can verify", own: "Every answer cites the record it came from" },
-  { topic: "Who else has it", general: "Every competitor", own: "Only you, and it improves as your business changes" },
+  { topic: "What it knows", general: "The public internet", own: "Your records and history" },
+  { topic: "Where your data goes", general: "Someone else's cloud", own: "Stays on your server" },
+  { topic: "Can you check it", general: "No source", own: "Source on every answer" },
+  { topic: "Who else has it", general: "Every competitor", own: "Only you" },
 ];
 
-const TRUST = [
-  { title: "Where it runs", text: "On servers you own, or in a private cloud account in your company's name." },
-  { title: "What it learns from", text: "Only your data, and your data never trains a public model or another client's model." },
-  { title: "Who holds the keys", text: "Every answer cites its source. The owner sets who sees what and can see every question asked and every approval given." },
-  { title: "Who owns it", text: "You own the model, the code and the data, and can export or delete it at any time." },
+const TRUST: { icon: "server" | "lock" | "key" | "folder"; title: string; text: string }[] = [
+  { icon: "server", title: "Runs on your server", text: "Or a private cloud in your company's name." },
+  { icon: "lock", title: "Learns only from you", text: "Never trains a public or another client's model." },
+  { icon: "key", title: "The owner holds the keys", text: "Who sees what, every question, every approval." },
+  { icon: "folder", title: "You own all of it", text: "Model, code and data. Export or delete any time." },
 ];
 
-const STEPS = [
-  { title: "Understand every function", text: "We talk to every team, from the MD to the interns, to find where knowledge sits and where work stalls." },
-  { title: "Prepare your data", text: "Consolidate, clean and structure documents, records and operating history." },
-  { title: "Train the model", text: "Train a private model on your data and test it against real business questions." },
-  { title: "Automate and integrate", text: "Connect the brain to your systems, automate priority processes and deploy the applications each team needs." },
-  { title: "Operate and improve", text: "Monitor accuracy, retrain as the business changes and extend to further processes." },
+const STEPS: { icon: "users" | "database" | "spark" | "rocket"; title: string; text: string; when: string }[] = [
+  { icon: "users", title: "Talk to every team", text: "From the MD to the interns", when: "Week 1" },
+  { icon: "database", title: "Connect your data", text: "Cleaned, with access set by role", when: "Weeks 2 to 3" },
+  { icon: "spark", title: "Train and test", text: "Checked on 100+ real questions", when: "Weeks 4 to 6" },
+  { icon: "rocket", title: "Go live and grow", text: "30 days of support, then more teams", when: "Weeks 6 to 8" },
 ];
 
 const ALSO = [
@@ -185,7 +181,7 @@ export default function HomePage() {
               <span className="headline-muted">trained on your own records and running on <span className="text-[#7B95FF]">your servers</span></span>
             </h1>
             <p className="hero-2 font-sans text-[18px] text-white/75 leading-relaxed mb-8 max-w-[560px] text-pretty">
-              {BRAIN_NAME} learns your business from its own records, in any industry. Your team gets answers with the source attached, and you hold the keys: who sees what, every question asked, every approval given.
+              {BRAIN_NAME} learns your business from your own records, in any industry. Answers come with the source, and you hold the keys.
             </p>
             <div className="hero-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[56px] px-9 text-center flex items-center justify-center text-[17px]">
@@ -234,28 +230,44 @@ export default function HomePage() {
               Public AI knows the internet, but your business runs on what only you know
             </h2>
             <p className="text-body text-mid-grey text-pretty">
-              General-purpose assistants give every company the same answers and need your data to leave your control.
+              General AI gives every company the same answers.
             </p>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-[15px] border-collapse">
-              <thead>
-                <tr className="border-b-2 border-ink/80">
-                  <th scope="col" className="py-3 pr-4 w-[22%]"><span className="sr-only">Question</span></th>
-                  <th scope="col" className="py-3 pr-4 font-display font-semibold text-mid-grey">General-purpose AI tools</th>
-                  <th scope="col" className="py-3 font-display font-semibold text-royal">Your company brain</th>
-                </tr>
-              </thead>
-              <tbody>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+            <div className="border border-ink/15 bg-paper-light p-6 md:p-8">
+              <p className="mb-6 flex items-center gap-3 font-display font-semibold text-[20px] text-mid-grey">
+                <Icon name="globe" size={26} />
+                General AI tools
+              </p>
+              <ul className="space-y-4">
                 {COMPARE.map((row) => (
-                  <tr key={row.topic} className="border-b border-light-grey align-top">
-                    <th scope="row" className="py-4 pr-4 font-display font-semibold text-ink">{row.topic}</th>
-                    <td className="py-4 pr-4 text-mid-grey leading-relaxed">{row.general}</td>
-                    <td className="py-4 text-ink leading-relaxed">{row.own}</td>
-                  </tr>
+                  <li key={row.topic} className="flex items-start gap-3">
+                    <Icon name="cross" size={22} className="mt-0.5 shrink-0 text-mid-grey" />
+                    <span>
+                      <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-mid-grey">{row.topic}</span>
+                      <span className="block text-[17px] text-mid-grey">{row.general}</span>
+                    </span>
+                  </li>
                 ))}
-              </tbody>
-            </table>
+              </ul>
+            </div>
+            <div className="p-6 md:p-8" style={{ backgroundColor: SIGNAL.blue.fill, color: SIGNAL.blue.ink }}>
+              <p className="mb-6 flex items-center gap-3 font-display font-semibold text-[20px]">
+                <Icon name="medulla" size={26} />
+                {BRAIN_NAME}, your company brain
+              </p>
+              <ul className="space-y-4">
+                {COMPARE.map((row) => (
+                  <li key={row.topic} className="flex items-start gap-3">
+                    <Icon name="check" size={22} className="mt-0.5 shrink-0" />
+                    <span>
+                      <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-white/75">{row.topic}</span>
+                      <span className="block text-[17px] font-semibold">{row.own}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -294,38 +306,25 @@ export default function HomePage() {
         <div className="container-tbc">
           <div className="max-w-3xl mb-12">
             <h2 id="llm-heading" className="font-display font-semibold text-[clamp(30px,3.6vw,52px)] text-white leading-[1.04] tracking-[-0.04em] mb-4 text-balance">
-              From company data <span className="text-[#7B95FF]">to company brain</span>
+              Your records go in. <span className="text-[#7B95FF]">Answers come out.</span>
             </h2>
-            <p className="text-body text-white/70 text-pretty max-w-2xl">
-              The records your teams already keep become one private model, and that model is put to work on decisions and daily processes.
-            </p>
+
           </div>
 
-          <LlmFlowDiagram />
+          <HeiliFlow model={LAUNCH_MODEL} />
         </div>
       </section>
 
-      {/* ── 3. WHAT IT DELIVERS ── */}
-      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="teams-heading">
-        <div className="container-tbc">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-16">
-            <div>
-                            <h2 id="teams-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-                What the brain does for your teams
-              </h2>
-              <p className="text-body text-mid-grey text-pretty">
-                One model that understands your business, available to every function, with access set by role.
-              </p>
-            </div>
-            <dl className="divide-y divide-light-grey border-y border-light-grey">
-              {DELIVERS.map((d) => (
-                <div key={d.title} className="py-5 sm:grid sm:grid-cols-[180px_1fr] sm:gap-6">
-                  <dt className="font-display font-semibold text-[17px] text-ink mb-1 sm:mb-0">{d.title}</dt>
-                  <dd className="text-[15px] text-mid-grey leading-relaxed">{d.text}</dd>
-                </div>
-              ))}
-            </dl>
+      {/* ── 3. WHERE HEILI SITS ── */}
+      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="map-heading">
+        <div className="container-tbc grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-center">
+          <div>
+            <h2 id="map-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
+              Where {BRAIN_NAME} sits <span className="headline-muted">in your company</span>
+            </h2>
+            <p className="text-body text-mid-grey text-pretty">Every team asks the same brain. Each person sees only their part.</p>
           </div>
+          <CompanyMap model={BRAIN_NAME} />
         </div>
       </section>
 
@@ -337,14 +336,7 @@ export default function HomePage() {
               Your data never leaves your control
             </h2>
           </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5 text-[15px] text-white/80 leading-relaxed">
-            {TRUST.map((t) => (
-              <li key={t.title}>
-                <strong className="block font-display font-semibold text-white mb-1">{t.title}</strong>
-                {t.text}
-              </li>
-            ))}
-          </ul>
+          <IconGrid dark cols={4} items={TRUST} />
         </div>
       </section>
 
@@ -444,26 +436,12 @@ export default function HomePage() {
       </section>
 
       {/* ── 6. HOW WE WORK ── */}
-      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="how-we-work-heading">
+      <section className="bg-forest py-s6 md:py-s7" aria-labelledby="how-we-work-heading">
         <div className="container-tbc">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-8 lg:gap-16">
-            <div>
-                            <h2 id="how-we-work-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-                How an engagement runs
-              </h2>
-              <p className="text-body text-mid-grey text-pretty">
-                Five stages from the first conversation to a company brain in daily use.
-              </p>
-            </div>
-            <ol className="list-decimal pl-6 space-y-5 marker:font-display marker:font-semibold marker:text-royal">
-              {STEPS.map((s) => (
-                <li key={s.title} className="pl-2">
-                  <h3 className="font-display font-semibold text-[17px] text-ink mb-1">{s.title}</h3>
-                  <p className="text-[15px] text-mid-grey leading-relaxed">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <h2 id="how-we-work-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-white leading-[1.06] tracking-[-0.035em] mb-12 text-balance">
+            Live in six to eight weeks
+          </h2>
+          <StepRail dark steps={STEPS} />
         </div>
       </section>
 
@@ -518,10 +496,10 @@ export default function HomePage() {
       <section className="cta-field py-s7 text-center">
         <div className="container-tbc">
           <h2 className="font-display font-semibold text-[clamp(32px,4.4vw,60px)] text-white leading-[1.04] tracking-[-0.04em] mb-5 text-balance max-w-4xl mx-auto">
-            See what a company brain could do for your business
+            See what Heili could do for your business
           </h2>
           <p className="text-body text-white mb-8 text-pretty max-w-2xl mx-auto">
-            Book a 30-minute consultation. We will review where your organisation&apos;s knowledge sits and outline what a private model could deliver in a first pilot.
+            A 30-minute call. If it isn&apos;t the right fit, we&apos;ll say so.
           </p>
           <div className="flex flex-col items-center justify-center gap-3">
             <Link prefetch={false} href="/book-consultation" className="btn-ink min-h-[56px] px-10 text-[17px]">

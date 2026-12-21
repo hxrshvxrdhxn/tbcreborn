@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { Breadcrumb, Hero, Block, Items, Steps, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
+import { Breadcrumb, Hero, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
+import HeiliFlow from "@/components/heili/HeiliFlow";
+import AskDemo from "@/components/heili/AskDemo";
+import { IconGrid, StepRail } from "@/components/heili/IconGrid";
 import { BrainRoadmap, RetainerPricing } from "@/components/page/BrainSections";
 import { LAUNCH_MODEL } from "@/lib/brainPlan";
 
@@ -30,22 +33,6 @@ const productSchema = {
   areaServed: "Worldwide",
   description: DESCRIPTION,
 };
-
-const does = [
-  { title: "Learns from your records", text: "Documents, registers, email, spreadsheets and ERP or Tally exports become one private model that knows how your business works." },
-  { title: "Answers with the source", text: "Your team asks in plain language and gets the answer in seconds, with the document or record it came from." },
-  { title: "Routes approvals", text: "Quotes, discounts, purchases and leave go to the right person under rules you set, and nobody approves their own request." },
-  { title: "Gives the owner one view", text: "See who asked what, who approved what and what the brain knows, in one place." },
-  { title: "Shows each person only their part", text: "Access follows each role, so sales sees sales and finance sees finance. Every question is logged." },
-  { title: "Runs on your own server", text: "Your data stays on your premises or in a private cloud in your name, and never trains anyone else's AI." },
-];
-
-const firstStage = [
-  { title: "Understand every team", text: "We talk to every team, from the MD to the interns, to find where knowledge sits and where work stalls." },
-  { title: "Prepare your data", text: "We connect and clean your main data sources and set who can see what." },
-  { title: "Train and test", text: "Medulla is trained on your records and tested against at least 100 real questions from your team before go-live." },
-  { title: "Go live and support", text: "Your team starts using it, with training and 30 days of hands-on support. The first stage takes six to eight weeks." },
-];
 
 const faqs = [
   {
@@ -84,18 +71,54 @@ export default function HeiliMedullaPage() {
         label="Heili Medulla · Available now"
         bgWord="MEDULLA"
         title="The core of your company brain"
-        lead={`${LAUNCH_MODEL} learns your business from its own records, answers your team with the source attached and routes approvals, all on your own server. The owner holds the keys.`}
+        lead="Learns your records. Answers with the source. Routes approvals. Runs on your server."
         cta={{ href: "/book-consultation", label: "Book a consultation" }}
         secondary={{ href: "#pricing", label: "See pricing" }}
+        aside={<AskDemo />}
       />
 
-      <Block title="What Medulla does" intro="Everything Medulla does today, for any business that runs on records.">
-        <Items items={does} />
-      </Block>
+      <section className="bg-forest py-s6 md:py-s7" aria-labelledby="medulla-flow-heading">
+        <div className="container-tbc">
+          <h2 id="medulla-flow-heading" className="font-display font-semibold text-[clamp(28px,3.2vw,46px)] text-white leading-[1.04] tracking-[-0.04em] mb-12 max-w-3xl text-balance">
+            Your records go in. <span className="text-[#7B95FF]">Answers come out.</span>
+          </h2>
+          <HeiliFlow model={LAUNCH_MODEL} />
+        </div>
+      </section>
 
-      <Block title="How the first stage runs" tone="ivory" intro="We start with one function and one result you can measure, then extend across the business.">
-        <Steps steps={firstStage} />
-      </Block>
+      <section className="bg-white py-s6 md:py-s7" aria-labelledby="medulla-does-heading">
+        <div className="container-tbc">
+          <h2 id="medulla-does-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-10 text-balance">
+            What Medulla does
+          </h2>
+          <IconGrid
+            items={[
+              { icon: "doc", title: "Learns from your records", text: "Documents, email, registers, ERP or Tally." },
+              { icon: "search", title: "Answers with the source", text: "Plain-language questions, answered in seconds." },
+              { icon: "approve", title: "Routes approvals", text: "Nobody approves their own request." },
+              { icon: "eye", title: "One view for the owner", text: "Who asked what, who approved what." },
+              { icon: "lock", title: "Access by role", text: "Every question is logged." },
+              { icon: "server", title: "On your own server", text: "Never trains anyone else's AI." },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="medulla-steps-heading">
+        <div className="container-tbc">
+          <h2 id="medulla-steps-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-12 text-balance">
+            Live in six to eight weeks
+          </h2>
+          <StepRail
+            steps={[
+              { icon: "users", title: "Talk to every team", text: "From the MD to the interns", when: "Week 1" },
+              { icon: "database", title: "Connect your data", text: "Cleaned, with access set by role", when: "Weeks 2 to 3" },
+              { icon: "spark", title: "Train and test", text: "Checked on 100+ real questions", when: "Weeks 4 to 6" },
+              { icon: "rocket", title: "Go live", text: "With 30 days of hands-on support", when: "Weeks 6 to 8" },
+            ]}
+          />
+        </div>
+      </section>
 
       <RetainerPricing tone="white" />
 
@@ -105,7 +128,7 @@ export default function HeiliMedullaPage() {
 
       <CtaBand
         title="See what Heili Medulla could do for your business"
-        text="In a 30-minute call we look at where your company's knowledge sits and what a first stage would cover. If it isn't the right fit, we'll say so."
+        text="A 30-minute call. If it isn't the right fit, we'll say so."
         cta={{ href: "/book-consultation", label: "Book a consultation" }}
       />
     </>

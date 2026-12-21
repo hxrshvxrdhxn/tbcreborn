@@ -338,7 +338,7 @@ export function CtaBand({
         </div>
       </div>
       <div className="container-tbc mt-s7">
-        <PosterMeta left="The Brain, private intelligence" className="text-white/70 border-white/30 !border-b-0 border-t pt-3 pb-0" />
+        <PosterMeta left="Heili, powered by TBC" className="text-white/70 border-white/30 !border-b-0 border-t pt-3 pb-0" />
       </div>
     </section>
   );

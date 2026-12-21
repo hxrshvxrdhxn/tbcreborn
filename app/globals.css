@@ -574,3 +574,30 @@ html.motion-ok [data-anim="text"]:not(.is-in) {
   button.group > img.object-cover { transition: transform 700ms var(--ease-out-soft); }
   button.group:hover > img.object-cover { transform: scale(1.035); }
 }
+
+/* ── Heili visuals: data streams, the pulsing core and drawn connectors ── */
+.heili-stream-x {
+  background-image: radial-gradient(circle, #7B95FF 2.5px, transparent 3px);
+  background-size: 18px 100%;
+  background-repeat: repeat-x;
+  animation: heiliStreamX 0.9s linear infinite;
+}
+.heili-stream-y {
+  background-image: radial-gradient(circle, #7B95FF 2.5px, transparent 3px);
+  background-size: 100% 18px;
+  background-repeat: repeat-y;
+  animation: heiliStreamY 0.9s linear infinite;
+}
+@keyframes heiliStreamX { from { background-position: 0 50%; } to { background-position: 18px 50%; } }
+@keyframes heiliStreamY { from { background-position: 50% 0; } to { background-position: 50% 18px; } }
+.heili-pulse { animation: heiliPulse 2.8s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+.heili-pulse-2 { animation-delay: 1.4s; }
+@keyframes heiliPulse { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.6); opacity: 0; } }
+.heili-dash { stroke-dasharray: 6 8; animation: heiliDash 1.2s linear infinite; }
+.heili-dash-in { animation-direction: reverse; }
+@keyframes heiliDash { to { stroke-dashoffset: -28; } }
+.heili-fade { animation: heiliFade 0.5s ease-out both; }
+@keyframes heiliFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .heili-stream-x, .heili-stream-y, .heili-pulse, .heili-dash, .heili-fade { animation: none !important; }
+}

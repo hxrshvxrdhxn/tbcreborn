@@ -52,9 +52,11 @@ export const RETAINER_EXCLUDES = [
 ];
 
 /** The Heili models, simplest first. Only Medulla is available today. */
-export const ROADMAP: { stage: string; status: string; title: string; text: string; colour: string; href?: string }[] = [
+export const ROADMAP: { stage: string; status: string; title: string; text: string; short: string; icon: "medulla" | "cerebellum" | "thalamus" | "amygdala"; colour: string; href?: string }[] = [
   {
     stage: "Heili Medulla",
+    short: "Learns your records, answers with the source, routes approvals.",
+    icon: "medulla",
     status: "Available now",
     title: "The core: it learns and answers",
     text: "Learns from your past records, answers your team with the source attached, routes approvals, and gives the owner one view of who asked what and who approved what.",
@@ -63,6 +65,8 @@ export const ROADMAP: { stage: string; status: string; title: string; text: stri
   },
   {
     stage: "Heili Cerebellum",
+    short: "Agents run follow-ups, reminders and reports. A person approves.",
+    icon: "cerebellum",
     status: "In development",
     title: "Coordination: it runs routine work",
     text: "Custom agents take on follow-ups, reminders and reports, with a person approving before anything goes out.",
@@ -70,6 +74,8 @@ export const ROADMAP: { stage: string; status: string; title: string; text: stri
   },
   {
     stage: "Heili Thalamus",
+    short: "Watches your systems and flags what is stuck or overdue.",
+    icon: "thalamus",
     status: "Planned",
     title: "Every signal: it keeps watch",
     text: "Watches your records and systems and flags what is overdue, stuck or not as it should be, before it costs you.",
@@ -77,6 +83,8 @@ export const ROADMAP: { stage: string; status: string; title: string; text: stri
   },
   {
     stage: "Heili Amygdala",
+    short: "Reads security alerts and warns you in plain words.",
+    icon: "amygdala",
     status: "Planned",
     title: "Threat sense: it guards",
     text: "Reads the alerts from your IT and security tools and tells you in plain words when something looks wrong, with clear notice to your staff.",

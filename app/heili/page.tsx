@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
-import CallProcess from "@/components/CallProcess";
-import { Breadcrumb, Hero, Block, Items, Steps, Faqs, CtaBand, FactBand, ColourTiles, jsonLd } from "@/components/page/Sections";
-import LlmFlowDiagram from "@/components/LlmFlowDiagram";
-import ServiceFooter from "@/components/ServiceFooter";
+import {
+  Breadcrumb,
+  Hero,
+  Faqs,
+  CtaBand,
+  ColourTiles,
+  jsonLd,
+} from "@/components/page/Sections";
+import HeiliFlow from "@/components/heili/HeiliFlow";
+import CompanyMap from "@/components/heili/CompanyMap";
+import AskDemo from "@/components/heili/AskDemo";
+import { IconGrid, StepRail, IndustryRow } from "@/components/heili/IconGrid";
 import { BrainRoadmap, RetainerPricing } from "@/components/page/BrainSections";
-import { BRAIN_TAGLINE, LAUNCH_MODEL } from "@/lib/brainPlan";
+import { BRAIN_NAME, BRAIN_TAGLINE, LAUNCH_MODEL } from "@/lib/brainPlan";
 
-const TITLE = "Heili by TBC: A Company Brain for Any Business, Trained on Your Own Data | Turbo Bytes Consulting";
+const TITLE =
+  "Heili by TBC: A Company Brain for Any Business, Trained on Your Own Data | Turbo Bytes Consulting";
 const DESCRIPTION =
   "Every company deserves its own brain. Heili, powered by TBC, is a private AI trained on your company's own records, in any industry, and run on your servers. Heili Medulla answers with sources and routes approvals, and the owner holds the keys. One annual retainer from ₹10 lakh.";
 
@@ -20,14 +29,19 @@ export const metadata: Metadata = {
     url: "https://turbobytesconsulting.com/heili",
     images: [{ url: "/img/og-default.png", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image" as const, title: { absolute: TITLE }, description: DESCRIPTION },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: { absolute: TITLE },
+    description: DESCRIPTION,
+  },
 };
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Company brain: private AI model trained on your company data",
-  serviceType: "Private AI model training, on-premise deployment and process automation",
+  serviceType:
+    "Private AI model training, on-premise deployment and process automation",
   provider: { "@id": "https://turbobytesconsulting.com/#organization" },
   url: "https://turbobytesconsulting.com/heili",
   areaServed: "Worldwide",
@@ -35,122 +49,23 @@ const serviceSchema = {
     "A private AI model trained on one company's own data and deployed on its premises or private cloud. It acts as the company brain for decision support, forecasting, dashboards, reporting and automated processes. The company owns the model, the code and the data.",
 };
 
-const problems = [
+const apps = [
+  { label: "Distil", title: "Proposals and quotes", href: "/products/distil" },
   {
-    title: "Knowledge concentrated in a few people",
-    description:
-      "Critical answers sit with a handful of senior colleagues or in documents few people can find. When those people are unavailable or leave, the business slows.",
+    label: "Vantage",
+    title: "Answers from your documents",
+    href: "/products/vantage",
   },
   {
-    title: "Decisions made without the full picture",
-    description:
-      "Sales, operations and finance data sit in separate systems and spreadsheets, so management decisions rely on partial, delayed or manually compiled information.",
+    label: "Cadence",
+    title: "Orders and delivery dates",
+    href: "/products/cadence",
   },
   {
-    title: "Reporting consumes skilled time",
-    description:
-      "Weekly reports and dashboards are assembled by hand from several sources. The effort is high, the figures arrive late and they are difficult to verify.",
+    label: "Meridian",
+    title: "All of it on one platform",
+    href: "/products/meridian",
   },
-  {
-    title: "Routine processes depend on manual effort",
-    description:
-      "Quotations, follow-ups, reconciliations and approvals pass through inboxes and spreadsheets, creating delays, inconsistencies and avoidable errors.",
-  },
-];
-
-const agents = [
-  { title: "Proposals and quotations", text: "Drafts techno-commercial proposals from your approved sections, past bids and current rates.", href: "/products/distil", product: "Distil" },
-  { title: "Technical answers", text: "Answers product and specification questions from your catalogues and manuals, citing the page.", href: "/products/vantage", product: "Vantage" },
-  { title: "Order management", text: "Tracks every order from confirmation to dispatch and flags risk to a promised date before it slips.", href: "/products/cadence", product: "Cadence" },
-  { title: "Quality and compliance", text: "Checks results against specifications and assembles audit evidence on request.", href: "/products/assay", product: "Assay" },
-  { title: "Service and renewals", text: "Maintains your installed base and flags renewals, service visits and spares before they fall due.", href: "/products/steward", product: "Steward" },
-  { title: "The integrated platform", text: "All applications share one private company brain, so every function works from the same knowledge.", href: "/products/meridian", product: "Meridian" },
-];
-
-const pilot = [
-  { title: "Discovery and success measures", text: "Structured sessions with every team in the chosen function, a process map, and success measures agreed in writing before build begins." },
-  { title: "Data foundation", text: "Up to three data sources connected, cleaned and indexed (for example documents, ERP or Tally, and email) with role-based access." },
-  { title: "Private model in production", text: "A model trained and grounded on your data, deployed on your server or private cloud, with source citations on every answer." },
-  { title: "Independent evaluation", text: "A test set of at least 100 real business questions built with your team. Accuracy is measured and reported before go-live." },
-  { title: "One process automated end to end", text: "A priority process such as quotation drafting, order follow-up or report preparation, running with people reviewing exceptions." },
-  { title: "A live management dashboard", text: "Key figures for the function produced automatically from live data, each traceable to its source record." },
-  { title: "Training and handover", text: "Training for users and administrators, full documentation, and source code and model weights handed to you." },
-  { title: "30 days of post-launch support", text: "Hands-on support after go-live, an outcomes review against the agreed measures, and a roadmap for the next processes." },
-];
-
-const includedFeatures = [
-  {
-    title: "Gathering your knowledge",
-    items: [
-      "Complete audit of your organisation's existing knowledge assets",
-      "Structured ingestion of SOPs, policies, product docs, contracts, & history",
-      "Data cleaning, deduplication, and categorisation before model training",
-      "Custom taxonomy built to match how your organisation communicates",
-      "Ongoing ingestion pipeline so new documents are absorbed automatically",
-    ],
-  },
-  {
-    title: "Training and running your model",
-    items: [
-      "Private model designed, trained and fine-tuned on your knowledge base",
-      "Runs on a server you own or a private cloud account in your name",
-      "Choice of deployment: fully air-gapped on-premise, private cloud, or hybrid",
-      "Model size selected based on infrastructure constraints & query complexity",
-      "Natural language interface with source citations included in every response",
-    ],
-  },
-  {
-    title: "Access for every team",
-    items: [
-      "Web-based query interface accessible from any internal device or browser",
-      "API access for integration with CRM, ERP, Slack, Teams, or intranet platforms",
-      "Access by role: each team sees only what it should",
-      "Audit log of all queries to identify common questions and knowledge gaps",
-      "Optional customer-facing assistant, answering only from your published product information",
-    ],
-  },
-  {
-    title: "Usage and quality reporting",
-    items: [
-      "Usage dashboard showing who asks what, and how often answers are used",
-      "Weekly usage reports displaying most queried topics and unanswered questions",
-      "Quarterly knowledge health reviews to locate outdated or conflicting data",
-      "Escalation flagging for queries falling outside current model training scope",
-    ],
-  },
-  {
-    title: "Ongoing improvement",
-    items: [
-      "Model updates and iterative fine-tuning as your organisation evolves",
-      "Continuous data expansion to absorb new documents, specifications, and SOPs",
-      "Ongoing model performance monitoring and response accuracy benchmarking",
-      "One named contact at TBC for technical and strategic support",
-    ],
-  },
-];
-
-const timelineSteps = [
-  { number: "01", caption: "Understand", title: "Every function", description: "We work with every team, from the MD to the interns, to map where knowledge sits and where work stalls." },
-  { number: "02", caption: "Prepare", title: "Your data", description: "Consolidate, clean and structure documents, records and operating history, and close the critical gaps with your team." },
-  { number: "03", caption: "Pilot", title: "One function first", description: "Train the model on one function's data, automate a priority process and validate the results against agreed measures." },
-  { number: "04", caption: "Extend", title: "Across the business", description: "Add functions, data sources and processes, and deploy the applications each team needs." },
-  { number: "05", caption: "Operate", title: "And improve", description: "Monitor accuracy and outcomes, retrain as the business changes and extend the brain quarter by quarter." },
-];
-
-const targetAudience = [
-  { subtitle: "10 to 500 employees", title: "Owner-led and family businesses", description: "Where critical knowledge and decisions still depend on a small number of people." },
-  { subtitle: "Manufacturing, trading and retail", title: "Companies that make and sell", description: "Where specifications, price lists, stock and orders change every week." },
-  { subtitle: "Healthcare, education, hospitality and logistics", title: "Service businesses", description: "Where SOPs, schedules and records must be right at every branch, campus or outlet." },
-  { subtitle: "Construction, EPC and real estate", title: "Project businesses", description: "Where every new bid or site draws on estimates, drawings and lessons from past projects." },
-  { subtitle: "Law, accounting and consulting", title: "Professional firms", description: "Where expertise, regulation and precedent are the product and must be found instantly." },
-  { subtitle: "Continuity of knowledge", title: "Succession and transition", description: "Where long-serving people are moving on and their knowledge must remain with the business." },
-];
-
-const privacyProps = [
-  { title: "Your data remains on your infrastructure", description: "It is not sent to train external models, not used to improve any vendor's product and not stored in a shared environment." },
-  { title: "Minimal external dependencies", description: "We build in-house wherever practical, so you are not exposed to a vendor's outages, price changes or product decisions." },
-  { title: "Aligned with your governance", description: "Role-based access, a full audit log and complete export or deletion on request support your compliance obligations." },
-  { title: "Something competitors can't buy", description: "A model trained on years of your company's knowledge cannot be replicated with a software subscription." },
 ];
 
 const faqs = [
@@ -204,122 +119,209 @@ export default function CustomLLMPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
-  const list = "list-disc pl-5 marker:text-royal space-y-2 text-[15px] text-mid-grey leading-relaxed";
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
+      />
 
       <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "Heili" }]} />
 
       <Hero
         accent="blue"
         label={BRAIN_TAGLINE}
-        bgWord="BRAIN"
+        bgWord="HEILI"
         title="Every company deserves its own brain"
-        lead={`${LAUNCH_MODEL} is a private AI trained on your own documents, records and operating history, whatever your industry, and run on your own servers. It answers your team with the source attached and routes approvals. The owner holds the keys, and you own all of it.`}
+        lead={`${LAUNCH_MODEL} learns your business from your own records and answers your team with the source attached. It runs on your server, and you hold the keys.`}
         cta={{ href: "/book-consultation", label: "Book a consultation" }}
         secondary={{ href: "#pricing", label: "See pricing" }}
-        aside={
-          <figure className="bg-white rounded-[2px] p-6 text-ink">
-            <figcaption className="text-[13px] text-mid-grey mb-4">An example, on sample data</figcaption>
-            <p className="text-[13px] text-mid-grey mb-1">A sales engineer asks</p>
-            <p className="font-display font-semibold text-[16px] leading-snug mb-4">
-              Which gasket material did we approve for the high-temperature valves we quoted last year?
-            </p>
-            <p className="text-[13px] text-mid-grey mb-1">The company brain answers</p>
-            <p className="text-[15px] leading-relaxed mb-4">
-              Graphite with a stainless steel insert. The design team switched from PTFE after the pressure test failed at the higher temperature.
-            </p>
-            <p className="text-[13px] text-mid-grey">Source: design review notes, page 4, and the test report on the same job</p>
-          </figure>
-        }
+        aside={<AskDemo />}
       />
 
-      <section className="bg-forest py-s6 md:py-s7" aria-labelledby="flow-heading">
+      <section
+        className="bg-forest py-s6 md:py-s7"
+        aria-labelledby="flow-heading"
+      >
         <div className="container-tbc">
-          <h2 id="flow-heading" className="font-display font-semibold text-[clamp(28px,3.2vw,46px)] text-white leading-[1.04] tracking-[-0.04em] mb-12 max-w-3xl text-balance">
-            How your records <span className="text-[#7B95FF]">become a brain</span>
+          <h2
+            id="flow-heading"
+            className="font-display font-semibold text-[clamp(28px,3.2vw,46px)] text-white leading-[1.04] tracking-[-0.04em] mb-12 max-w-3xl text-balance"
+          >
+            Your records go in.{" "}
+            <span className="text-[#7B95FF]">Answers come out.</span>
           </h2>
-          <LlmFlowDiagram />
+          <HeiliFlow model={LAUNCH_MODEL} />
         </div>
       </section>
 
-      <Block
-        id="pilot"
-        title="What the first stage covers"
-        intro="Every retainer starts with one function and one result you can measure. It takes six to eight weeks, and you keep everything we build."
+      <section
+        className="bg-white py-s6 md:py-s7"
+        aria-labelledby="map-heading"
       >
-        <Items items={pilot} />
-      </Block>
-
-      <FactBand
-        title="The pilot, in plain numbers"
-        facts={[
-          { big: "1", text: "function and one measurable result to start, chosen with you" },
-          { big: "3", text: "data sources connected, cleaned and indexed in the pilot" },
-          { big: "100+", text: "real business questions used to test accuracy before go-live" },
-          { big: "30 days", text: "of hands-on support after launch, then a review against the agreed measures" },
-        ]}
-      />
-
-      <Block title="The problems it deals with" tone="ivory">
-        <Items items={problems.map((p) => ({ title: p.title, text: p.description }))} />
-      </Block>
-
-      <Block
-        id="what-we-build"
-        title="Applications that run on it"
-        intro="Once the brain is in place, these applications can be switched on in weeks. Each one is already built."
-      >
-        <ColourTiles cols={2} tiles={agents.map((a) => ({ label: a.product, title: a.title, text: a.text, href: a.href }))} />
-      </Block>
-
-      <Block title="What a full deployment includes" tone="ivory">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-          {includedFeatures.map((feat) => (
-            <div key={feat.title}>
-              <h3 className="font-display font-semibold text-[18px] text-ink mb-3">{feat.title}</h3>
-              <ul className={list}>
-                {feat.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="container-tbc grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-center">
+          <div>
+            <h2
+              id="map-heading"
+              className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance"
+            >
+              Where {BRAIN_NAME} sits{" "}
+              <span className="headline-muted">in your company</span>
+            </h2>
+            <p className="text-body text-mid-grey text-pretty">
+              Every team asks the same brain. Each person sees only their part.
+            </p>
+          </div>
+          <CompanyMap model={BRAIN_NAME} />
         </div>
-      </Block>
+      </section>
 
-      <Block title="How we work" intro="We start with one function, show the result, then extend it across the business.">
-        <Steps steps={timelineSteps.map((t) => ({ title: `${t.caption} ${t.title.charAt(0).toLowerCase()}${t.title.slice(1)}`, text: t.description }))} />
-      </Block>
-
-      <Block
-        title="Why it stays private"
-        tone="ivory"
-        intro="The alternative is sending your procedures, customer data and prices to someone else's cloud. Many companies can't accept that, and it never gives you anything your competitors can't also buy."
+      <section
+        className="bg-ivory py-s6 md:py-s7"
+        aria-labelledby="gets-heading"
       >
-        <Items items={privacyProps.map((p) => ({ title: p.title, text: p.description }))} />
-      </Block>
+        <div className="container-tbc">
+          <h2
+            id="gets-heading"
+            className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-10 max-w-3xl text-balance"
+          >
+            What your team gets
+          </h2>
+          <IconGrid
+            items={[
+              {
+                icon: "search",
+                title: "Answers with the source",
+                text: "Ask in plain words, get the document behind the answer.",
+              },
+              {
+                icon: "approve",
+                title: "Approvals routed",
+                text: "Quotes, purchases and leave go to the right person.",
+              },
+              {
+                icon: "eye",
+                title: "One view for the owner",
+                text: "Every question asked and every approval given.",
+              },
+              {
+                icon: "lock",
+                title: "Access by role",
+                text: "Sales sees sales. Finance sees finance.",
+              },
+              {
+                icon: "server",
+                title: "On your own server",
+                text: "Your data never trains anyone else's AI.",
+              },
+              {
+                icon: "retrain",
+                title: "Keeps learning",
+                text: "Retrained as your business changes.",
+              },
+            ]}
+          />
+        </div>
+      </section>
 
       <BrainRoadmap tone="white" />
 
+      <section
+        className="bg-forest py-s6 md:py-s7"
+        aria-labelledby="steps-heading"
+      >
+        <div className="container-tbc">
+          <h2
+            id="steps-heading"
+            className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-white leading-[1.06] tracking-[-0.035em] mb-12 max-w-3xl text-balance"
+          >
+            Live in six to eight weeks
+          </h2>
+          <StepRail
+            dark
+            steps={[
+              {
+                icon: "users",
+                title: "Talk to every team",
+                text: "From the MD to the interns",
+                when: "Week 1",
+              },
+              {
+                icon: "database",
+                title: "Connect your data",
+                text: "Cleaned, with access set by role",
+                when: "Weeks 2 to 3",
+              },
+              {
+                icon: "spark",
+                title: "Train and test",
+                text: "Checked on 100+ real questions",
+                when: "Weeks 4 to 6",
+              },
+              {
+                icon: "rocket",
+                title: "Go live",
+                text: "With 30 days of hands-on support",
+                when: "Weeks 6 to 8",
+              },
+            ]}
+          />
+        </div>
+      </section>
+
+      <section
+        className="bg-white py-s6 md:py-s7"
+        aria-labelledby="apps-heading"
+      >
+        <div className="container-tbc">
+          <h2
+            id="apps-heading"
+            className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-3 max-w-3xl text-balance"
+          >
+            Tools built on the same brain
+          </h2>
+          <p className="text-body text-mid-grey text-pretty mb-10 max-w-2xl">
+            Your CRM, website and internal apps come with the retainer. These
+            are already running.
+          </p>
+          <ColourTiles cols={4} tiles={apps} />
+        </div>
+      </section>
+
       <RetainerPricing tone="ivory" />
 
-      <Block title="Who it's for">
-        <Items items={targetAudience.map((a) => ({ title: a.title, text: `${a.description} (${a.subtitle.charAt(0).toLowerCase()}${a.subtitle.slice(1)})` }))} />
-      </Block>
+      <section
+        className="bg-white py-s6 md:py-s7"
+        aria-labelledby="who-heading"
+      >
+        <div className="container-tbc">
+          <h2
+            id="who-heading"
+            className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-10 max-w-3xl text-balance"
+          >
+            Built for any company{" "}
+            <span className="headline-muted">that runs on records</span>
+          </h2>
+          <IndustryRow />
+        </div>
+      </section>
 
       <Faqs faqs={faqs} tone="ivory" />
 
-      <ServiceFooter />
-      <CallProcess />
 
       <CtaBand
-        title="See what a company brain could do for your business"
-        text="In a 30-minute call we look at where your company's knowledge sits, what a pilot would cover and what it needs from your team. If it isn't the right fit, we'll say so."
+        title="See what Heili could do for your business"
+        text="A 30-minute call. If it isn't the right fit, we'll say so."
         cta={{ href: "/book-consultation", label: "Book a consultation" }}
       />
     </>
