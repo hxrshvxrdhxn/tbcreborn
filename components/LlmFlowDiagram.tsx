@@ -11,7 +11,7 @@ const SOURCES: { label: string; signal: Signal }[] = [
   { label: "Emails and chats", signal: "vermilion" },
   { label: "Orders and ERP records", signal: "sun" },
   { label: "Spreadsheets and registers", signal: "mint" },
-  { label: "Past proposals and drawings", signal: "blue" },
+  { label: "Past quotes, files and reports", signal: "blue" },
 ];
 
 const OUTPUTS: { title: string; text: string; signal: Signal }[] = [

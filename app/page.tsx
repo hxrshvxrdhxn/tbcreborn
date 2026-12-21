@@ -43,7 +43,7 @@ const faqs = [
   {
     question: "What data do we need to start?",
     answer:
-      "The data your teams already work with: shared drives, manuals and SOPs, emails, spreadsheets, ERP or Tally exports, past proposals and transaction history. We work with every team, from the MD to the interns, to identify where the valuable knowledge sits, then clean and structure it before any training begins.",
+      "The data your teams already work with: shared drives, manuals and SOPs, emails, spreadsheets, ERP or Tally exports, past quotes and customer history. We work with every team, from the MD to the interns, to identify where the valuable knowledge sits, then clean and structure it before any training begins.",
   },
   {
     question: "How does an engagement start?",
@@ -103,7 +103,7 @@ const DELIVERS = [
   { title: "Decision support", text: "Ask a business question and get an answer from your own records, with the source attached." },
   { title: "Forecasting", text: "See demand, cash flow, delays and risk coming from your own operating history." },
   { title: "Reporting", text: "Dashboards and weekly management reports built automatically, every figure traceable to its source." },
-  { title: "Process automation", text: "Quotations, order follow-ups, approvals and reconciliations run end to end, with people reviewing exceptions." },
+  { title: "Process automation", text: "Follow-ups, approvals, reminders and reconciliations run end to end, with people reviewing exceptions." },
 ];
 
 const COMPARE = [
@@ -136,14 +136,14 @@ const ALSO = [
 ];
 
 const FLOORS: { n: string; title: string; text: string; href: string; signal: Signal }[] = [
-  { n: "01 Manufacturing", title: "Factory", text: "Quotes, orders to dispatch, stock and batch records", href: "/industries/manufacturing", signal: "blue" },
-  { n: "02 Packaging", title: "Packaging line", text: "Quotations, job tracking, artwork approvals and wastage", href: "/industries/packaging-printing", signal: "vermilion" },
-  { n: "03 Distribution", title: "Distribution", text: "Orders from WhatsApp, price lists and receivables", href: "/industries/distribution", signal: "sun" },
-  { n: "04 Engineering", title: "Service desk", text: "Enquiry to quote, technical proposals, spares and service", href: "/industries/engineering-fabrication", signal: "mint" },
-  { n: "05 Chemicals and pharma", title: "Lab and QA", text: "Batch records, COAs, customer specs and audit files", href: "/industries/chemicals-pharma", signal: "sun" },
-  { n: "06 Construction", title: "Project site", text: "Estimates, site progress, material and buyer dues", href: "/industries/construction-real-estate", signal: "mint" },
-  { n: "07 Logistics", title: "Fleet and lanes", text: "Rate quotes, consignment status and freight invoices", href: "/industries/logistics", signal: "blue" },
-  { n: "08 Professional services", title: "CA and legal firm", text: "Precedents, first drafts, notices and filing dates", href: "/industries/professional-services", signal: "vermilion" },
+  { n: "01 Manufacturing", title: "Factory", text: "Orders to dispatch, stock, batch and quality records", href: "/industries/manufacturing", signal: "blue" },
+  { n: "02 Healthcare", title: "Clinic and hospital", text: "SOPs, appointments, billing queries and follow-ups", href: "/heili", signal: "vermilion" },
+  { n: "03 Education", title: "School and campus", text: "Admissions, fee queries, timetables and circulars", href: "/heili", signal: "sun" },
+  { n: "04 Retail", title: "Stores and online shop", text: "Stock, store sales, returns and supplier orders", href: "/heili", signal: "mint" },
+  { n: "05 Hospitality", title: "Hotel and restaurant", text: "Bookings, menus, vendor bills and guest feedback", href: "/heili", signal: "sun" },
+  { n: "06 Trade and logistics", title: "Distribution and fleet", text: "WhatsApp orders, rate quotes, dispatch and receivables", href: "/industries/distribution", signal: "mint" },
+  { n: "07 Construction and property", title: "Projects and sites", text: "Estimates, site progress, bookings and buyer dues", href: "/industries/construction-real-estate", signal: "blue" },
+  { n: "08 Professional services", title: "Firm and office", text: "Client files, precedents, first drafts and due dates", href: "/industries/professional-services", signal: "vermilion" },
 ];
 
 const heroVideoSchema = {
@@ -269,7 +269,7 @@ export default function HomePage() {
           </h2>
           <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
             {FLOORS.map((f) => (
-              <li key={f.href}>
+              <li key={f.n}>
                 <Link
                   href={f.href}
                   prefetch={false}
@@ -285,7 +285,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[15px] text-mid-grey text-pretty max-w-2xl">Not listed? The brain learns from whatever records your business keeps: clinic SOPs, admission files, store sales or site reports.</p>
+          <p className="mt-6 text-[15px] text-mid-grey text-pretty max-w-2xl">Not listed? Heili learns from whatever records your business keeps, so it works for any company with documents, registers and email. <Link prefetch={false} href="/industries" className="font-semibold text-royal underline underline-offset-4">See the industries we work with</Link>.</p>
         </div>
       </section>
 
@@ -357,14 +357,14 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="max-w-2xl">
                             <h2 id="tools-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
-                Ready-made applications on the same brain
+                The tools your teams need, built on the same brain
               </h2>
               <p className="text-body text-mid-grey text-pretty">
-                Pre-built applications that run on your company brain and go live in weeks. Several are already in production.
+                The retainer includes the tools each team needs, such as a CRM, your website and internal apps, all running on Heili. These three are already in production.
               </p>
             </div>
             <Link prefetch={false} href="/products" className="text-[15px] font-semibold text-royal underline underline-offset-4 shrink-0">
-              View all applications
+              See all products
             </Link>
           </div>
 
@@ -376,7 +376,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Distil</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  Turns a client enquiry into a complete techno-commercial proposal from your approved sections and rates, with engineering review on every output.
+                  Turns a client enquiry into a complete proposal or quotation from your approved sections and rates, with a person reviewing every output.
                 </p>
               </div>
               <Link prefetch={false} href="/products/distil" className="text-[14px] font-semibold text-royal underline underline-offset-4">
@@ -393,7 +393,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Vantage</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  Answers technical questions from your catalogues and manuals, citing the exact page behind each answer.
+                  Answers questions from your manuals, policies and documents, citing the exact page behind each answer.
                 </p>
               </div>
               <Link prefetch={false} href="/products/vantage" className="text-[14px] font-semibold text-royal underline underline-offset-4">
@@ -432,7 +432,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Meridian</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  One platform where orders, quality and service share one private company brain.
+                  One platform where orders, customer service and daily operations share one private company brain.
                 </p>
               </div>
               <Link prefetch={false} href="/products/meridian" className="text-[14px] font-semibold text-royal underline underline-offset-4">
