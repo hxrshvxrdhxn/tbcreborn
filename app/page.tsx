@@ -6,11 +6,11 @@ import { PosterMeta } from "@/components/page/Sections";
 import YouTubeLite from "@/components/YouTubeLite";
 import LlmFlowDiagram from "@/components/LlmFlowDiagram";
 import { BrainRoadmap, RetainerPricing } from "@/components/page/BrainSections";
-import { BRAIN_NAME } from "@/lib/brainPlan";
+import { BRAIN_NAME, BRAIN_TAGLINE } from "@/lib/brainPlan";
 
-const TITLE = "Every Company Deserves Its Own Brain: Private AI Trained on Your Data | Turbo Bytes Consulting";
+const TITLE = "Heili by TBC: Every Company Deserves Its Own Brain | Turbo Bytes Consulting";
 const DESCRIPTION =
-  "Every company deserves its own brain. We build a private AI for one company at a time, in any industry: it learns from your own records, runs on your servers, answers with the source and keeps the owner in control. One annual retainer from ₹10 lakh.";
+  "Every company deserves its own brain. Heili, powered by TBC, is a private AI built for one company at a time, in any industry: it learns from your own records, runs on your servers, answers with the source and keeps the owner in control. Heili Medulla on one annual retainer from ₹10 lakh.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -54,6 +54,11 @@ const faqs = [
     question: "Can we see it working before we commit?",
     answer:
       "Yes. We set up a free demo of a company brain on sample data, so your team can ask it the questions they ask every day before any engagement starts. You can request it from the free AI brain demo page.",
+  },
+  {
+    question: "What is Heili?",
+    answer:
+      "Heili, powered by TBC, is our company brain. The name is Icelandic for brain. It comes in four models, from the simplest to the most advanced: Heili Medulla, available now, then Heili Cerebellum, Heili Thalamus and Heili Amygdala, which follow.",
   },
   {
     question: "Which industries do you build for?",
@@ -171,7 +176,7 @@ export default function HomePage() {
       <section className="relative bg-forest overflow-hidden">
         <span aria-hidden="true" className="poster-bgword bottom-[-0.1em] left-[-0.03em] text-[clamp(140px,26vw,420px)]">BRAIN</span>
         <div className="container-tbc pt-8 md:pt-10">
-          <PosterMeta right={`${BRAIN_NAME}, your company brain`} className="text-white/60" />
+          <PosterMeta right={BRAIN_TAGLINE} className="text-white/60" />
         </div>
         <div className="container-tbc pt-s6 pb-s6 md:pt-14 md:pb-16 grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-16 items-center">
           <div>

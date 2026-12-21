@@ -1,10 +1,12 @@
 /**
- * The company brain: its name, the annual retainer and the roadmap.
- * One place for all three, so the home page, the Brain page and the calculator never disagree.
- * The name is a proposal until it is approved; changing BRAIN_NAME changes it everywhere.
+ * The company brain: its name, its models, the annual retainer and the roadmap.
+ * One place for all of it, so the home page, the Brain page and the calculator never disagree.
+ * Heili is Icelandic for "brain". The models run from the simplest (Medulla) to the most advanced (Amygdala).
  */
 
-export const BRAIN_NAME = "Sanjaya";
+export const BRAIN_NAME = "Heili";
+export const BRAIN_TAGLINE = "Heili, powered by TBC";
+export const LAUNCH_MODEL = "Heili Medulla";
 
 export const RETAINER = {
   /** Annual retainer in rupees for a team of up to BASE_TEAM people. */
@@ -38,7 +40,7 @@ export function inRupees(rupees: number): string {
 export const RETAINER_EXAMPLES = [50, 100, 200];
 
 export const RETAINER_INCLUDES = [
-  "Setting up the brain and training it on your company's records",
+  "Heili Medulla, set up and trained on your company's records",
   "The tools your team needs around it, built for you: CRM, website, internal apps and more",
   "Maintenance, updates and retraining as your business changes",
   "One named contact at TBC",
@@ -49,23 +51,34 @@ export const RETAINER_EXCLUDES = [
   "Finance and accounting tools: you keep Tally or whatever you use today",
 ];
 
-export const ROADMAP: { stage: string; status: string; title: string; text: string }[] = [
+/** The Heili models, simplest first. Only Medulla is available today. */
+export const ROADMAP: { stage: string; status: string; title: string; text: string; colour: string }[] = [
   {
-    stage: "Today",
+    stage: "Heili Medulla",
     status: "Available now",
-    title: "It learns and answers",
+    title: "The core: it learns and answers",
     text: "Learns from your past records, answers your team with the source attached, routes approvals, and gives the owner one view of who asked what and who approved what.",
+    colour: "#2F5BFF",
   },
   {
-    stage: "Next",
+    stage: "Heili Cerebellum",
     status: "In development",
-    title: "It keeps watch",
-    text: "Checks your records and systems and flags what is overdue, stuck or not as it should be, before it costs you. Custom agents take on routine work, with a person approving.",
+    title: "Coordination: it runs routine work",
+    text: "Custom agents take on follow-ups, reminders and reports, with a person approving before anything goes out.",
+    colour: "#FFC22E",
   },
   {
-    stage: "Later",
+    stage: "Heili Thalamus",
     status: "Planned",
-    title: "It guards and stands alone",
-    text: "Reads the alerts from your IT and security tools and tells you in plain words when something looks wrong, with clear notice to your staff. Runs on open models we adapt and keep, so no outside provider can switch it off.",
+    title: "Every signal: it keeps watch",
+    text: "Watches your records and systems and flags what is overdue, stuck or not as it should be, before it costs you.",
+    colour: "#FF4A1C",
+  },
+  {
+    stage: "Heili Amygdala",
+    status: "Planned",
+    title: "Threat sense: it guards",
+    text: "Reads the alerts from your IT and security tools and tells you in plain words when something looks wrong, with clear notice to your staff.",
+    colour: "#0B0B0C",
   },
 ];

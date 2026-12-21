@@ -1,7 +1,7 @@
 import RetainerCalculator from "@/components/RetainerCalculator";
-import { SIGNAL, type Signal } from "@/lib/colours";
 import {
-  BRAIN_NAME,
+  BRAIN_TAGLINE,
+  LAUNCH_MODEL,
   RETAINER,
   RETAINER_EXAMPLES,
   RETAINER_EXCLUDES,
@@ -12,30 +12,27 @@ import {
   retainerFor,
 } from "@/lib/brainPlan";
 
-const ROADMAP_SIGNAL: Signal[] = ["blue", "sun", "vermilion"];
-
-/** The three stages of the brain: what works today, what is being built, what is planned. */
+/** The four Heili models, simplest first: what works today and what follows. */
 export function BrainRoadmap({ tone = "white" }: { tone?: "white" | "ivory" }) {
   return (
     <section id="roadmap" className={`${tone === "ivory" ? "bg-ivory" : "bg-white"} py-s6 md:py-s7 scroll-mt-24`} aria-labelledby="roadmap-heading">
       <div className="container-tbc">
         <div className="max-w-3xl mb-10">
           <h2 id="roadmap-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
-            Where {BRAIN_NAME} is going <span className="headline-muted">and what works today</span>
+            {BRAIN_TAGLINE}, <span className="headline-muted">launching with {LAUNCH_MODEL}</span>
           </h2>
           <p className="text-body text-mid-grey text-pretty">
-            We say plainly what is ready now and what is still being built. Our founding clients help shape the next stages.
+            One brain in four models, from the simplest to the most advanced. Medulla is available now, and our founding clients help shape the
+            models that follow. Every model runs on your own server, on open models we adapt and keep, so no outside provider can switch it off.
           </p>
         </div>
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-px bg-ink/15 border border-ink/15">
-          {ROADMAP.map((r, i) => {
-            const c = SIGNAL[ROADMAP_SIGNAL[i % ROADMAP_SIGNAL.length]];
+        <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-ink/15 border border-ink/15">
+          {ROADMAP.map((r) => {
             return (
               <li key={r.stage} className="bg-paper-light p-6 md:p-7 flex flex-col">
-                <span aria-hidden="true" className="block h-2 mb-5" style={{ backgroundColor: c.fill }} />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mid-grey mb-3">
-                  {r.stage} · {r.status}
-                </span>
+                <span aria-hidden="true" className="block h-2 mb-5" style={{ backgroundColor: r.colour }} />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mid-grey mb-1">{r.status}</span>
+                <span className="font-display font-semibold text-[15px] text-royal mb-3">{r.stage}</span>
                 <h3 className="font-display font-semibold text-[21px] leading-snug tracking-[-0.01em] text-ink mb-2">{r.title}</h3>
                 <p className="text-[15px] text-mid-grey leading-relaxed text-pretty">{r.text}</p>
               </li>
@@ -55,7 +52,7 @@ export function RetainerPricing({ tone = "ivory" }: { tone?: "white" | "ivory" }
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-16">
           <div>
             <h2 id="pricing-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
-              One annual retainer, <span className="headline-muted">priced by the size of your team</span>
+              {LAUNCH_MODEL} on one annual retainer, <span className="headline-muted">priced by the size of your team</span>
             </h2>
             <p className="text-body text-mid-grey text-pretty mb-6">
               {inLakh(RETAINER.base)} a year covers a team of up to {RETAINER.baseTeam} people. Above {RETAINER.baseTeam}, each extra person adds{" "}
