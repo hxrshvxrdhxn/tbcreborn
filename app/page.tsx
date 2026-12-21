@@ -5,10 +5,12 @@ import { SIGNAL, type Signal } from "@/lib/colours";
 import { PosterMeta } from "@/components/page/Sections";
 import YouTubeLite from "@/components/YouTubeLite";
 import LlmFlowDiagram from "@/components/LlmFlowDiagram";
+import { BrainRoadmap, RetainerPricing } from "@/components/page/BrainSections";
+import { BRAIN_NAME } from "@/lib/brainPlan";
 
-const TITLE = "Your Company Brain: A Private AI Model Trained on Your Data | Turbo Bytes Consulting";
+const TITLE = "Every Company Deserves Its Own Brain: Private AI Trained on Your Data | Turbo Bytes Consulting";
 const DESCRIPTION =
-  "We train a private AI model on your company's own data and deploy it on your premises or private cloud. It becomes your company brain for decisions, forecasts, dashboards, reports and automated processes. You own all of it.";
+  "Every company deserves its own brain. We build a private AI for one company at a time, in any industry: it learns from your own records, runs on your servers, answers with the source and keeps the owner in control. One annual retainer from ₹10 lakh.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -46,7 +48,7 @@ const faqs = [
   {
     question: "How does an engagement start?",
     answer:
-      "With a pilot covering one function: its data, a private model in production, one priority process automated end to end and a live management dashboard. The pilot has a fixed scope and a fixed price, agreed after a scoping call. Once it has proved its value, we extend the brain to further teams and processes.",
+      "With one function first: its data, a private model in production, one priority process automated end to end and a live management dashboard, usually within six to eight weeks. From there the brain extends to further teams and processes. Everything runs on one annual retainer.",
   },
   {
     question: "Can we see it working before we commit?",
@@ -56,7 +58,17 @@ const faqs = [
   {
     question: "Which industries do you build for?",
     answer:
-      "Manufacturers, packaging and printing firms, distributors, engineering and fabrication companies, chemicals and pharma, construction, logistics, and professional firms such as CA and legal practices. The approach works wherever a company's knowledge sits in documents, registers and a few people's heads.",
+      "Any company whose know-how sits in documents, registers, email and a few people's heads. That includes manufacturers, distributors, engineering and EPC firms, construction and real estate, logistics, healthcare providers, schools and universities, retail and hospitality, and professional firms such as CA and legal practices.",
+  },
+  {
+    question: "What does it cost?",
+    answer:
+      "One annual retainer, priced by team size: ₹10 lakh a year for up to 50 people, plus ₹5,000 a year for each person above 50. So a 100-person company pays ₹12.5 lakh a year. It covers setting up and training the brain, the tools your team needs around it, such as a CRM or your website, and maintenance. Server costs and finance tools are not included: you keep Tally or whatever you use for accounts.",
+  },
+  {
+    question: "Does the brain watch my employees?",
+    answer:
+      "No. It watches the business: dues, deadlines, approvals and figures that look wrong. Any later link to device or security logs is set up with your IT team, a written policy and clear notice to your staff.",
   },
   {
     question: "Do we need to buy servers or GPUs?",
@@ -99,7 +111,7 @@ const COMPARE = [
 const TRUST = [
   { title: "Where it runs", text: "On servers you own, or in a private cloud account in your company's name." },
   { title: "What it learns from", text: "Only your data, and your data never trains a public model or another client's model." },
-  { title: "How you check it", text: "Every answer cites its source, and access follows each person's role." },
+  { title: "Who holds the keys", text: "Every answer cites its source. The owner sets who sees what and can see every question asked and every approval given." },
   { title: "Who owns it", text: "You own the model, the code and the data, and can export or delete it at any time." },
 ];
 
@@ -159,16 +171,16 @@ export default function HomePage() {
       <section className="relative bg-forest overflow-hidden">
         <span aria-hidden="true" className="poster-bgword bottom-[-0.1em] left-[-0.03em] text-[clamp(140px,26vw,420px)]">BRAIN</span>
         <div className="container-tbc pt-8 md:pt-10">
-          <PosterMeta right="The Brain, company memory" className="text-white/60" />
+          <PosterMeta right={`${BRAIN_NAME}, your company brain`} className="text-white/60" />
         </div>
         <div className="container-tbc pt-s6 pb-s6 md:pt-14 md:pb-16 grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-16 items-center">
           <div>
             <h1 className="hero-1 font-display font-semibold text-white text-[clamp(36px,4.1vw,60px)] leading-[1.04] tracking-[-0.04em] mb-6 text-balance">
-              Private AI for manufacturers and engineering firms,{" "}
-              <span className="headline-muted">trained on your own documents and running on <span className="text-[#7B95FF]">your servers</span></span>
+              Every company deserves its own brain,{" "}
+              <span className="headline-muted">trained on your own records and running on <span className="text-[#7B95FF]">your servers</span></span>
             </h1>
             <p className="hero-2 font-sans text-[18px] text-white/75 leading-relaxed mb-8 max-w-[560px] text-pretty">
-              Your team asks a question and gets the answer with the source page attached. Proposals, order follow-ups and reports run on the same system.
+              {BRAIN_NAME} learns your business from its own records, in any industry. Your team gets answers with the source attached, and you hold the keys: who sees what, every question asked, every approval given.
             </p>
             <div className="hero-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[56px] px-9 text-center flex items-center justify-center text-[17px]">
@@ -247,8 +259,8 @@ export default function HomePage() {
       <section className="bg-white py-s6 md:py-s7" aria-labelledby="floors-heading">
         <div className="container-tbc">
           <h2 id="floors-heading" className="font-display font-semibold text-[clamp(28px,2.9vw,42px)] text-ink leading-[1.08] tracking-[-0.035em] mb-10 text-balance lg:text-wrap">
-            <span className="lg:whitespace-nowrap">Factory. Packaging line. Distribution. Service desk.</span>
-            <span className="block text-royal">One brain.</span>
+            <span className="lg:whitespace-nowrap">Factory. Clinic. Campus. Head office.</span>
+            <span className="block text-royal">Every company, its own brain.</span>
           </h2>
           <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
             {FLOORS.map((f) => (
@@ -268,6 +280,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-[15px] text-mid-grey text-pretty max-w-2xl">Not listed? The brain learns from whatever records your business keeps: clinic SOPs, admission files, store sales or site reports.</p>
         </div>
       </section>
 
@@ -329,6 +342,9 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      {/* ── 4a. ROADMAP: today, next, later ── */}
+      <BrainRoadmap tone="ivory" />
 
       {/* ── 5. READY-MADE APPLICATIONS ── */}
       <section className="bg-white py-s6 md:py-s7" aria-labelledby="tools-heading">
@@ -446,8 +462,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── 6a. PRICING ── */}
+      <RetainerPricing tone="white" />
+
       {/* ── 7. ALSO FROM TBC ── */}
-      <section className="bg-white py-s6 md:py-s7" aria-labelledby="also-heading">
+      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="also-heading">
         <div className="container-tbc max-w-4xl">
                     <h2 id="also-heading" className="font-display font-bold text-[clamp(26px,2.5vw,34px)] text-ink leading-[1.2] mb-3 text-balance">
             Other work we do
@@ -467,7 +486,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 8. FAQS ── */}
-      <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="home-faq-heading">
+      <section className="bg-white py-s6 md:py-s7" aria-labelledby="home-faq-heading">
         <div className="container-tbc max-w-4xl">
           <div className="mb-8">
                         <h2 id="home-faq-heading" className="font-display font-bold text-[clamp(24px,2.5vw,32px)] text-ink leading-[1.2] mb-2">

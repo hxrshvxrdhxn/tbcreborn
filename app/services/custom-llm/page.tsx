@@ -3,10 +3,12 @@ import CallProcess from "@/components/CallProcess";
 import { Breadcrumb, Hero, Block, Items, Steps, Faqs, CtaBand, FactBand, ColourTiles, jsonLd } from "@/components/page/Sections";
 import LlmFlowDiagram from "@/components/LlmFlowDiagram";
 import ServiceFooter from "@/components/ServiceFooter";
+import { BrainRoadmap, RetainerPricing } from "@/components/page/BrainSections";
+import { BRAIN_NAME } from "@/lib/brainPlan";
 
-const TITLE = "Company Brain: Private AI Model Training on Your Company Data | Turbo Bytes Consulting";
+const TITLE = "Company Brain for Any Business: Private AI Trained on Your Own Data | Turbo Bytes Consulting";
 const DESCRIPTION =
-  "We train a private AI model on your company's data and deploy it on your premises. It becomes your company brain for decision support, forecasting, dashboards, reporting and process automation, with ready-made applications on top.";
+  "Every company deserves its own brain. We train a private AI on your company's own records, in any industry, and run it on your servers. It answers with sources, routes approvals and runs routine work, and the owner holds the keys. One annual retainer from ₹10 lakh.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -136,10 +138,11 @@ const timelineSteps = [
 ];
 
 const targetAudience = [
-  { subtitle: "10 to 500 employees", title: "Founder-led and family businesses", description: "Where critical knowledge and decisions still depend on a small number of people." },
-  { subtitle: "Law, accounting and consulting", title: "Professional services firms", description: "Where expertise, regulation and precedent are the product and must be found instantly." },
-  { subtitle: "Specifications and procedures", title: "Manufacturers and distributors", description: "Where specifications, compliance records and operating procedures are extensive and critical." },
-  { subtitle: "Scaling operations", title: "Fast-growing companies", description: "Where headcount is rising and every new employee needs to be productive sooner." },
+  { subtitle: "10 to 500 employees", title: "Owner-led and family businesses", description: "Where critical knowledge and decisions still depend on a small number of people." },
+  { subtitle: "Manufacturing, trading and retail", title: "Companies that make and sell", description: "Where specifications, price lists, stock and orders change every week." },
+  { subtitle: "Healthcare, education, hospitality and logistics", title: "Service businesses", description: "Where SOPs, schedules and records must be right at every branch, campus or outlet." },
+  { subtitle: "Construction, EPC and real estate", title: "Project businesses", description: "Where every new bid or site draws on estimates, drawings and lessons from past projects." },
+  { subtitle: "Law, accounting and consulting", title: "Professional firms", description: "Where expertise, regulation and precedent are the product and must be found instantly." },
   { subtitle: "Continuity of knowledge", title: "Succession and transition", description: "Where long-serving people are moving on and their knowledge must remain with the business." },
 ];
 
@@ -164,8 +167,16 @@ const faqs = [
     a: "Usually both. Retrieval connects the model to your current documents and records so answers reflect the latest information and cite their source. Fine-tuning teaches it your terminology, formats and judgement where that adds accuracy. We decide per use case, based on evaluation results.",
   },
   {
-    q: "What does the pilot include, and how is it priced?",
-    a: "The pilot covers one function: discovery with every team in it, up to three data sources, a private model in production, an evaluation against at least 100 real questions, one process automated end to end, a live management dashboard, training, and 30 days of post-launch support. It is fixed-price and quoted after a scoping call, once we understand your data and the process to be automated.",
+    q: "What does the first stage include?",
+    a: "The first stage covers one function: discovery with every team in it, up to three data sources, a private model in production, an evaluation against at least 100 real questions, one process automated end to end, a live management dashboard, training, and 30 days of hands-on support after launch. It is part of the annual retainer.",
+  },
+  {
+    q: "What does it cost?",
+    a: "One annual retainer, priced by team size: ₹10 lakh a year for up to 50 people, plus ₹5,000 a year for each person above 50. A 100-person company pays ₹12.5 lakh a year. It covers setting up and training the brain, the tools your team needs around it, such as a CRM or your website, and maintenance. Server costs and finance tools are not included: you keep Tally or whatever you use for accounts.",
+  },
+  {
+    q: "Does the brain watch my employees?",
+    a: "No. It watches the business: dues, deadlines, approvals and figures that look wrong. Any later link to device or security logs is set up with your IT team, a written policy and clear notice to your staff.",
   },
   {
     q: "What data formats can you work with?",
@@ -201,12 +212,12 @@ export default function CustomLLMPage() {
 
       <Hero
         accent="blue"
-        label="The Brain"
+        label={`${BRAIN_NAME}, the company brain`}
         bgWord="BRAIN"
-        title="Your company brain, trained on your own data"
-        lead="We train a private AI model on your documents, records and operating history and run it on your own servers. It answers questions, drafts reports and runs routine processes, and you own all of it."
+        title="Every company deserves its own brain"
+        lead={`${BRAIN_NAME} is a private AI trained on your own documents, records and operating history, whatever your industry, and run on your own servers. It answers with the source, routes approvals and runs routine work. The owner holds the keys, and you own all of it.`}
         cta={{ href: "/book-consultation", label: "Book a consultation" }}
-        secondary={{ href: "#pilot", label: "See what the pilot covers" }}
+        secondary={{ href: "#pricing", label: "See pricing" }}
         aside={
           <figure className="bg-white rounded-[2px] p-6 text-ink">
             <figcaption className="text-[13px] text-mid-grey mb-4">An example, on sample data</figcaption>
@@ -234,8 +245,8 @@ export default function CustomLLMPage() {
 
       <Block
         id="pilot"
-        title="What the first pilot covers"
-        intro="Every engagement starts with one function and one result you can measure. It takes six to eight weeks, at a fixed price agreed after a scoping call, and you keep everything we build."
+        title="What the first stage covers"
+        intro="Every retainer starts with one function and one result you can measure. It takes six to eight weeks, and you keep everything we build."
       >
         <Items items={pilot} />
       </Block>
@@ -288,6 +299,10 @@ export default function CustomLLMPage() {
       >
         <Items items={privacyProps.map((p) => ({ title: p.title, text: p.description }))} />
       </Block>
+
+      <BrainRoadmap tone="white" />
+
+      <RetainerPricing tone="ivory" />
 
       <Block title="Who it's for">
         <Items items={targetAudience.map((a) => ({ title: a.title, text: `${a.description} (${a.subtitle.charAt(0).toLowerCase()}${a.subtitle.slice(1)})` }))} />
