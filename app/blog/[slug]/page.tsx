@@ -106,7 +106,7 @@ function getServiceLinkForCategory(category: string) {
   if (lowerCat.includes("leadership")) return "/services";
 
   // Existing mappings for old categories
-  if (lowerCat.includes("ai") || lowerCat.includes("llm")) return "/services/custom-llm";
+  if (lowerCat.includes("ai") || lowerCat.includes("llm")) return "/heili";
   if (lowerCat.includes("train")) return "/services/ai-training";
   if (lowerCat.includes("web") || lowerCat.includes("dev")) return "/services/custom-software-development";
   if (lowerCat.includes("slate")) return "/services/slate";

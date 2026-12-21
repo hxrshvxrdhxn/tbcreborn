@@ -217,7 +217,7 @@ export default function CompanyBrainQuestionsPage() {
           <p className="text-[14px] text-mid-grey">
             Related: <Link href="/blog/what-to-prepare-before-building-a-private-ai-for-your-company" className="text-royal underline underline-offset-2">what to prepare before building a private AI</Link>,{" "}
             <Link href="/blog/private-ai-vs-chatgpt-for-indian-businesses" className="text-royal underline underline-offset-2">private AI vs ChatGPT</Link>, and{" "}
-            <Link href="/services/custom-llm" className="text-royal underline underline-offset-2">how the company brain works</Link>.
+            <Link href="/heili" className="text-royal underline underline-offset-2">how the company brain works</Link>.
           </p>
         </div>
       </section>

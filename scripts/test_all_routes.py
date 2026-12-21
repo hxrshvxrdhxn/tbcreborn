@@ -16,7 +16,7 @@ MAIN_ROUTES = [
     "/privacy-policy",
     "/services",
     "/services/ai-training",
-    "/services/custom-llm",
+    "/heili",
     "/services/slate",
     "/services/smm",
     "/services/web-development",

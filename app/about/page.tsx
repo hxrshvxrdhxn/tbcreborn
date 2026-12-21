@@ -192,7 +192,7 @@ export default function AboutPage() {
         <ColourTiles
           cols={2}
           tiles={[
-            { label: "Practice 01", title: "Company brain", text: "A private model trained on your own data, on your servers", href: "/services/custom-llm" },
+            { label: "Practice 01", title: "Company brain", text: "A private model trained on your own data, on your servers", href: "/heili" },
             { label: "Practice 02", title: "Ready-made applications", text: "Proposals, orders, quality, service and more, on the same brain", href: "/products" },
             { label: "Practice 03", title: "Process automation", text: "Routine work taken off people's desks, end to end", href: "/services/business-automation" },
             { label: "Practice 04", title: "Custom software", text: "Software built around how your business already works", href: "/services/custom-software-development" },

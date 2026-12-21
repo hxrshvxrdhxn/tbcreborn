@@ -30,7 +30,7 @@ const servicePillars = [
     heading: "Company brain and applications",
     lead: "Our main work. We train a private language model on your documents, emails, orders and know-how, run it on infrastructure you control, and build the applications each team uses on top of it.",
     items: [
-      { title: "Company brain", href: "/services/custom-llm", blurb: "a private AI model trained on your data, deployed on your premises and owned by you" },
+      { title: "Company brain", href: "/heili", blurb: "a private AI model trained on your data, deployed on your premises and owned by you" },
       { title: "AI agents and applications", href: "/services/ai-applications", blurb: "software that drafts, checks, follows up and reports, with your team approving the output" },
       { title: "AI readiness assessment", href: "/services/ai-readiness-assessment", blurb: "where your data is ready, and where a private model will pay off first" },
       { title: "AI training for teams", href: "/services/ai-training", blurb: "teaching your people to use and improve their own model in daily work" },

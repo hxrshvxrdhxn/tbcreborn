@@ -13,11 +13,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/services/custom-llm" },
+  alternates: { canonical: "/heili" },
   openGraph: {
     title: { absolute: TITLE },
     description: DESCRIPTION,
-    url: "https://turbobytesconsulting.com/services/custom-llm",
+    url: "https://turbobytesconsulting.com/heili",
     images: [{ url: "/img/og-default.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" as const, title: { absolute: TITLE }, description: DESCRIPTION },
@@ -29,7 +29,7 @@ const serviceSchema = {
   name: "Company brain: private AI model trained on your company data",
   serviceType: "Private AI model training, on-premise deployment and process automation",
   provider: { "@id": "https://turbobytesconsulting.com/#organization" },
-  url: "https://turbobytesconsulting.com/services/custom-llm",
+  url: "https://turbobytesconsulting.com/heili",
   areaServed: "Worldwide",
   description:
     "A private AI model trained on one company's own data and deployed on its premises or private cloud. It acts as the company brain for decision support, forecasting, dashboards, reporting and automated processes. The company owns the model, the code and the data.",
@@ -212,7 +212,7 @@ export default function CustomLLMPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
 
-      <Breadcrumb trail={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: "Company brain" }]} />
+      <Breadcrumb trail={[{ href: "/", label: "Home" }, { label: "Heili" }]} />
 
       <Hero
         accent="blue"

@@ -30,7 +30,7 @@
       "value": "Company brain: core processes and decisions. ChatGPT Enterprise: general productivity"
     }
   ],
-  "body": "## They are not either-or\n\nMany companies give staff a general assistant and build a company brain for the processes that matter most: quoting, order tracking, reporting and forecasting.\n\n## Questions to decide\n\n1. Does the work depend on live records in your ERP, CRM or databases?\n2. Must the data stay on infrastructure you control?\n3. Do you want to own what you build, including the automations?\n\nIf the answer to any of these is yes, a company brain is worth a pilot. See [company brain](/glossary/company-brain) and [how TBC builds one](/services/custom-llm).",
+  "body": "## They are not either-or\n\nMany companies give staff a general assistant and build a company brain for the processes that matter most: quoting, order tracking, reporting and forecasting.\n\n## Questions to decide\n\n1. Does the work depend on live records in your ERP, CRM or databases?\n2. Must the data stay on infrastructure you control?\n3. Do you want to own what you build, including the automations?\n\nIf the answer to any of these is yes, a company brain is worth a pilot. See [company brain](/glossary/company-brain) and [how TBC builds one](/heili).",
   "faqs": [
     {
       "q": "Is ChatGPT Enterprise unsafe for company data?",
@@ -46,7 +46,7 @@
     "openai-vs-gemini-vs-claude",
     "in-house-team-vs-software-agency"
   ],
-  "service": "/services/custom-llm",
+  "service": "/heili",
   "publishedAt": "2026-12-04T03:30:00.000Z",
   "indexable": true
 }

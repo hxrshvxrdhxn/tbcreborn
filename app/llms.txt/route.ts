@@ -55,7 +55,7 @@ export async function GET() {
 
 ## Core service pillars
 
-- [Company brain](${BASE}/services/custom-llm): A private AI model trained on your company data and deployed on your premises, for decisions, forecasts, dashboards, reports and automated processes.
+- [Company brain](${BASE}/heili): A private AI model trained on your company data and deployed on your premises, for decisions, forecasts, dashboards, reports and automated processes.
 - [Technology Consulting](${BASE}/services/technology-consulting): Diagnostic assessments, systems architecture, and process mapping before capital expenditure.
 - [Custom Software Development](${BASE}/services/custom-software-development): Bespoke business software, internal portals, approval workflows, and Tally/ERP integrations.
 - [AEO, SEO and GEO Consulting](${BASE}/services/aeo-seo-geo): Making your business findable in Google search and cited in AI answers across ChatGPT, Gemini, and Perplexity.

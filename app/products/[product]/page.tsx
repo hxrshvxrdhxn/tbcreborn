@@ -80,7 +80,7 @@ function getRelatedServicesForProduct(productSlug: string) {
       return [
         {
           title: "Custom LLM & On-Premise AI",
-          href: "/services/custom-llm",
+          href: "/heili",
           blurb: "Deploy private AI models on your own servers or secure private cloud without data leakage.",
         },
         {

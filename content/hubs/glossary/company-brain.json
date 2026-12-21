@@ -26,7 +26,7 @@
       "value": "A fixed-scope pilot on one function, then expansion"
     }
   ],
-  "body": "## How a company brain works\n\n1. **Knowledge layer.** The company's documents and tables are indexed so the brain can find the right passage or record for each question ([RAG](/glossary/rag)).\n2. **Skills model.** An open model is tuned for business work: answering only from sources, writing database queries, calling tools and drafting.\n3. **Tools.** Numbers come from queries, calculators and forecasting code, not from the model's memory.\n4. **Checks.** A test set of real questions runs before every release, and the brain says \"not in our data\" rather than guess.\n\n## What it is not\n\n- Not a public chatbot with a company logo. Data stays inside the company and never trains anyone else's model.\n- Not a single model that \"knows everything\". Facts live in the company's systems; the brain finds and cites them.\n- Not a replacement for decision-makers. It shortens the time from question to evidence; people still decide.\n\n## Where to start\n\nPick one function where answers are slow and costly today, such as sales enquiries, proposals or month-end reporting, and run a pilot with clear success measures. See [how TBC builds a company brain](/services/custom-llm).",
+  "body": "## How a company brain works\n\n1. **Knowledge layer.** The company's documents and tables are indexed so the brain can find the right passage or record for each question ([RAG](/glossary/rag)).\n2. **Skills model.** An open model is tuned for business work: answering only from sources, writing database queries, calling tools and drafting.\n3. **Tools.** Numbers come from queries, calculators and forecasting code, not from the model's memory.\n4. **Checks.** A test set of real questions runs before every release, and the brain says \"not in our data\" rather than guess.\n\n## What it is not\n\n- Not a public chatbot with a company logo. Data stays inside the company and never trains anyone else's model.\n- Not a single model that \"knows everything\". Facts live in the company's systems; the brain finds and cites them.\n- Not a replacement for decision-makers. It shortens the time from question to evidence; people still decide.\n\n## Where to start\n\nPick one function where answers are slow and costly today, such as sales enquiries, proposals or month-end reporting, and run a pilot with clear success measures. See [how TBC builds a company brain](/heili).",
   "faqs": [
     {
       "q": "Is a company brain the same as ChatGPT for business?",
@@ -51,7 +51,7 @@
     "fine-tuning",
     "on-premise-llm"
   ],
-  "service": "/services/custom-llm",
+  "service": "/heili",
   "publishedAt": "2026-12-04T03:30:00.000Z",
   "indexable": true
 }

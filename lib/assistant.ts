@@ -16,7 +16,7 @@ export const KB: KbEntry[] = [
     q: "What is a private AI brain for a company?",
     keywords: "company brain private ai model llm what do you do explain trained own data",
     a: "We train a private AI model on your company's own data (ERP, documents, email, past quotations) and run it on your own server or private cloud. Your team asks questions in plain English and gets answers with the source document attached.",
-    href: "/services/custom-llm",
+    href: "/heili",
     label: "Custom LLM and company brain",
   },
   {
@@ -24,7 +24,7 @@ export const KB: KbEntry[] = [
     q: "How does it work?",
     keywords: "how works steps process rag retrieval embed vectors index fine tune technical architecture",
     a: "Seven steps: connect your data, split documents into passages and index them by meaning, retrieve the closest passages for each question, let an open-source model fine-tuned on your vocabulary write the answer with its sources, refuse when the answer is not in your data, test on 100 real questions, and deploy on your own server.",
-    href: "/services/custom-llm",
+    href: "/heili",
     label: "How the company brain works",
   },
   {
@@ -64,7 +64,7 @@ export const KB: KbEntry[] = [
     q: "What does a pilot include, and how long does it take?",
     keywords: "pilot timeline how long weeks duration start first project scope deliverables",
     a: "A pilot covers one function in six to eight weeks: up to three data sources connected, the private model live on your server with citations, evaluation on at least 100 real questions, one process automated, one live dashboard, full handover of code and model weights, and 30 days of support.",
-    href: "/services/custom-llm",
+    href: "/heili",
     label: "The pilot",
   },
   {
@@ -88,7 +88,7 @@ export const KB: KbEntry[] = [
     q: "What hardware or server do we need?",
     keywords: "hardware server gpu infrastructure cloud machine specs run requirements",
     a: "Less than most people expect. Open-source models compressed to 4 bits run on a single server; a 7-billion-parameter model needs roughly 5 GB of memory. We size the server during scoping, and it can also be your own private cloud.",
-    href: "/services/custom-llm",
+    href: "/heili",
     label: "Deployment",
   },
   {
@@ -104,7 +104,7 @@ export const KB: KbEntry[] = [
     q: "What if the AI gives a wrong answer or makes things up?",
     keywords: "wrong hallucinate make things up accuracy errors trust reliable mistake",
     a: "Every answer carries its source. If the answer is not in your data, it says so instead of guessing, and numbers always come from your tables, never from the model's memory. We test it on at least 100 real questions before go-live.",
-    href: "/services/custom-llm",
+    href: "/heili",
     label: "Accuracy",
   },
   {
@@ -136,7 +136,7 @@ export const KB: KbEntry[] = [
     q: "Who owns the model and the code?",
     keywords: "own ownership ip code weights lock in vendor exit export subscription",
     a: "You do. The model weights, the source code and the data are handed over, and you can export everything in standard formats at any time. There is no lock-in.",
-    href: "/services/custom-llm",
+    href: "/heili",
     label: "Ownership",
   },
   {

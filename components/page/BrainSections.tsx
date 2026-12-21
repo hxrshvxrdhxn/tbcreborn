@@ -1,3 +1,4 @@
+import Link from "next/link";
 import RetainerCalculator from "@/components/RetainerCalculator";
 import {
   BRAIN_TAGLINE,
@@ -35,6 +36,11 @@ export function BrainRoadmap({ tone = "white" }: { tone?: "white" | "ivory" }) {
                 <span className="font-display font-semibold text-[15px] text-royal mb-3">{r.stage}</span>
                 <h3 className="font-display font-semibold text-[21px] leading-snug tracking-[-0.01em] text-ink mb-2">{r.title}</h3>
                 <p className="text-[15px] text-mid-grey leading-relaxed text-pretty">{r.text}</p>
+                {r.href && (
+                  <Link href={r.href} prefetch={false} className="mt-4 text-[14px] font-semibold text-royal underline underline-offset-4">
+                    More about {r.stage}
+                  </Link>
+                )}
               </li>
             );
           })}

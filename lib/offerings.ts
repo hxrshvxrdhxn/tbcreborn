@@ -6,7 +6,7 @@ export type Link = { title: string; href: string; blurb: string };
 export const aiPractices: Link[] = [
   {
     title: "Custom LLM and on-premise AI",
-    href: "/services/custom-llm",
+    href: "/heili",
     blurb: "A private AI model trained on your company data and deployed on your premises: the brain behind decisions, reporting and automation.",
   },
   {

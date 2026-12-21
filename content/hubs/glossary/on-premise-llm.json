@@ -39,7 +39,7 @@
     "rag",
     "dpdp-act"
   ],
-  "service": "/services/custom-llm",
+  "service": "/heili",
   "publishedAt": "2026-12-04T03:30:00.000Z",
   "indexable": true
 }

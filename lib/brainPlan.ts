@@ -52,13 +52,14 @@ export const RETAINER_EXCLUDES = [
 ];
 
 /** The Heili models, simplest first. Only Medulla is available today. */
-export const ROADMAP: { stage: string; status: string; title: string; text: string; colour: string }[] = [
+export const ROADMAP: { stage: string; status: string; title: string; text: string; colour: string; href?: string }[] = [
   {
     stage: "Heili Medulla",
     status: "Available now",
     title: "The core: it learns and answers",
     text: "Learns from your past records, answers your team with the source attached, routes approvals, and gives the owner one view of who asked what and who approved what.",
     colour: "#2F5BFF",
+    href: "/heili/medulla",
   },
   {
     stage: "Heili Cerebellum",

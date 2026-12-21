@@ -50,7 +50,9 @@ const nextConfig = {
   async redirects() {
     return [
       // Short link for the company-brain service (used in social bios and videos)
-      { source: "/company-brain", destination: "/services/custom-llm", permanent: false },
+      { source: "/company-brain", destination: "/heili", permanent: false },
+      // The Brain page moved to /heili when the product was named Heili (21 Dec 2026)
+      { source: "/services/custom-llm", destination: "/heili", permanent: true },
       // Folded service pages redirected to Custom Software Development
       { source: "/services/web-development", destination: "/services/custom-software-development", permanent: true },
       { source: "/services/mobile-app-development", destination: "/services/custom-software-development", permanent: true },

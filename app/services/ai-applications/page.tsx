@@ -121,7 +121,7 @@ export default function ServicePage() {
               text: (
                 <>
                   Models in your own cloud account or on your own servers. See{" "}
-                  <Link href="/services/custom-llm" className="text-royal underline underline-offset-4">custom LLM</Link>.
+                  <Link href="/heili" className="text-royal underline underline-offset-4">custom LLM</Link>.
                 </>
               ),
             },

@@ -12,7 +12,7 @@ interface NavLink {
 }
 
 const navLinks: NavLink[] = [
-  { href: "/services/custom-llm", label: "Company brain" },
+  { href: "/heili", label: "Company brain" },
   { href: "/services", label: "Services" },
   { href: "/products", label: "Products" },
   { href: "/services/aeo-seo-geo", label: "AEO & SEO" },
@@ -22,7 +22,7 @@ const navLinks: NavLink[] = [
   { href: "/contact", label: "Contact" },
 ];
 
-// The most specific matching link wins, so /services/custom-llm lights up "Company brain", not "Services".
+// The most specific matching link wins, so /heili lights up "Company brain", not "Services".
 function isActive(pathname: string, href: string) {
   if (!(pathname === href || pathname.startsWith(href + "/"))) return false;
   return !navLinks.some((l) => l.href !== href && l.href.startsWith(href + "/") && (pathname === l.href || pathname.startsWith(l.href + "/")));
@@ -110,7 +110,7 @@ export default function Navigation() {
                           items: [
                             { title: "Custom software development", href: "/services/custom-software-development" },
                             { title: "Digital transformation", href: "/digital-transformation" },
-                            { title: "Custom LLM & on-premise AI", href: "/services/custom-llm" },
+                            { title: "Custom LLM & on-premise AI", href: "/heili" },
                             { title: "AI capability building", href: "/services/ai-training" },
                           ],
                         },
