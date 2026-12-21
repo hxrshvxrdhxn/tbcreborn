@@ -172,9 +172,6 @@ export default function RootLayout({
                       "closes": "21:00"
                     }
                   ],
-                  "founder": {
-                    "@id": "https://turbobytesconsulting.com/#harsh"
-                  },
                   "sameAs": [
                     "https://x.com/social_TBC",
                     "https://www.instagram.com/turbobytesconsulting/",
@@ -199,19 +196,6 @@ export default function RootLayout({
                     "target": "https://turbobytesconsulting.com/how-to?q={search_term_string}",
                     "query-input": "required name=search_term_string"
                   }
-                },
-                {
-                  "@type": "Person",
-                  "@id": "https://turbobytesconsulting.com/#harsh",
-                  "name": "Harshvardhan Chauhan",
-                  "jobTitle": "Founder",
-                  "worksFor": {
-                    "@id": "https://turbobytesconsulting.com/#organization"
-                  },
-                  "url": "https://turbobytesconsulting.com/about",
-                  "sameAs": [
-                    "https://www.linkedin.com/in/tbcofficial/"
-                  ]
                 }
               ]
             })
