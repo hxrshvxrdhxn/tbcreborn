@@ -10,12 +10,14 @@ export default function YouTubeLite({
   title,
   poster,
   isShort = false,
+  showTitle = true,
   className = "",
 }: {
   id: string;
   title: string;
   poster?: string;
   isShort?: boolean;
+  showTitle?: boolean; // false when the poster already shows the title
   className?: string;
 }) {
   const [playing, setPlaying] = useState(false);
@@ -63,9 +65,11 @@ export default function YouTubeLite({
                 <path d="M8 5.5v13l11-6.5z" />
               </svg>
             </span>
-            <span className="absolute bottom-3 left-4 right-4 text-left font-display text-[14px] font-semibold text-white drop-shadow leading-snug line-clamp-2" aria-hidden="true">
-              {title}
-            </span>
+            {showTitle && (
+              <span className="absolute bottom-3 left-4 right-4 text-left font-display text-[14px] font-semibold text-white drop-shadow leading-snug line-clamp-2" aria-hidden="true">
+                {title}
+              </span>
+            )}
           </button>
         )}
       </div>
