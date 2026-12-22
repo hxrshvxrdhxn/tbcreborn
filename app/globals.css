@@ -610,7 +610,7 @@ html.motion-ok [data-anim="text"]:not(.is-in) {
 .btn-gold:not([data-no-arrow]):not(:disabled)::after,
 .btn-primary:not([data-no-arrow]):not(:disabled)::after,
 .btn-ink:not([data-no-arrow]):not(:disabled)::after {
-  content: "\2192";
+  content: "\2192" / "";
   display: inline-block;
   width: 1em;
   margin-left: 0.55em;
@@ -646,8 +646,8 @@ html.motion-ok [data-anim="text"]:not(.is-in) {
   pointer-events: none;
   transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
 }
-.link-brackets::before { content: "["; left: -0.75em; transform: translate(-8px, -52%); }
-.link-brackets::after { content: "]"; right: -0.75em; transform: translate(8px, -52%); }
+.link-brackets::before { content: "[" / ""; left: -0.75em; transform: translate(-8px, -52%); }
+.link-brackets::after { content: "]" / ""; right: -0.75em; transform: translate(8px, -52%); }
 .link-brackets:hover::before, .link-brackets:focus-visible::before { opacity: 1; transform: translate(0, -52%); }
 .link-brackets:hover::after, .link-brackets:focus-visible::after { opacity: 1; transform: translate(0, -52%); }
 
