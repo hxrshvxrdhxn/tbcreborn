@@ -4,6 +4,7 @@ import { Breadcrumb, Hero, Block, Items, Faqs, CtaBand, FactBand, ColourTiles, C
 import { SIGNAL } from "@/lib/colours";
 import { industries } from "@/lib/industries";
 import { BothHalves, ProcessToday, ProcessWithSoftware } from "@/components/Illustrations";
+import Pen from "@/components/Pen";
 
 export const metadata: Metadata = {
   title: { absolute: "About Turbo Bytes Consulting | Technology Consultancy" },
@@ -184,7 +185,7 @@ export default function AboutPage() {
         accent="vermilion"
         label="About"
         bgWord="TBC"
-        title="We learn how your company runs. Then we build the software and AI that run it."
+        title={<>We learn how your company runs. Then we build the <Pen>software and AI</Pen> that run it.</>}
         lead="Turbo Bytes Consulting is a technology consultancy in Greater Noida. We sit with every team, from the managing director to the interns, find the process that costs you most, and replace it with software we build, run and answer for."
         cta={{ href: "/book-consultation", label: "Book a first call" }}
       />
@@ -237,7 +238,7 @@ export default function AboutPage() {
           <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-ink/15 border border-ink/15">
             {industries.map((ind, n) => (
               <li key={ind.slug} className="bg-paper-light">
-                <Link href={`/industries/${ind.slug}`} prefetch={false} className="group flex flex-col justify-between gap-6 h-full min-h-[130px] p-5">
+                <Link href={`/industries/${ind.slug}`} prefetch={false} className="group fill-corner flex flex-col justify-between gap-6 h-full min-h-[130px] p-5">
                   <span aria-hidden="true" className="h-3 w-3" style={{ backgroundColor: SIGNAL[CYCLE[n % 4]].fill }} />
                   <span className="font-display font-semibold text-[18px] leading-snug text-ink group-hover:underline underline-offset-4">{ind.name}</span>
                 </Link>

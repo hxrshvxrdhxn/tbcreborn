@@ -41,7 +41,7 @@ const foundViaOptions = [
 
 export default function ContactClient() {
   const [formState, setFormState] = useState<
-    "idle" | "loading" | "success" | "error"
+    "idle" | "loading" | "sent" | "success" | "error"
   >("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
   // The map only loads when asked for, so Google gets no request from a plain visit
@@ -74,7 +74,10 @@ export default function ContactClient() {
         body: JSON.stringify({ ...data, ...trackingData }),
       });
       if (res.ok) {
-        setFormState("success");
+        // The button turns into "Sent" for a moment before the thank-you panel replaces the form.
+        setFormState("sent");
+        const calm = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.setTimeout(() => setFormState("success"), calm ? 0 : 1100);
         track("generate_lead", {
           form_location: typeof window !== "undefined" ? window.location.pathname : "",
           service: data.service,
@@ -448,10 +451,20 @@ export default function ContactClient() {
                     {/* Submit */}
                     <button
                       type="submit"
-                      disabled={formState === "loading"}
-                      className="btn-gold w-full justify-center disabled:opacity-60 disabled:cursor-not-allowed py-3 text-[16px]"
+                      disabled={formState === "loading" || formState === "sent"}
+                      data-no-arrow={formState === "loading" || formState === "sent" ? "" : undefined}
+                      className={`btn-gold w-full justify-center disabled:cursor-not-allowed py-3 text-[16px] transition-colors ${
+                        formState === "sent" ? "btn-sent" : "disabled:opacity-60"
+                      }`}
                     >
-                      {formState === "loading" ? (
+                      {formState === "sent" ? (
+                        <span className="flex items-center gap-2" role="status">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="success-check-draw">
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                          Sent
+                        </span>
+                      ) : formState === "loading" ? (
                         <span className="flex items-center gap-2">
                           <svg
                             className="animate-spin h-4 w-4 text-white"

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { LayoutGroup, MotionConfig, motion } from "framer-motion";
+import RollText from "@/components/RollText";
 
 interface NavLink {
   href: string;
@@ -73,6 +75,8 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop nav */}
+          <MotionConfig reducedMotion="user">
+          <LayoutGroup id="main-nav">
           <ul className="hidden lg:flex items-center gap-6 xl:gap-8 h-full">
             {navLinks.map((link) => (
               <li key={link.href} className="relative group h-full flex items-center">
@@ -81,14 +85,24 @@ export default function Navigation() {
                   prefetch={false}
                   target={link.target || "_self"}
                   rel={link.target === "_blank" ? "noopener noreferrer" : undefined}
-                  className={`font-display font-medium text-sm tracking-wide transition-colors duration-150 py-5 ${
+                  aria-current={isActive(pathname, link.href) ? "page" : undefined}
+                  className={`roll-host font-display font-medium text-sm tracking-wide transition-colors duration-150 py-5 ${
                     isActive(pathname, link.href)
                       ? "text-gold"
                       : "text-white hover:text-gold"
                   }`}
                 >
-                  {link.label}
+                  <RollText text={link.label} />
                 </Link>
+                {/* Selection hop: one marker that slides to whichever page is open */}
+                {isActive(pathname, link.href) && (
+                  <motion.span
+                    layoutId="nav-hop"
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 bottom-0 h-[3px] bg-gold"
+                    transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.8 }}
+                  />
+                )}
                 
                 {/* Services Dropdown */}
                 {link.label === "Services" && (
@@ -162,6 +176,8 @@ export default function Navigation() {
               </li>
             ))}
           </ul>
+          </LayoutGroup>
+          </MotionConfig>
 
           {/* Desktop CTA + mobile menu */}
           <div className="flex items-center gap-4">

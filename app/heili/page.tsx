@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Pen from "@/components/Pen";
 import {
   Breadcrumb,
   Hero,
@@ -142,7 +143,7 @@ export default function CustomLLMPage() {
         accent="blue"
         label={BRAIN_TAGLINE}
         bgWord="HEILI"
-        title="Every company deserves its own brain"
+        title={<>Every company deserves its <Pen>own brain</Pen></>}
         lead={`${LAUNCH_MODEL} learns your business from your own records and answers your team with the source attached. It runs on your server, and you hold the keys.`}
         cta={{ href: "/book-consultation", label: "Book a consultation" }}
         secondary={{ href: "#pricing", label: "See pricing" }}

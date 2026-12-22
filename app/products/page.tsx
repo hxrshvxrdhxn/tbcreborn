@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Tilt from "@/components/Tilt";
 import { SIGNAL, productSignal } from "@/lib/colours";
 import Reveal from "@/components/Reveal";
 import YouTubeLite from "@/components/YouTubeLite";
@@ -359,10 +360,10 @@ export default function ProductsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PRODUCTS.map((p) => (
+              <Tilt key={p.id} max={3} lift={4} className="h-full">
               <div
-                key={p.id}
                 id={p.id}
-                className="scroll-mt-24 bg-white border border-light-grey rounded-[2px] flex flex-col justify-between overflow-hidden"
+                className="trace h-full scroll-mt-24 bg-white border border-light-grey rounded-[2px] flex flex-col justify-between overflow-hidden"
               >
                 <div
                   className="px-6 pt-5 pb-4 flex items-end justify-between"
@@ -383,6 +384,7 @@ export default function ProductsPage() {
                   </Link>
                 )}
               </div>
+              </Tilt>
             ))}
           </div>
         </div>

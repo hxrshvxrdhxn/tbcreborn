@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Pen from "@/components/Pen";
 import Link from "next/link";
 import BrainSphere from "@/components/BrainSphere";
 import { SIGNAL, type Signal } from "@/lib/colours";
@@ -177,7 +178,7 @@ export default function HomePage() {
         <div className="container-tbc pt-s6 pb-s6 md:pt-14 md:pb-16 grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-16 items-center">
           <div>
             <h1 className="hero-1 font-display font-semibold text-white text-[clamp(36px,4.1vw,60px)] leading-[1.04] tracking-[-0.04em] mb-6 text-balance">
-              Every company deserves its own brain,{" "}
+              Every company deserves its <span className="whitespace-nowrap"><Pen>own brain</Pen>,</span>{" "}
               <span className="headline-muted">trained on your own records and running on <span className="text-[#7B95FF]">your servers</span></span>
             </h1>
             <p className="hero-2 font-sans text-[18px] text-white/75 leading-relaxed mb-8 max-w-[560px] text-pretty">
@@ -187,7 +188,7 @@ export default function HomePage() {
               <Link href="/book-consultation" prefetch={false} className="btn-primary min-h-[56px] px-9 text-center flex items-center justify-center text-[17px]">
                 Book a consultation
               </Link>
-              <Link href="/free-ai-brain-demo" prefetch={false} className="inline-flex items-center justify-center min-h-[48px] px-6 text-[15px] font-display font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
+              <Link href="/free-ai-brain-demo" prefetch={false} className="link-brackets inline-flex items-center justify-center min-h-[48px] px-6 text-[15px] font-display font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors">
                 See it on sample data
               </Link>
             </div>

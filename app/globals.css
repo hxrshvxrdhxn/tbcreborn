@@ -601,3 +601,135 @@ html.motion-ok [data-anim="text"]:not(.is-in) {
 @media (prefers-reduced-motion: reduce) {
   .heili-stream-x, .heili-stream-y, .heili-pulse, .heili-dash, .heili-fade { animation: none !important; }
 }
+
+/* ── Micro-interactions (Dec 2026) ─────────────────────────────────────────────
+   Small hover and click effects. Every one is switched off for visitors who ask
+   their device for reduced motion (see the block at the end of this section). */
+
+/* Arrow relay: the arrow on a main button slides out and a fresh one slides in. */
+.btn-gold:not([data-no-arrow]):not(:disabled)::after,
+.btn-primary:not([data-no-arrow]):not(:disabled)::after,
+.btn-ink:not([data-no-arrow]):not(:disabled)::after {
+  content: "\2192";
+  display: inline-block;
+  width: 1em;
+  margin-left: 0.55em;
+  overflow: hidden;
+  line-height: 1;
+  white-space: nowrap;
+  text-indent: 0;
+  text-shadow: -1.3em 0 currentColor;
+  transition: text-indent 0ms;
+}
+.btn-gold:hover::after, .btn-gold:focus-visible::after,
+.btn-primary:hover::after, .btn-primary:focus-visible::after,
+.btn-ink:hover::after, .btn-ink:focus-visible::after {
+  text-indent: 1.3em;
+  transition: text-indent 420ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Button becomes Sent */
+.btn-sent, .btn-sent:hover, .btn-sent:disabled {
+  background-color: #13563A !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Closing brackets: on a plain text link, brackets close in around the words. */
+.link-brackets { position: relative; }
+.link-brackets::before, .link-brackets::after {
+  position: absolute;
+  top: 50%;
+  font-weight: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+}
+.link-brackets::before { content: "["; left: -0.75em; transform: translate(-8px, -52%); }
+.link-brackets::after { content: "]"; right: -0.75em; transform: translate(8px, -52%); }
+.link-brackets:hover::before, .link-brackets:focus-visible::before { opacity: 1; transform: translate(0, -52%); }
+.link-brackets:hover::after, .link-brackets:focus-visible::after { opacity: 1; transform: translate(0, -52%); }
+
+/* Square fill: colour fills the tile from its bottom-left corner. */
+.fill-corner { position: relative; isolation: isolate; overflow: hidden; transition: color 260ms ease, transform 200ms ease; }
+.fill-corner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill-to, #0C3D2A);
+  transform: scale(0);
+  transform-origin: 0 100%;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fill-corner:hover::before, .fill-corner:focus-visible::before { transform: scale(1); }
+.fill-corner:hover, .fill-corner:focus-visible { color: #fff !important; }
+.fill-corner:hover * , .fill-corner:focus-visible * { color: inherit; }
+
+/* Tracing outline: a line draws itself round the card, top and right first. */
+.trace { position: relative; }
+.trace::before, .trace::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 2;
+}
+.trace::before { top: 0; left: 0; }
+.trace::after { bottom: 0; right: 0; }
+.trace:hover::before, .trace:focus-within::before {
+  width: 100%;
+  height: 100%;
+  border-top-color: #0B0B0C;
+  border-right-color: #0B0B0C;
+  transition: width 220ms ease-out, height 220ms ease-out 220ms;
+}
+.trace:hover::after, .trace:focus-within::after {
+  width: 100%;
+  height: 100%;
+  border-bottom-color: #0B0B0C;
+  border-left-color: #0B0B0C;
+  transition: border-color 0s ease-out 440ms, width 220ms ease-out 440ms, height 220ms ease-out 660ms;
+}
+
+/* Letter roll: each letter of a menu link rolls up, one after another. */
+.roll-letters { display: inline-flex; }
+.roll-l { display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.25; height: 1.25em; }
+.roll-i {
+  display: block;
+  position: relative;
+  transition: transform 380ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--i, 0) * 16ms);
+}
+.roll-i::after { content: attr(data-l); position: absolute; left: 0; top: 100%; }
+.roll-host:hover .roll-i, .roll-host:focus-visible .roll-i { transform: translateY(-100%); }
+
+/* Pen underline: draws once under a key word in a page heading. */
+.pen { position: relative; display: inline-block; white-space: nowrap; }
+.pen-line { position: absolute; left: -2%; bottom: -0.14em; width: 104%; height: 0.26em; overflow: visible; pointer-events: none; }
+.pen-line path {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: penDraw 900ms cubic-bezier(0.65, 0, 0.35, 1) 750ms forwards;
+}
+@keyframes penDraw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold::after, .btn-primary::after, .btn-ink::after,
+  .link-brackets::before, .link-brackets::after,
+  .fill-corner, .fill-corner::before, .trace::before, .trace::after, .roll-i {
+    transition: none !important;
+  }
+  .btn-gold:hover::after, .btn-primary:hover::after, .btn-ink:hover::after { text-indent: 0 !important; }
+  .roll-host:hover .roll-i { transform: none !important; }
+  .pen-line path { animation: none !important; stroke-dashoffset: 0 !important; }
+}

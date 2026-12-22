@@ -101,7 +101,7 @@ export function Hero({
                 <Link
                   href={secondary.href}
                   prefetch={false}
-                  className="inline-flex items-center min-h-[48px] text-[16px] font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
+                  className="link-brackets inline-flex items-center min-h-[48px] text-[16px] font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
                 >
                   {secondary.label}
                 </Link>
@@ -237,7 +237,7 @@ export function ColourTiles({ tiles, cols = 4 }: { tiles: { label?: string; titl
         return (
           <li key={t.title}>
             {t.href ? (
-              <Link href={t.href} prefetch={false} className={`${cls} transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0`} style={{ backgroundColor: c.fill, color: c.ink }}>
+              <Link href={t.href} prefetch={false} className={`${cls} fill-corner transition-transform duration-200 hover:-translate-y-1 motion-reduce:hover:translate-y-0`} style={{ backgroundColor: c.fill, color: c.ink }}>
                 {inner}
               </Link>
             ) : (
@@ -330,7 +330,7 @@ export function CtaBand({
               href="https://wa.me/919354784377"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[16px] font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
+              className="link-brackets text-[16px] font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
             >
               Or message us on WhatsApp
             </a>
