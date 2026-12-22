@@ -4,6 +4,8 @@ import BrainSphere from "@/components/BrainSphere";
 import { SIGNAL, type Signal } from "@/lib/colours";
 import { PosterMeta } from "@/components/page/Sections";
 import YouTubeLite from "@/components/YouTubeLite";
+import ReelRow from "@/components/heili/ReelRow";
+import { reelsFor, reelSchema, HEILI_REELS_UPLOADED } from "@/lib/heiliReels";
 import HeiliFlow from "@/components/heili/HeiliFlow";
 import CompanyMap from "@/components/heili/CompanyMap";
 import Icon from "@/components/heili/Icon";
@@ -157,6 +159,7 @@ const heroVideoSchema = {
 };
 
 export default function HomePage() {
+  const homeReels = reelsFor(["medulla", "knowledge", "sources"]);
   return (
     <>
       <script
@@ -165,7 +168,7 @@ export default function HomePage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(heroVideoSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeReels.length > 0 ? homeReels.map((r) => reelSchema(r, HEILI_REELS_UPLOADED)) : heroVideoSchema) }}
       />
 
       {/* ── 1. HERO: a frame from The Brain reel ── */}
@@ -200,26 +203,40 @@ export default function HomePage() {
         <div className="signal-strip" aria-hidden="true"><span /><span /><span /><span /></div>
       </section>
 
-      {/* ── 1a. WHAT WE DO, IN 30 SECONDS ── */}
+      {/* ── 1a. HEILI IN SHORT FILMS (falls back to the Brain reel until the Heili Shorts are public) ── */}
       <section className="bg-white pt-s6 md:pt-s7" aria-labelledby="video-heading">
-        <div className="container-tbc grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-center">
-          <div>
-            <h2 id="video-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
-              What we do, <span className="headline-muted">in 30 seconds</span>
-            </h2>
-            <p className="text-body text-mid-grey text-pretty max-w-md">
-              One private model trained on your company&apos;s data, with the automation and tools your team uses built around it.
-            </p>
+        {homeReels.length > 0 ? (
+          <div className="container-tbc">
+            <div className="max-w-2xl mb-10">
+              <h2 id="video-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
+                See {BRAIN_NAME} work, <span className="headline-muted">in 15 seconds</span>
+              </h2>
+              <p className="text-body text-mid-grey text-pretty">
+                What {BRAIN_NAME} is, what it remembers for you, and why every answer shows where it came from.
+              </p>
+            </div>
+            <ReelRow reels={homeReels} />
           </div>
-          <figure className="w-full scroll-zoom">
-            <YouTubeLite
-              id="PZHthOXvXy8"
-              title="Your company brain, in 30 seconds"
-              poster="/videos/tbc-brain-reel-poster.jpg"
-              isShort={true}
-            />
-          </figure>
-        </div>
+        ) : (
+          <div className="container-tbc grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-center">
+            <div>
+              <h2 id="video-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
+                What we do, <span className="headline-muted">in 30 seconds</span>
+              </h2>
+              <p className="text-body text-mid-grey text-pretty max-w-md">
+                One private model trained on your company&apos;s data, with the automation and tools your team uses built around it.
+              </p>
+            </div>
+            <figure className="w-full scroll-zoom">
+              <YouTubeLite
+                id="PZHthOXvXy8"
+                title="Your company brain, in 30 seconds"
+                poster="/videos/tbc-brain-reel-poster.jpg"
+                isShort={true}
+              />
+            </figure>
+          </div>
+        )}
       </section>
 
       {/* ── 1b. GENERAL AI VS YOUR OWN ── */}
@@ -363,8 +380,22 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-14">
             <div className="flex flex-col justify-between">
               <div>
-                <div className="mb-5 aspect-video rounded overflow-hidden bg-ivory">
-                  <YouTubeLite id="a2w512JHBOk" title="Distil: from client enquiry to full proposal" />
+                <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
+                  <svg viewBox="0 0 280 150" className="w-full h-full" aria-hidden="true">
+                    <rect x="14" y="52" width="70" height="46" rx="4" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
+                    <text x="49" y="72" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="600">Enquiry</text>
+                    <text x="49" y="85" textAnchor="middle" fill="#7B95FF" fontSize="7">from the client</text>
+                    <line x1="84" y1="75" x2="104" y2="75" stroke="#7B95FF" strokeWidth="1" strokeDasharray="3 3" />
+                    <circle cx="140" cy="75" r="34" fill="#0B0B0C" stroke="#7B95FF" strokeWidth="2" />
+                    <text x="140" y="72" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="bold">Distil</text>
+                    <text x="140" y="85" textAnchor="middle" fill="#7B95FF" fontSize="7">sections + rates</text>
+                    <line x1="176" y1="75" x2="196" y2="75" stroke="#7B95FF" strokeWidth="1" strokeDasharray="3 3" />
+                    <rect x="196" y="44" width="70" height="62" rx="4" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
+                    <text x="231" y="66" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="600">Proposal</text>
+                    <rect x="210" y="76" width="42" height="3" fill="rgba(255,255,255,0.3)" />
+                    <rect x="210" y="84" width="34" height="3" fill="rgba(255,255,255,0.3)" />
+                    <text x="231" y="99" textAnchor="middle" fill="#7B95FF" fontSize="7">checked by a person</text>
+                  </svg>
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Distil</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
@@ -378,10 +409,15 @@ export default function HomePage() {
 
             <div className="flex flex-col justify-between">
               <div>
-                <div className="mb-5 aspect-video rounded overflow-hidden bg-ivory flex items-center justify-center">
-                  <div className="w-[120px]">
-                    <YouTubeLite id="AVOYy42CqBk" title="Vantage: every answer, with the page it came from" isShort={true} />
-                  </div>
+                <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
+                  <svg viewBox="0 0 280 150" className="w-full h-full" aria-hidden="true">
+                    <rect x="20" y="22" width="180" height="26" rx="13" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
+                    <text x="34" y="39" fill="#FFFFFF" fontSize="9">What is the torque for valve V-12?</text>
+                    <rect x="60" y="60" width="200" height="50" rx="6" fill="#2F5BFF" />
+                    <text x="74" y="80" fill="#FFFFFF" fontSize="9" fontWeight="600">45 Nm, tightened in two passes.</text>
+                    <text x="74" y="97" fill="rgba(255,255,255,0.8)" fontSize="7">MAINTENANCE MANUAL · PAGE 14</text>
+                    <text x="140" y="134" textAnchor="middle" fill="#7B95FF" fontSize="8">Every answer, with the page it came from</text>
+                  </svg>
                 </div>
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Vantage</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">

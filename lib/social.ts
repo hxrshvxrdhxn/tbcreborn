@@ -22,30 +22,8 @@ export type SiteVideo = {
   product?: string; // product page slug this video belongs on
 };
 
-export const siteVideos: SiteVideo[] = [
-  {
-    id: "EGbDr3hVZso",
-    title: "Sunscout: find the factory roofs worth a solar proposal",
-    description:
-      "How Sunscout turns an industrial area into a ranked list of factory rooftops, sized in kWp, with savings from your own numbers.",
-    poster: "/img/videos/sunscout-intro.jpg",
-    uploadDate: "2026-10-27",
-    publishAt: "2026-10-27T06:00:00Z",
-    duration: "PT2M13S",
-    product: "sunscout",
-  },
-  {
-    id: "a2w512JHBOk",
-    title: "Distil: from client enquiry to full techno-commercial proposal",
-    description:
-      "How Distil reads an enquiry, selects approved sections, prices them from your cost master and assembles the full proposal for an engineer to check.",
-    poster: "/img/videos/distil-intro.jpg",
-    uploadDate: "2026-10-28",
-    publishAt: "2026-10-28T04:00:00Z",
-    duration: "PT2M46S",
-    product: "distil",
-  },
-];
+// Distil and Sunscout films were made private on YouTube on 14 Dec 2026, so none are listed now.
+export const siteVideos: SiteVideo[] = [];
 
 // Only videos that are already public on YouTube, so the site never embeds a scheduled or private one.
 export const liveVideos = (now: number = Date.now()) => siteVideos.filter((v) => Date.parse(v.publishAt) <= now);

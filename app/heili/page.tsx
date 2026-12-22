@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import ReelRow from "@/components/heili/ReelRow";
+import { reelsFor } from "@/lib/heiliReels";
 import {
   Breadcrumb,
   Hero,
@@ -164,6 +166,20 @@ export default function CustomLLMPage() {
           <HeiliFlow model={LAUNCH_MODEL} />
         </div>
       </section>
+
+      {reelsFor(["knowledge", "sources", "approvals", "control"]).length > 0 && (
+        <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="reels-heading">
+          <div className="container-tbc">
+            <div className="max-w-2xl mb-10">
+              <h2 id="reels-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
+                See it work, <span className="headline-muted">in 15 seconds each</span>
+              </h2>
+              <p className="text-body text-mid-grey text-pretty">Four short films on what your team gets from day one.</p>
+            </div>
+            <ReelRow reels={reelsFor(["knowledge", "sources", "approvals", "control"])} />
+          </div>
+        </section>
+      )}
 
       <section
         className="bg-white py-s6 md:py-s7"

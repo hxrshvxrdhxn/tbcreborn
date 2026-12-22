@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import ReelRow from "@/components/heili/ReelRow";
+import { reelsFor } from "@/lib/heiliReels";
 import { Breadcrumb, Hero, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
 import HeiliFlow from "@/components/heili/HeiliFlow";
 import AskDemo from "@/components/heili/AskDemo";
@@ -85,6 +87,20 @@ export default function HeiliMedullaPage() {
           <HeiliFlow model={LAUNCH_MODEL} />
         </div>
       </section>
+
+      {reelsFor(["medulla", "approvals", "sources"]).length > 0 && (
+        <section className="bg-ivory py-s6 md:py-s7" aria-labelledby="medulla-reels-heading">
+          <div className="container-tbc">
+            <div className="max-w-2xl mb-10">
+              <h2 id="medulla-reels-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
+                Heili Medulla, <span className="headline-muted">in short films</span>
+              </h2>
+              <p className="text-body text-mid-grey text-pretty">The first Heili model: answers with the source, and approvals that move on their own.</p>
+            </div>
+            <ReelRow reels={reelsFor(["medulla", "approvals", "sources"])} />
+          </div>
+        </section>
+      )}
 
       <section className="bg-white py-s6 md:py-s7" aria-labelledby="medulla-does-heading">
         <div className="container-tbc">
