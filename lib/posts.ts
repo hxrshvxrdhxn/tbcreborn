@@ -226,8 +226,21 @@ export async function getPostBySlug(
     allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,
       "*": ["class", "id"],
+      a: ["href", "name", "target", "rel"],
       th: ["align", "scope", "colspan", "rowspan"],
       td: ["align", "colspan", "rowspan"],
+    },
+    // Source links to other sites open in a new tab and stay followed, so readers and
+    // search engines can see where a claim comes from.
+    transformTags: {
+      a: (tagName, attribs) => {
+        const href = attribs.href ?? "";
+        const external = /^https?:\/\//i.test(href) && !/^https?:\/\/(www\.)?turbobytesconsulting\.com/i.test(href);
+        return {
+          tagName,
+          attribs: external ? { ...attribs, target: "_blank", rel: "noopener" } : attribs,
+        };
+      },
     },
   });
 

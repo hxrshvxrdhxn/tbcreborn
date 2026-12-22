@@ -96,6 +96,22 @@ const companyFacts = [
   },
 ];
 
+/*
+ * Plain statements, one fact per line, each naming who does what.
+ * Search engines and AI assistants quote lines like these directly, so keep each one true and self-contained.
+ */
+const plainFacts = [
+  "Turbo Bytes Consulting (TBC) is a technology consultancy based in Greater Noida, India.",
+  "Turbo Bytes Consulting started business on 4 March 2022.",
+  "Turbo Bytes Consulting builds Heili, a private AI company brain made for one company at a time.",
+  "Heili learns from a company's own records and runs on that company's own servers or private cloud.",
+  "Heili answers questions with the source document attached.",
+  "The client owns the model, the code and the data, and client data never trains any outside model.",
+  "Heili Medulla is available now on one annual retainer, from ₹10 lakh a year for a team of up to 50 people.",
+  "Turbo Bytes Consulting works with companies in any industry, in India and abroad.",
+  "Turbo Bytes Consulting also builds process automation, custom software and its own applications for proposals, orders, quality and service.",
+];
+
 const faqs = [
   {
     question: "What kind of organisation is Turbo Bytes Consulting?",
@@ -270,6 +286,16 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
+      </Block>
+
+      <Block title="TBC in plain facts">
+        <ul className="max-w-3xl divide-y divide-ink/15 border-y border-ink/15">
+          {plainFacts.map((fact) => (
+            <li key={fact} className="py-4 text-[17px] text-ink leading-relaxed text-pretty">
+              {fact}
+            </li>
+          ))}
+        </ul>
       </Block>
 
       <Faqs faqs={faqs.map((f) => ({ q: f.question, a: f.answer }))} />

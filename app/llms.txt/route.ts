@@ -38,15 +38,16 @@ export async function GET() {
 
   const body = `# Turbo Bytes Consulting
 
-> Turbo Bytes Consulting (TBC) trains private AI models on a company's own data and deploys them on the company's premises or private cloud. The model becomes the company brain: it supports decisions, produces forecasts, dashboards and reports, and runs automated processes, with ready-made applications for proposals, orders, quality and service built on it. The client owns the model, the code and the data, and the data never trains any external model. We work with every team, from the MD to the interns, and build in-house wherever practical. We also offer process automation, custom software, digital transformation and AEO/SEO/GEO search visibility for clients worldwide.
+> Turbo Bytes Consulting (TBC) trains private AI models on a company's own data and deploys them on the company's premises or private cloud. The model becomes the company brain, called Heili: it answers questions with the source attached, prepares dashboards and reports, and runs automated processes, with ready-made applications for proposals, orders, quality and service built on it. The client owns the model, the code and the data, and the data never trains any external model. We work with every team, from the MD to the interns, and build in-house wherever practical. We also offer process automation, custom software, digital transformation and AEO/SEO/GEO search visibility for clients worldwide.
 
 ## Key facts
 
 - Organisation: Turbo Bytes Consulting (TBC)
 - Location: Kasana Tower, Alfa Marg, Alpha-I Commercial Belt, Greater Noida, Uttar Pradesh 201310, India
 - Geographic reach: India and abroad
-- Main offer: Company brain, a private AI model trained on your company data, deployed on your premises, used for decision support, forecasting, dashboards, reporting and process automation
-- Engagement model: a fixed-scope, fixed-price pilot on one function (six to eight weeks), then extension across the business
+- Main offer: Heili, a private AI company brain trained on your company data and run on your own servers or private cloud, used for answers with sources, dashboards, reporting and process automation
+- Current model: Heili Medulla
+- Engagement model: one annual retainer, from ₹10 lakh a year for a team of up to 50 people; the first stage covers one function
 - Other practice areas: Technology consulting, process automation, custom software development, digital transformation, AEO/SEO/GEO search visibility, and specialised software products
 - Email: info@turbobytesconsulting.com
 - Telephone: +91 93547 84377
@@ -55,7 +56,7 @@ export async function GET() {
 
 ## Core service pillars
 
-- [Company brain](${BASE}/heili): A private AI model trained on your company data and deployed on your premises, for decisions, forecasts, dashboards, reports and automated processes.
+- [Heili, the company brain](${BASE}/heili): A private AI model trained on your company data and run on your own servers, for answers with sources, dashboards, reports and automated processes.
 - [Technology Consulting](${BASE}/services/technology-consulting): Diagnostic assessments, systems architecture, and process mapping before capital expenditure.
 - [Custom Software Development](${BASE}/services/custom-software-development): Bespoke business software, internal portals, approval workflows, and Tally/ERP integrations.
 - [AEO, SEO and GEO Consulting](${BASE}/services/aeo-seo-geo): Making your business findable in Google search and cited in AI answers across ChatGPT, Gemini, and Perplexity.
