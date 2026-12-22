@@ -250,7 +250,7 @@ export default function ProductLanding({ params }: { params: { product: string }
             {shortVid ? (
               <div className="w-[260px] sm:w-[280px]">
                 <div className="w-full">
-                  <YouTubeLite id={shortVid.id} title={shortVid.title} isShort />
+                  <YouTubeLite id={shortVid.id} title={shortVid.title} poster={shortVid.poster} isShort showTitle={false} />
                 </div>
               </div>
             ) : art === "sunscout" ? (

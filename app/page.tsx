@@ -6,6 +6,7 @@ import { PosterMeta } from "@/components/page/Sections";
 import YouTubeLite from "@/components/YouTubeLite";
 import ReelRow from "@/components/heili/ReelRow";
 import { reelsFor, reelSchema, HEILI_REELS_UPLOADED } from "@/lib/heiliReels";
+import { productReel as homeReel } from "@/lib/productReels";
 import HeiliFlow from "@/components/heili/HeiliFlow";
 import CompanyMap from "@/components/heili/CompanyMap";
 import Icon from "@/components/heili/Icon";
@@ -380,7 +381,12 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-14">
             <div className="flex flex-col justify-between">
               <div>
-                <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
+                {homeReel("distil") ? (
+                  <div className="mb-5 w-full max-w-[300px]">
+                    <YouTubeLite id={homeReel("distil")!.id} title={homeReel("distil")!.title} poster={homeReel("distil")!.poster} isShort showTitle={false} />
+                  </div>
+                ) : (
+                  <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
                   <svg viewBox="0 0 280 150" className="w-full h-full" aria-hidden="true">
                     <rect x="14" y="52" width="70" height="46" rx="4" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
                     <text x="49" y="72" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="600">Enquiry</text>
@@ -397,6 +403,7 @@ export default function HomePage() {
                     <text x="231" y="99" textAnchor="middle" fill="#7B95FF" fontSize="7">checked by a person</text>
                   </svg>
                 </div>
+                )}
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Distil</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
                   Turns a client enquiry into a complete proposal or quotation from your approved sections and rates, with a person reviewing every output.
@@ -409,7 +416,12 @@ export default function HomePage() {
 
             <div className="flex flex-col justify-between">
               <div>
-                <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
+                {homeReel("vantage") ? (
+                  <div className="mb-5 w-full max-w-[300px]">
+                    <YouTubeLite id={homeReel("vantage")!.id} title={homeReel("vantage")!.title} poster={homeReel("vantage")!.poster} isShort showTitle={false} />
+                  </div>
+                ) : (
+                  <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
                   <svg viewBox="0 0 280 150" className="w-full h-full" aria-hidden="true">
                     <rect x="20" y="22" width="180" height="26" rx="13" fill="#111113" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5" />
                     <text x="34" y="39" fill="#FFFFFF" fontSize="9">What is the torque for valve V-12?</text>
@@ -419,6 +431,7 @@ export default function HomePage() {
                     <text x="140" y="134" textAnchor="middle" fill="#7B95FF" fontSize="8">Every answer, with the page it came from</text>
                   </svg>
                 </div>
+                )}
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Vantage</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
                   Answers questions from your manuals, policies and documents, citing the exact page behind each answer.
@@ -432,7 +445,12 @@ export default function HomePage() {
             <div className="flex flex-col justify-between">
               <div>
                 {/* Swap this diagram for a real Meridian screenshot when one is ready. */}
-                <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
+                {homeReel("meridian") ? (
+                  <div className="mb-5 w-full max-w-[300px]">
+                    <YouTubeLite id={homeReel("meridian")!.id} title={homeReel("meridian")!.title} poster={homeReel("meridian")!.poster} isShort showTitle={false} />
+                  </div>
+                ) : (
+                  <div className="mb-5 aspect-video rounded overflow-hidden bg-forest flex items-center justify-center p-4">
                   <svg viewBox="0 0 280 150" className="w-full h-full text-white" aria-hidden="true">
                     {/* Central Meridian Hub */}
                     <circle cx="140" cy="75" r="32" fill="#0B0B0C" stroke="#7B95FF" strokeWidth="2" />
@@ -458,6 +476,7 @@ export default function HomePage() {
                     <line x1="140" y1="107" x2="140" y2="116" stroke="#7B95FF" strokeWidth="1" strokeDasharray="3 3" />
                   </svg>
                 </div>
+                )}
                 <h3 className="font-display font-bold text-[18px] text-ink mb-1">Meridian</h3>
                 <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
                   One platform where orders, customer service and daily operations share one private company brain.

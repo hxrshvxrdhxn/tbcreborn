@@ -4,7 +4,8 @@ import { SIGNAL, productSignal } from "@/lib/colours";
 import Reveal from "@/components/Reveal";
 import YouTubeLite from "@/components/YouTubeLite";
 import { liveVideos, videoSchema } from "@/lib/social";
-import { getVideoById } from "@/lib/videos";
+import { liveProductReels } from "@/lib/productReels";
+import ReelRow from "@/components/heili/ReelRow";
 
 // Re-render every 15 minutes so a video appears on the site once it goes public on YouTube.
 export const revalidate = 900;
@@ -192,7 +193,7 @@ const STAGES = [
 
 export default function ProductsPage() {
   const videos = liveVideos();
-  const toolsShort = getVideoById("2Jdxao-PJuE");
+  const reels = liveProductReels();
 
   const schema = {
     "@context": "https://schema.org",
@@ -323,24 +324,17 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* ── FEATURED SHORT ── */}
-      {toolsShort && (
-        <section className="bg-white py-s6">
-          <div className="container-tbc max-w-3xl">
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-8 items-center">
-              <div>
-                                <h3 className="font-display font-semibold text-[22px] text-ink mb-2">A one-minute tour of seven of them</h3>
-                <p className="text-[14px] text-mid-grey leading-relaxed mb-4">
-                  The short film covers seven of the {PRODUCTS.length} applications, each built to remove one operational bottleneck.
-                </p>
-                <Link href="/book-consultation" className="btn-primary inline-flex text-[14px] py-2 px-4">
-                  Request a live walkthrough
-                </Link>
-              </div>
-              <div className="w-[180px] mx-auto">
-                <YouTubeLite id={toolsShort.id} title={toolsShort.title} isShort />
-              </div>
+      {/* ── PRODUCT REELS ── */}
+      {reels.length > 0 && (
+        <section className="bg-white py-s6 md:py-s7" aria-labelledby="reels-heading">
+          <div className="container-tbc">
+            <div className="max-w-2xl mb-10">
+              <h2 id="reels-heading" className="font-display font-semibold text-[clamp(28px,3vw,42px)] text-ink leading-[1.06] tracking-[-0.035em] mb-4 text-balance">
+                See them work, <span className="headline-muted">in short films</span>
+              </h2>
+              <p className="text-body text-mid-grey text-pretty">Each one shows what a team gets on the first day.</p>
             </div>
+            <ReelRow reels={reels} />
           </div>
         </section>
       )}

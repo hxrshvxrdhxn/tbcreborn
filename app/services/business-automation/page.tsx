@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CallProcess from "@/components/CallProcess";
 import YouTubeLite from "@/components/YouTubeLite";
-import { getVideoById } from "@/lib/videos";
+import { getShortForProduct } from "@/lib/videos";
 import { Breadcrumb, Hero, Block, Items, Steps, BeforeAfter, Faqs, CtaBand, jsonLd } from "@/components/page/Sections";
 
 export const metadata: Metadata = {
@@ -115,7 +115,7 @@ const beforeAfter = [
 ];
 
 export default function BusinessAutomationPage() {
-  const shortVid = getVideoById("caeVTTvIeBA");
+  const shortVid = getShortForProduct("cadence");
 
   return (
     <>
@@ -148,7 +148,7 @@ export default function BusinessAutomationPage() {
         <Steps steps={steps} />
         {shortVid && (
           <figure className="mt-12 max-w-[200px]">
-            <YouTubeLite id={shortVid.id} title={shortVid.title} isShort />
+            <YouTubeLite id={shortVid.id} title={shortVid.title} poster={shortVid.poster} isShort showTitle={false} />
             <figcaption className="mt-3 text-[13px] text-mid-grey">{shortVid.title}</figcaption>
           </figure>
         )}
