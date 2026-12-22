@@ -1,0 +1,95 @@
+---
+title: "Lane Rates, PODs and Payments: AI for Transport Companies"
+date: "22 December 2026"
+category: "AI"
+readTime: "6 min read"
+excerpt: "A private AI model trained on your freight bills, lorry receipts, PODs, trip sheets and payment records can tell your team what you charged on a lane, which PODs are still missing and which customers owe you, with the source document attached. Here is how it works for Indian transport and logistics companies."
+status: "published"
+publishedAt: "22 December 2026"
+---
+
+A private AI model trained on your own lorry receipts, freight bills, PODs, trip sheets and payment records can answer questions like "what did we charge this customer for Pune to Chennai last quarter?" or "which delivered trips still have no POD?" in plain language. Every answer links to the documents it came from, so your staff can check it. It runs on a server you control, so your rates and customer list stay inside the company.
+
+## Why do simple questions take so long in a transport office?
+
+Most transport companies already hold the answers. The trouble is where they sit. Bookings arrive on WhatsApp and phone calls. Lorry receipts are printed from one system, or written by hand at the branch. Freight bills go out from Tally. PODs come back as photos, scans or paper, sometimes weeks later. Payment follow-ups live in someone's notebook or a shared Excel sheet.
+
+So when a customer calls to negotiate a rate, or the accounts team asks why a bill is unpaid, someone has to search three or four places by hand. If the branch manager who handled that customer has left, the search can take a day. The work goes into finding and joining records that already exist.
+
+## What is a company brain for a transport business?
+
+It is an AI model trained on your own documents and data, running on your own server or a private cloud account that belongs to you. Your booking, operations and accounts staff ask it questions the way they would ask an experienced colleague, and it answers with the trips, amounts and dates it found, each linked to its source.
+
+It works only on your records. Nothing is sent to a public AI service, and it does not learn from other companies' data. If you want to understand the hardware side, we have written about [running your own model on your own server](/blog/on-premise-ai-running-your-own-model-on-your-own-server).
+
+## What questions can it answer?
+
+The most useful questions are the ones your team already asks every day. For example:
+
+- What rate did we give this customer on this lane in the last six months, and for which vehicle type?
+- Which trips were delivered more than 15 days ago and still have no POD on file?
+- Which freight bills are unpaid because the customer is waiting for a POD?
+- How many trips did we run for this customer last month compared with the month before?
+- Which vehicles had the most detention charges this quarter, and at which consignee?
+- What did we agree with this customer about loading and unloading charges, and where is it written?
+- Which market vehicles did we hire on this route, and what did we pay them?
+
+Each answer comes with the LR numbers, bills and messages it was drawn from. When the records do not hold the answer, it should say so plainly and leave the guessing out.
+
+## Where does it save the most time?
+
+**Quoting a lane.** When a customer asks for a rate, your team usually checks what was charged before, what the market vehicle cost, and whether the last trip made money. A company brain can pull those past trips together in one answer. The rate itself is still decided by a person, who now has the history in front of them.
+
+**Chasing PODs.** A missing POD often holds up a payment. Listing every delivered trip without a POD, grouped by branch or customer, turns a weekly manual exercise into one question. Your team still makes the calls; they simply know who to call first.
+
+**Payment follow-up.** Accounts teams spend a lot of time working out why a bill is outstanding. The answer is often in the records: a missing POD, a disputed shortage, a rate the customer never agreed in writing. The AI can show those details next to the bill so the follow-up starts with facts.
+
+**Customer reviews.** Before a meeting with a large customer, owners want to know volumes, lanes, delays, claims and payment behaviour. Pulling that from Tally, trip sheets and emails takes hours. Asking for it takes seconds, with the documents attached for checking.
+
+**Handover between staff.** Transport offices see a lot of staff movement. When a booking clerk or branch manager leaves, the customer history they carried in their head is usually lost. If the brain has read the bookings, bills and messages, a new person can ask what was agreed and see where it was agreed.
+
+## What should it never do?
+
+Freight rates, claims and payments carry money and relationships, so the rules need to be clear from the start.
+
+| The AI can | The AI must not |
+|---|---|
+| Show past rates on a lane, with the bills they came from | Set or approve a rate for a customer |
+| List trips with missing PODs or late deliveries | Mark a trip delivered or a POD received |
+| Show why a bill may be unpaid | Write off, adjust or settle a payment |
+| Summarise claims, shortages and damages on record | Decide who is liable for a claim |
+| Draft a reminder or reply for a person to check | Send anything to a customer, driver or vendor |
+| Say "I could not find this" | Guess when the records are silent |
+
+The simplest way to enforce most of this is read-only access. The AI reads copies or exports of your records and has no write access to Tally, your transport software or your bank. A person checks every answer before acting on it.
+
+## What do you need to prepare?
+
+You do not need perfect data, but you do need to know where your records live. Work through this checklist before a project:
+
+- **Bookings:** do they come in through software, email, WhatsApp or phone? Is there any written record of each one?
+- **Lorry receipts:** are LRs generated in software, or written by hand at branches?
+- **PODs:** are they scanned, photographed on phones, or kept on paper? Can a POD be matched to an LR number?
+- **Freight bills and payments:** are they in Tally or another accounting system, and can you export them?
+- **Rates:** are customer rate agreements in contracts, emails, WhatsApp messages or only in memory?
+- **Vehicles and vendors:** do you keep a record of own and market vehicles, and what you paid for each hire?
+- **Naming:** is the same customer, consignee or city spelt several ways across branches?
+- **Access:** who should see rates and margins, and who should see only trip status?
+
+If several answers are "it varies by branch", that is normal and useful to know. It shows where the first weeks of work will go. Our [AI readiness score](/ai-readiness-score) asks similar questions and gives you a short report on where to begin.
+
+## Can it read WhatsApp messages and phone photos of PODs?
+
+Often, yes, with care. Exported WhatsApp chats can be read and linked to customers and dates. Clear photos of printed PODs can usually be read reliably. Blurred photos and handwritten notes are harder, and those answers should show the image so a person can confirm it.
+
+The sensible approach is to start with the records you trust most, such as a recent year of bills and LRs, and add PODs and messages once the basics work.
+
+## Does this replace our transport software or Tally?
+
+Your transport management software, GPS system and Tally stay where they are, and records keep being created there. A company brain sits alongside them and reads across all of them at once. Its value is the question that no existing report answers, especially when the answer needs a bill from Tally, an LR from the branch and a POD photo from a driver's phone.
+
+To see how this fits the wider work of a transport company, including fleet, vendor and branch records, visit our [logistics industry page](/industries/logistics).
+
+## How can you try it without risk?
+
+We build a working demo on sample LRs, bills, PODs and payment records shaped like your lanes and customers, so you and your accounts head can ask the questions you ask every week and see the source behind every answer. No real records leave your office for the demo. [Request a free company brain demo](/free-ai-brain-demo).
