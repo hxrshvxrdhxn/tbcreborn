@@ -11,6 +11,7 @@ import {
 import HeiliFlow from "@/components/heili/HeiliFlow";
 import CompanyMap from "@/components/heili/CompanyMap";
 import AskDemo from "@/components/heili/AskDemo";
+import WorkingExamples from "@/components/heili/WorkingExamples";
 import { IconGrid, StepRail, IndustryRow } from "@/components/heili/IconGrid";
 import { BrainRoadmap, RetainerPricing } from "@/components/page/BrainSections";
 import { BRAIN_NAME, BRAIN_TAGLINE, LAUNCH_MODEL } from "@/lib/brainPlan";
@@ -234,6 +235,8 @@ export default function CustomLLMPage() {
           />
         </div>
       </section>
+
+      <WorkingExamples />
 
       <BrainRoadmap tone="white" />
 
