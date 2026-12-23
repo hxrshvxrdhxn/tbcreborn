@@ -40,7 +40,7 @@ export function refHost(ref: string | undefined): string | null {
   if (!ref) return null;
   try {
     const h = new URL(ref).hostname.replace(/^www\./, "");
-    return /turbobytesconsulting\.(com|in)$|localhost|vercel\.app$/.test(h) ? null : h;
+    return /turbobytesconsulting\.(com|in)$|localhost/.test(h) ? null : h;
   } catch {
     return null;
   }

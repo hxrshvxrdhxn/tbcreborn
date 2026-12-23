@@ -7,8 +7,7 @@ export function allowedOrigin(value: string): boolean {
     return (
       host === "turbobytesconsulting.com" ||
       host === "www.turbobytesconsulting.com" ||
-      host === "localhost" ||
-      (host.startsWith("tbcreborn") && host.endsWith("-hxrshvxrdhxns-projects.vercel.app"))
+      host === "localhost"
     );
   } catch {
     return false;
