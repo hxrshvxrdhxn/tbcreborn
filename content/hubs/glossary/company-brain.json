@@ -2,7 +2,7 @@
   "slug": "company-brain",
   "title": "Company brain",
   "seoTitle": "What Is a Company Brain? Private AI Trained on Your Data",
-  "seoDescription": "A company brain is a private AI model trained on one company's own data and run on its own servers, used for decisions, forecasts, reports and automated work. How it works and what it is not.",
+  "seoDescription": "A company brain is a private AI model trained on one company's own data and run on its own servers. What it does, how it works and what it is not.",
   "summary": "A company brain is a private AI model trained on one company's own data (documents, records, past decisions and processes) and run on infrastructure the company controls. Teams ask it questions, get forecasts and reports from it, and use it to automate routine work. Every answer traces back to the company's own sources, and the company owns the model, the code and the data.",
   "dataPoints": [
     {

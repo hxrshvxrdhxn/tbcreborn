@@ -48,7 +48,10 @@ This contains!`);
   });
 
   it('validates and dry-run writes nothing', () => {
-    const output = execSync('npx ts-node scripts/import-handoff-posts.ts --dir __tests__/fixtures', { encoding: 'utf-8' });
+    // Never let the test reach a real database: drop DATABASE_URL from the child env.
+    const env = { ...process.env };
+    delete env.DATABASE_URL;
+    const output = execSync('npx ts-node scripts/import-handoff-posts.ts --dir __tests__/fixtures', { encoding: 'utf-8', env });
     
     expect(output).toContain('Mode: DRY-RUN');
     expect(output).toContain("Skipped invalid-mectech.md: Contains 'Mectech'");

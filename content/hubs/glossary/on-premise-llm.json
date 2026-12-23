@@ -2,7 +2,7 @@
   "slug": "on-premise-llm",
   "title": "On-premise LLM",
   "seoTitle": "What Is an On-Premise LLM? Private AI on Your Own Servers",
-  "seoDescription": "An on-premise LLM is a large language model that runs on servers a company controls instead of a public AI service. Why companies choose it, what it needs, and the trade-offs.",
+  "seoDescription": "An on-premise LLM is a language model that runs on servers a company controls, not a public AI service. Why companies choose it and the trade-offs.",
   "summary": "An on-premise LLM is a large language model that runs on servers the company controls, in its own office, data centre or private cloud account, instead of being called over the internet from a public AI provider. Prompts, documents and answers stay inside the company's network.",
   "dataPoints": [
     {

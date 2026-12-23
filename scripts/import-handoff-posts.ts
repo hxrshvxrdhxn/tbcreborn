@@ -3,13 +3,22 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
-const prisma = new PrismaClient();
 const args = process.argv.slice(2);
 const isApply = args.includes('--apply');
 const dirIndex = args.indexOf('--dir');
 const customDir = dirIndex > -1 ? args[dirIndex + 1] : null;
 
+// Only open a database connection when one is configured. A dry run without
+// DATABASE_URL still validates every file and reports each post as CREATED.
+const prisma: PrismaClient | null = process.env.DATABASE_URL ? new PrismaClient() : null;
+
 async function run() {
+  if (isApply && !prisma) {
+    console.log('DATABASE_URL is not set; --apply needs a database.');
+    process.exitCode = 1;
+    return;
+  }
+
   const postsDir = customDir 
     ? path.resolve(process.cwd(), customDir) 
     : path.resolve(process.cwd(), '..', 'tbc-handoff', 'posts');
@@ -76,7 +85,7 @@ async function run() {
       date: dateStr,
     };
 
-    if (isApply) {
+    if (isApply && prisma) {
       const existing = await prisma.post.findUnique({ where: { slug: postData.slug } });
       if (existing) {
         await prisma.post.update({
@@ -91,7 +100,9 @@ async function run() {
         created++;
       }
     } else {
-      const existing = await prisma.post.findUnique({ where: { slug: postData.slug } });
+      const existing = prisma
+        ? await prisma.post.findUnique({ where: { slug: postData.slug } })
+        : null;
       console.log(`- Slug: ${postData.slug} | date: ${postData.date} | publishedAt: ${postData.publishedAt} | status: ${postData.status} | Will be: ${existing ? 'UPDATED' : 'CREATED'}`);
       if (existing) updated++;
       else created++;
@@ -101,4 +112,4 @@ async function run() {
   console.log(`\nSummary:\nCreated: ${created}\nUpdated: ${updated}\nSkipped: ${skipped}`);
 }
 
-run().catch(console.error).finally(() => prisma.$disconnect());
+run().catch(console.error).finally(() => prisma?.$disconnect());
