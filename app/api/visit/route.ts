@@ -47,8 +47,7 @@ export async function POST(req: NextRequest) {
     }
 
     const visitor = visitorKey(ip, ua, day);
-    const country: string | null = null; // no country header on the own server
-    const ref = typeof rawBody.ref === "string" ? refHost(rawBody.ref.slice(0, 500)) : null;
+        const ref = typeof rawBody.ref === "string" ? refHost(rawBody.ref.slice(0, 500)) : null;
 
     await Promise.all([
       analyticsDb.siteVisitor.upsert({
@@ -59,7 +58,7 @@ export async function POST(req: NextRequest) {
           isNew: rawBody.isNew === true,
           landing: path,
           referrer: ref,
-          country: country ? country.slice(0, 50) : null,
+          country: null, // the own server sends no country header
           device: device ? device.slice(0, 50) : null,
         },
         update: { views: { increment: 1 } },
