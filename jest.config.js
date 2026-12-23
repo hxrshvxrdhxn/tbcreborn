@@ -19,4 +19,20 @@ const customJestConfig = {
 }
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
-module.exports = createJestConfig(customJestConfig)
+// These packages ship as ES modules only (htmlparser2 12 and its DOM helpers,
+// pulled in by sanitize-html 2.19), so Jest must compile them to CommonJS.
+// next/jest puts its own '/node_modules/' ignore pattern first, which would
+// skip them, so the list is replaced after next/jest has built the config.
+const esmOnly = [
+  '@exodus', 'htmlparser2', 'domhandler', 'domutils', 'dom-serializer',
+  'domelementtype', 'entities', 'css-select', 'css-what', 'nth-check', 'boolbase',
+]
+
+module.exports = async () => {
+  const config = await createJestConfig(customJestConfig)()
+  config.transformIgnorePatterns = [
+    `/node_modules/(?!(${esmOnly.join('|')})/)`,
+    '^.+\\.module\\.(css|sass|scss)$',
+  ]
+  return config
+}
