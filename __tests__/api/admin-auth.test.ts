@@ -11,7 +11,7 @@ describe("Admin Auth API", () => {
     const req = new NextRequest("http://localhost", {
       method: "POST",
       body: JSON.stringify({ password: "wrong_password" }),
-      headers: { "x-forwarded-for": "127.0.0.1" }
+      headers: { "x-forwarded-for": "127.0.0.1", origin: "http://localhost" }
     });
     const res = await POST(req);
     expect(res.status).toBe(401);
@@ -21,7 +21,7 @@ describe("Admin Auth API", () => {
     const req = new NextRequest("http://localhost", {
       method: "POST",
       body: JSON.stringify({ password: "correct_password" }),
-      headers: { "x-forwarded-for": "127.0.0.2" }
+      headers: { "x-forwarded-for": "127.0.0.2", origin: "http://localhost" }
     });
     const res = await POST(req);
     expect(res.status).toBe(200);
@@ -34,7 +34,7 @@ describe("Admin Auth API", () => {
       const req = new NextRequest("http://localhost", {
         method: "POST",
         body: JSON.stringify({ password: "wrong_password" }),
-        headers: { "x-forwarded-for": "10.0.0.1" }
+        headers: { "x-forwarded-for": "10.0.0.1", origin: "http://localhost" }
       });
       const res = await POST(req);
       expect(res.status).toBe(401);
@@ -44,7 +44,7 @@ describe("Admin Auth API", () => {
     const reqBlocked = new NextRequest("http://localhost", {
       method: "POST",
       body: JSON.stringify({ password: "correct_password" }),
-      headers: { "x-forwarded-for": "10.0.0.1" }
+      headers: { "x-forwarded-for": "10.0.0.1", origin: "http://localhost" }
     });
     const resBlocked = await POST(reqBlocked);
     expect(resBlocked.status).toBe(429);

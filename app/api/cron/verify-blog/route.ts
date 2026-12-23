@@ -64,7 +64,7 @@ export async function GET(req: NextRequest) {
   } catch (error) {
     console.error("Cron Error:", error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Failed to verify blog" },
+      { error: "Failed to verify blog" },
       { status: 500 }
     );
   }

@@ -3,12 +3,20 @@ import { addSession, removeSession } from "@/lib/session";
 import { authRateLimiter, globalAuthLimiter, GLOBAL_KEY } from "@/lib/rate-limit";
 import { timingSafeStringEqual, getClientIp } from "@/lib/security";
 import { z } from "zod";
+import { allowedAdminOrigin, requestOrigin } from "@/lib/formGuard";
+
+function forbidden() {
+  return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+}
 
 const loginSchema = z.object({
   password: z.string().min(1).max(256),
 });
 
 export async function POST(req: NextRequest) {
+  // CSRF: the login form must come from one of our own pages.
+  if (!allowedAdminOrigin(requestOrigin(req))) return forbidden();
+
   const ip = getClientIp(req);
 
   if (authRateLimiter.isRateLimited(`auth_${ip}`) || globalAuthLimiter.isRateLimited(GLOBAL_KEY)) {
@@ -50,6 +58,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  if (!allowedAdminOrigin(requestOrigin(req))) return forbidden();
+
   const token = req.cookies.get("admin_session")?.value;
   if (token) {
     await removeSession(token);
