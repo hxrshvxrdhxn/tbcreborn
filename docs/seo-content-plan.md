@@ -29,7 +29,7 @@ Rules for every post:
 | 12 | AI for pharma batch records | Finding Any Batch in Seconds: AI for Chemical and Pharma Records | /industries/chemicals-pharma | done 2026-12-21 finding-any-batch-in-seconds-ai-for-chemical-and-pharma-records |
 | 13 | AI for logistics companies India | Lane Rates, PODs and Payments: AI for Transport Companies | /industries/logistics | done 2026-12-22 lane-rates-pods-and-payments-ai-for-transport-companies |
 | 14 | AI for construction companies | BOQs, Site Reports and Buyer Dues: AI for Builders | /industries/construction-real-estate | done 2026-12-23 boqs-site-reports-and-buyer-dues-ai-for-builders |
-| 15 | cost of AI implementation small business | What Decides the Cost of an AI Project (and What Does Not) | /industries | todo |
+| 15 | cost of AI implementation small business | What Decides the Cost of an AI Project (and What Does Not) | /industries | done 2026-12-24 what-decides-the-cost-of-an-ai-project-and-what-does-not |
 | 16 | AI readiness assessment | Is Your Company Ready for AI? An Eight-Question Check | /industries | todo |
 | 17 | MSME digital transformation AI | AI for MSMEs: Where to Start When You Have No IT Team | /industries/manufacturing | done 2026-12-11 five-places-ai-saves-time-in-an-indian-factory-office |
 | 18 | WhatsApp orders automation | From WhatsApp Orders to Dispatch Without Retyping | /industries/distribution | todo |
