@@ -1,0 +1,99 @@
+---
+title: "From WhatsApp Orders to Dispatch Without Retyping"
+date: "26 December 2026"
+category: "Operations"
+readTime: "6 min read"
+excerpt: "Dealer orders arrive on WhatsApp as short messages, photos of handwritten lists and \"same as last time\". A private AI model that knows your item master and each dealer's order history can turn them into draft sales orders for your team to check, so nobody types the same order twice."
+status: "published"
+publishedAt: "26 December 2026"
+---
+
+A private AI model trained on your item master, price lists and each dealer's past orders can read a WhatsApp order, work out which items and quantities the dealer means, and prepare a draft sales order with the matching past orders shown alongside. A person in your office checks the draft and approves it, and it moves to billing and dispatch without being typed again. The model runs on your own server, so dealer names, rates and order history stay inside the company.
+
+Most order desks in Indian distribution and manufacturing businesses already work this way by hand. Messages come in through the day, someone reads them, decodes them, keys them into Tally or the ERP and calls the dealer back to confirm. The typing is the slow part, and it is also where most of the mistakes come from.
+
+## Why are WhatsApp orders so hard to process?
+
+WhatsApp suits dealers because it is quick and they already use it all day. The trouble is that a WhatsApp order is written for a person who knows the dealer, not for a system.
+
+A typical morning brings messages like these:
+
+- "Same as last week, but double the 4 inch elbows"
+- a photo of a handwritten list on a shop pad, with local names for products
+- "Send 10 of the blue one, urgent"
+- a forwarded message from the dealer's own customer, with sizes but no brand
+- a voice note recorded on the way to the shop
+
+Your order desk staff decode these from memory. They know that one dealer's "blue one" is a particular grade, and that another dealer always means cartons when he writes boxes. That knowledge lives in two or three heads. When one of those people is on leave, orders slow down and errors go up.
+
+We have written before about [why dealer portals often fail and what dealers will actually use](/blog/dealer-orders-on-whatsapp-how-distributors-stop-retyping). This post looks at the other end of the chat: what happens inside your office once the message arrives.
+
+## How does an AI turn a WhatsApp message into a sales order?
+
+A company brain does what your best order desk person does, using the same records they rely on. In practice the steps look like this.
+
+1. **Read the message.** Text is read directly. Photos of handwritten lists are read with handwriting recognition, and anything it cannot read clearly is marked for a person to check. Voice notes can be transcribed first.
+2. **Match each line to an item code.** The model compares the words the dealer used with your item master and with that dealer's own past orders. If a dealer has written "blue one" on twenty previous orders that were billed as the same item, that history is the strongest clue.
+3. **Resolve "same as last time".** It finds the dealer's previous order, copies the lines, and applies any change the message asks for.
+4. **Apply your rules.** Price comes from your current price list and the dealer's agreed rates. Scheme slabs, minimum order quantities and credit limits are checked by fixed rules that you set and can change.
+5. **Prepare a draft.** The draft sales order shows each line, the item code chosen, the reason it was chosen and how confident the match is.
+6. **A person approves it.** Your staff check the draft, correct anything that is wrong, and release it. Corrections are kept, so the next order from that dealer is matched better.
+
+The AI never sets a price or approves credit on its own. It prepares the work, and your team makes the decision.
+
+## What should still go to a person?
+
+Most orders from regular dealers are routine, and those are where the time saving comes from. Some orders need a closer look every time. A sensible setup sends them to a person with a clear reason.
+
+| Situation | What the draft shows | Who decides |
+|---|---|---|
+| Every line matches past orders and the price list | Ready for a quick check | Order desk |
+| A product name the model has not seen from this dealer | The closest items, with the reason for each | Order desk |
+| Handwriting it could not read with confidence | The unclear part of the photo, highlighted | Order desk |
+| Dealer over credit limit or with overdue bills | The outstanding amount and oldest open invoice | Accounts or sales head |
+| Quantity far above the dealer's usual order | The dealer's usual range for that item | Sales manager |
+| Item out of stock or on a long lead time | Current stock and expected date | Order desk, before confirming to the dealer |
+
+This keeps the speed on easy orders without hiding the risky ones.
+
+## What happens after the order is approved?
+
+The approved order goes into your existing system. If you run Tally or an ERP, the order is created there, so billing, stock and accounts carry on as before. Your team does not learn a new system to raise invoices.
+
+The company brain then helps with the questions that usually follow an order:
+
+- "Has the Nashik dealer's order from Tuesday been dispatched?"
+- "Which orders confirmed this week are still waiting for stock?"
+- "What did this dealer order before the last price revision?"
+- "Is this dealer close to the next scheme slab?"
+
+Each answer comes with the order, invoice or dispatch entry it was taken from, so your staff can open it and check before replying to the dealer. A confirmation message back to the dealer can be drafted for a person to send. Nothing goes out to a dealer automatically.
+
+## What records do you need to get started?
+
+Most businesses already have what is needed. The useful records are:
+
+- the item master, including old codes and the local names dealers use
+- price lists and dealer rate agreements, with their dates
+- past sales orders and invoices, ideally a year or more
+- the dealer master with credit terms and salesperson
+- scheme circulars
+- an export of the order WhatsApp chats, if you choose to include them
+
+The item master matters most. If the same product has three codes, or a dealer's favourite name for it appears nowhere, the model will ask more questions at the start. Cleaning up the worst duplicates first saves time later. Our [quick AI readiness check](/ai-readiness-score) shows where your records stand before you spend anything.
+
+## Is it safe to put dealer orders through AI?
+
+Dealer rates and order volumes are commercially sensitive. Pasting them into a public chatbot sends them to a third party. A private company brain runs on a server you control, inside your office or on a cloud account in your company's name, and it reads only the records you choose to connect.
+
+Access works the way your office already works. The order desk sees orders and stock. Sales managers see their own territory. Rates and margins are shown only to the people who should see them. Every answer points back to its source, so nobody has to take the AI's word for anything.
+
+## Where does this fit for a distribution business?
+
+For distributors and manufacturers selling through dealers, the order desk is often the first place a company brain earns its keep, because the work is frequent, repetitive and already depends on remembering each dealer's habits. It also builds on the same records that help you [see which dealers are ordering less](/blog/which-dealers-ordered-less-this-month-ai-for-distribution-businesses). You can read more about how we approach [AI for distribution businesses](/industries/distribution).
+
+## Where should you start?
+
+Pick one branch or one product range, connect a year of orders and the item master, and run the AI alongside your order desk for a few weeks. Compare its drafts with what your staff actually entered. That tells you how well it matches your dealers' language before anyone relies on it.
+
+If you would like to see this working on records like yours, [book a free company brain demo](/free-ai-brain-demo). We will show how a WhatsApp order becomes a checked draft, with the source of every line.

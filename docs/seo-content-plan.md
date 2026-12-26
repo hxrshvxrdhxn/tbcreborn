@@ -32,7 +32,7 @@ Rules for every post:
 | 15 | cost of AI implementation small business | What Decides the Cost of an AI Project (and What Does Not) | /industries | done 2026-12-24 what-decides-the-cost-of-an-ai-project-and-what-does-not |
 | 16 | AI readiness assessment | Is Your Company Ready for AI? An Eight-Question Check | /industries | done 2026-12-25 is-your-company-ready-for-ai-an-eight-question-check |
 | 17 | MSME digital transformation AI | AI for MSMEs: Where to Start When You Have No IT Team | /industries/manufacturing | done 2026-12-11 five-places-ai-saves-time-in-an-indian-factory-office |
-| 18 | WhatsApp orders automation | From WhatsApp Orders to Dispatch Without Retyping | /industries/distribution | todo |
+| 18 | WhatsApp orders automation | From WhatsApp Orders to Dispatch Without Retyping | /industries/distribution | done 2026-12-26 from-whatsapp-orders-to-dispatch-without-retyping |
 | 19 | AI for law firms India | Precedent in Seconds: Private AI for Indian Law Firms | /industries/professional-services | todo |
 | 20 | AI hallucination business risk | How to Stop AI Making Things Up About Your Business | /industries | todo |
 | 21 | ERP vs AI | Do You Need a New ERP, or an AI That Reads the One You Have? | /industries/manufacturing | done 2026-12-11 five-places-ai-saves-time-in-an-indian-factory-office |
