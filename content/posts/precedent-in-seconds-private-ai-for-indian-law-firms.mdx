@@ -1,0 +1,100 @@
+---
+title: "Precedent in Seconds: Private AI for Indian Law Firms"
+date: "28 December 2026"
+category: "AI"
+readTime: "6 min read"
+excerpt: "A law firm's most useful precedent is often its own: the drafts, opinions and pleadings it has already written. A private AI model running on the firm's own server can find them in seconds, with the source file attached, without client papers ever going to a public AI tool."
+status: "published"
+publishedAt: "28 December 2026"
+---
+
+A law firm can use AI safely by running a private model on a server the firm controls, trained only on the firm's own work: past drafts, opinions, pleadings, agreements and correspondence. A lawyer asks a question in plain language and gets an answer with the source document attached, and no client file is sent to a public AI tool.
+
+That last part matters more for lawyers than for almost anyone else. This post explains where a private model helps a firm, where it does not, and how to start.
+
+## What do lawyers mean by "our own precedent"?
+
+When a partner says "we did something like this before", they rarely mean a reported judgment. They mean the firm's own work product:
+
+- a share purchase agreement drafted for a similar deal three years ago
+- a written opinion on the same stamp duty question for a different client
+- a reply to a legal notice that worked well
+- a set of written submissions in a matter with similar facts
+- the clause a client's counterparty finally agreed to after four rounds of negotiation
+
+This material sits in email threads, shared drives, document folders named by client and year, and the memories of senior associates. Finding it usually means asking around, then opening ten files to find the right one.
+
+## Why not just use ChatGPT?
+
+Public AI tools are useful for general drafting help, but they have two problems for a law firm.
+
+First, they know nothing about your files. They cannot tell you what your firm advised a client in 2023, because they have never seen it.
+
+Second, getting them to know means pasting client material in. That material is confidential, and much of it is privileged. Indian law protects professional communications between an advocate and a client (the privilege now sits in the Bharatiya Sakshya Adhiniyam, 2023), and the Bar Council of India's rules expect advocates not to disclose what a client has entrusted to them. Personal data in those files also falls under the [Digital Personal Data Protection Act, 2023](https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf). Once a junior pastes a draft into a consumer AI tool, the firm no longer controls where that text is stored or how it is used.
+
+We covered the general question in more detail in [whether it is safe to put company data into ChatGPT](/blog/is-it-safe-to-put-company-data-into-chatgpt). For a law firm the short answer is: not client files.
+
+## What does a private AI model do differently?
+
+A private model, which we call a company brain, is trained on the firm's own documents and runs on a server the firm controls, either in the office or in a private cloud account the firm owns. Nothing is shared with other firms or used to train anyone else's model.
+
+Staff ask questions the way they would ask a senior colleague, and every answer comes with the file it came from, so the lawyer can open it and check.
+
+## What questions can it answer for a law firm?
+
+Some examples of the kind of question a firm's own model can handle:
+
+- "Show me the indemnity clauses we have drafted for software licensing deals, latest first."
+- "Have we given an opinion on GST on liquidated damages before? What did we say?"
+- "Which matters have we handled against this counterparty, and who led them?"
+- "Find the reply we sent to a cheque bounce notice where the drawer claimed the cheque was a security cheque."
+- "What did we agree with this client on fees and scope in the last engagement letter?"
+- "Which hearings in our litigation matters are listed for next week, and is the brief ready?"
+
+The last one depends on the firm keeping a matter diary or tracker that the model can read. The model answers from records the firm already has; it does not invent a date that is not written down anywhere.
+
+## Does it replace case-law databases or legal research?
+
+No. Subscription case-law databases are where you go for reported judgments, statutes and commentary, and a private model trained on your own files does not replace them.
+
+What it replaces is the hour spent hunting through your own drives for something the firm already wrote. The two work side by side: the database tells you what the courts have said, the company brain tells you what your firm has already done with it.
+
+It also does not give legal advice. It finds and summarises the firm's own documents, with sources. A qualified lawyer still reads the source, decides whether it applies, and signs off.
+
+## What about wrong answers?
+
+Any AI model can produce a confident answer that is wrong. In legal work that is not acceptable, so the design has to make checking easy:
+
+- every answer shows the source document and the passage it relied on
+- if the model cannot find a source, it should say so rather than guess
+- the model reads only documents the firm has chosen to include
+- access follows the firm's existing permissions, so a matter walled off for a conflict stays walled off
+
+The rule we hold to is simple: if a person cannot click through to the source, the answer should not be trusted.
+
+## A checklist before you start
+
+Before a firm builds a private model, it helps to answer these questions internally:
+
+| Question | Why it matters |
+|---|---|
+| Where do our drafts and opinions actually live? (email, shared drive, document system) | The model can only learn from what it can reach. |
+| Are files named or foldered by client and matter? | Clean structure makes answers easier to trace and permissions easier to apply. |
+| Which matters have ethical walls or conflict restrictions? | These must be excluded or restricted from the start. |
+| Who should see what? (partners, associates, staff) | Access rules should mirror the firm's existing practice. |
+| Where will the server sit, and who looks after it? | The data stays on hardware or a cloud account the firm owns. |
+| Which three questions would save your team the most time? | Starting narrow gives a useful result faster. |
+
+If most of those have clear answers, the firm is in a good position. Our [AI readiness score](/ai-readiness-score) takes a few minutes and gives a fuller picture.
+
+## How should a firm start?
+
+Start small. Pick one practice area, such as corporate drafting or a single litigation team, and one or two years of its documents. Choose the questions that the team asks each other most often. Build the model on that, test it against answers the team already knows, and only then widen it.
+
+A narrow start also makes it easier to check the permissions, the source citations and the server setup before more sensitive matters are added.
+
+More on how this works for [CA, legal and professional services firms](/industries/professional-services) is on our industry page.
+
+## What is the next step?
+
+If you want to see what this looks like on documents similar to yours, [request a free company brain demo](/free-ai-brain-demo). We will show you a working model answering questions with its sources, so you can judge whether it would save your team time before anything is built on your own files.
