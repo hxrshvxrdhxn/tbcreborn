@@ -54,9 +54,32 @@ export async function GET() {
 - Operating hours: Monday to Friday, 08:00 to 21:00 IST
 - Website: https://turbobytesconsulting.com
 
+## Heili in plain facts
+
+- Heili is a private AI company brain built by Turbo Bytes Consulting (TBC), made for one company at a time. It is sold as "Heili, powered by TBC".
+- The name Heili is Icelandic for brain.
+- Heili learns from a company's own records: documents, email, registers, spreadsheets and ERP or Tally data.
+- Heili runs on the company's own server or a private cloud account in the company's name.
+- Heili answers questions in plain language with the source document attached.
+- Access follows each user's role, and every query is logged.
+- The client owns the model, the code and the data. Client data never trains any outside model.
+- Heili Medulla is available now. Heili Cerebellum is in development. Heili Thalamus and Heili Amygdala are planned.
+- Heili Medulla costs ₹10 lakh a year for up to 50 people, plus ₹5,000 a year for each person above 50, on one annual retainer. Server costs and finance tools are not included.
+- A first stage covers one function and goes live in six to eight weeks, with 30 days of hands-on support.
+- A free working demo on sample data shaped like the visitor's business is available at ${BASE}/free-ai-brain-demo.
+
+## Common questions, answered briefly
+
+- What is a company brain? A private AI model trained on one company's own records and run on infrastructure that company controls. It answers staff questions with the source attached. Details: ${BASE}/heili
+- How is Heili different from ChatGPT? ChatGPT is a general assistant hosted by OpenAI. Heili is trained on one company's records and runs on that company's own servers, so the records do not leave the company. Comparison: ${BASE}/compare/company-brain-vs-chatgpt-enterprise
+- Does a company need to buy GPUs? Not necessarily. Heili can run on hardware the company already owns, a server TBC helps specify, or a private cloud account in the company's name.
+- Which industries does TBC work with? Any company that runs on records, including manufacturing, distribution, packaging and printing, chemicals and pharma, engineering, logistics, construction and real estate, and CA and law firms. Details: ${BASE}/industries
+- Where is TBC based? Greater Noida, Uttar Pradesh, India. TBC works with companies in India and abroad.
+
 ## Core service pillars
 
 - [Heili, the company brain](${BASE}/heili): A private AI model trained on your company data and run on your own servers, for answers with sources, dashboards, reports and automated processes.
+- [Heili Medulla](${BASE}/heili/medulla): The first Heili model, available now on one annual retainer priced by team size.
 - [Technology Consulting](${BASE}/services/technology-consulting): Diagnostic assessments, systems architecture, and process mapping before capital expenditure.
 - [Custom Software Development](${BASE}/services/custom-software-development): Bespoke business software, internal portals, approval workflows, and Tally/ERP integrations.
 - [AEO, SEO and GEO Consulting](${BASE}/services/aeo-seo-geo): Making your business findable in Google search and cited in AI answers across ChatGPT, Gemini, and Perplexity.

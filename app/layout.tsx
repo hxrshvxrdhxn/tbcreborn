@@ -179,7 +179,7 @@ export default function RootLayout({
                     "https://www.instagram.com/turbobytesconsulting/",
                     "https://www.youtube.com/channel/UCXQy14KS46mSFyu1VzEUqXw",
                     "https://www.facebook.com/profile.php?id=61587117418569",
-                    "https://www.linkedin.com/in/tbcofficial/",
+                    "https://www.linkedin.com/company/105789055/",
                     "https://share.google/jp3MGXYa4u27I4bcq"
                   ]
                 },

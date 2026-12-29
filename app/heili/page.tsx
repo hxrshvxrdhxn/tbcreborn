@@ -40,14 +40,32 @@ export const metadata: Metadata = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Company brain: private AI model trained on your company data",
+  "@id": "https://turbobytesconsulting.com/heili#service",
+  name: "Heili",
+  alternateName: ["Heili, powered by TBC", "Heili company brain"],
   serviceType:
-    "Private AI model training, on-premise deployment and process automation",
+    "Private AI company brain trained on a company's own records and deployed on its own servers or private cloud",
+  brand: { "@type": "Brand", name: "Heili" },
   provider: { "@id": "https://turbobytesconsulting.com/#organization" },
   url: "https://turbobytesconsulting.com/heili",
   areaServed: "Worldwide",
   description:
-    "A private AI model trained on one company's own data and deployed on its premises or private cloud. It acts as the company brain for decision support, forecasting, dashboards, reporting and automated processes. The company owns the model, the code and the data.",
+    "Heili is a private AI company brain built by Turbo Bytes Consulting for one company at a time. It learns from the company's own records, runs on the company's own servers or a private cloud account in its name, and answers questions with the source document attached. The client owns the model, the code and the data, and client data never trains any outside model.",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Heili models",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: { "@id": "https://turbobytesconsulting.com/heili/medulla#service" },
+        price: "1000000",
+        priceCurrency: "INR",
+        description:
+          "Heili Medulla, available now: one annual retainer of ₹10 lakh a year for up to 50 people, plus ₹5,000 a year for each person above 50.",
+        url: "https://turbobytesconsulting.com/heili/medulla",
+      },
+    ],
+  },
 };
 
 const apps = [
