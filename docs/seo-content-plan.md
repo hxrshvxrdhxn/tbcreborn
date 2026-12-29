@@ -34,7 +34,7 @@ Rules for every post:
 | 17 | MSME digital transformation AI | AI for MSMEs: Where to Start When You Have No IT Team | /industries/manufacturing | done 2026-12-11 five-places-ai-saves-time-in-an-indian-factory-office |
 | 18 | WhatsApp orders automation | From WhatsApp Orders to Dispatch Without Retyping | /industries/distribution | done 2026-12-26 from-whatsapp-orders-to-dispatch-without-retyping |
 | 19 | AI for law firms India | Precedent in Seconds: Private AI for Indian Law Firms | /industries/professional-services | done 2026-12-28 precedent-in-seconds-private-ai-for-indian-law-firms |
-| 20 | AI hallucination business risk | How to Stop AI Making Things Up About Your Business | /industries | todo |
+| 20 | AI hallucination business risk | How to Stop AI Making Things Up About Your Business | /industries | done 2026-12-29 how-to-stop-ai-making-things-up-about-your-business |
 | 21 | ERP vs AI | Do You Need a New ERP, or an AI That Reads the One You Have? | /industries/manufacturing | done 2026-12-11 five-places-ai-saves-time-in-an-indian-factory-office |
 | 22 | AI for service and AMC | Every Machine You Sold, One Question Away: AI for Service Teams | /industries/engineering-fabrication | todo |
 | 23 | data privacy AI DPDP India | The DPDP Act and AI: What Business Owners Need to Know | /industries/professional-services | todo |
