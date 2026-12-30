@@ -1,0 +1,88 @@
+---
+title: "Every Machine You Sold, One Question Away: AI for Service Teams"
+date: "30 December 2026"
+category: "Operations"
+readTime: "6 min read"
+excerpt: "Service engineers lose hours hunting for a machine's drawings, last visit report and spare part numbers. A private AI model trained on your own service records can answer those questions in seconds, with the source document attached."
+status: "published"
+publishedAt: "30 December 2026"
+---
+
+An AI model trained on your own service records lets an engineer or coordinator type a machine's serial number, or a plain question about it, and get back its history, its drawings, its warranty or AMC status and the parts replaced on past visits, each with the source document. It runs on your own server, so customer and machine data stay inside the company. The engineer still decides what to do on site; the AI simply finds what your records already say.
+
+## Why is service knowledge so hard to find?
+
+Most equipment makers and fabricators keep good records. The trouble is that they keep them in many places.
+
+The sales order and invoice sit in Tally or the ERP. The general arrangement drawing and the bill of materials sit on a shared drive, often in a folder named after the customer or the project year. Visit reports arrive as photos on WhatsApp, as scanned job cards, or as an email from the engineer. AMC contracts live with accounts. The knowledge of which part tends to fail on which model lives in the heads of two or three senior engineers.
+
+So when a customer calls with a fault on a machine supplied six years ago, the coordinator starts searching. Someone checks the drawing folder, someone else scrolls through old chats, and the senior engineer gets a call asking whether he remembers that site. The records exist, but they are spread across five or six places.
+
+## What can a service team ask a company brain?
+
+A company brain is a private AI model that has read your own documents. For a service team, that means the questions they already ask each other can go to the system instead. Some typical examples:
+
+- "What did we supply to this customer's Pune plant, and when?"
+- "Show me the drawing and bill of materials for serial number 1047."
+- "When was the last visit on this machine, and what was replaced?"
+- "Is this machine still under warranty or AMC, and until when?"
+- "Which part number is the gearbox on this model, and do we have it in stock?"
+- "Have we seen this vibration complaint on the same model before? What fixed it?"
+- "Which AMCs in the western region end in the next sixty days?"
+
+Every answer comes with links to the documents it was drawn from: the invoice, the drawing, the job card, the contract. If the records do not hold the answer, the system says so instead of guessing. That matters on a service call, where a wrong part number means a wasted trip.
+
+## What records does it need?
+
+You do not need to clean everything up first. Most companies already have enough to start. The table below shows the usual sources and what each one adds.
+
+| Record | Where it usually lives | What it lets the team answer |
+|---|---|---|
+| Sales orders and invoices | Tally, ERP, Excel | What was supplied, to whom, and when |
+| Drawings and bills of materials | Shared drive, CAD folders | Exact configuration and part numbers for each machine |
+| Visit reports and job cards | WhatsApp photos, scans, email | Fault history and what was replaced |
+| Warranty terms and AMC contracts | Accounts, contract files | Whether a visit is chargeable |
+| Manuals and service bulletins | PDFs from you and your vendors | Procedures, settings and known issues |
+| Spares stock and price list | ERP, Excel | Availability of the part the engineer needs |
+
+The serial number or project number is the thread that ties these together. If your documents mention it, even inconsistently, the model can usually link them. Where the link is weak, the setup work fixes it once, and the fix stays.
+
+## How does this change a service call?
+
+Take an ordinary breakdown call. Without the company brain, the coordinator spends the first part of the call collecting basics: which machine, when it was supplied, whether it is under contract. The engineer travels with a best guess at the likely parts and sometimes has to return.
+
+With the company brain, the coordinator types the serial number while the customer is still on the line. The machine's configuration, last three visits and contract status appear with their documents. The engineer sees that the same bearing was replaced on the previous visit and that a service bulletin covers the issue, so he carries the right part and the bulletin on the first trip. Accounts can see straight away whether the visit is covered or chargeable.
+
+None of this requires the engineer to trust a black box. He can open the job card or drawing behind every answer and check it himself.
+
+## What about junior engineers and staff turnover?
+
+This is where many owners see the most value. A new engineer usually spends months learning which customer has which machine and which faults repeat. Much of that learning comes from asking seniors, who are already busy.
+
+A company brain makes the written part of that experience available to everyone from the first week. When a senior engineer writes a clear visit report, that report becomes searchable for the whole team. If a senior engineer leaves, the reports, drawings and fixes he recorded stay with the company. We have written more about this in [When Your Best Employee Leaves, Does Their Knowledge Leave Too?](/blog/when-your-best-employee-leaves-does-their-knowledge-leave-too).
+
+## Is it safe to put customer and machine data into AI?
+
+It depends entirely on where the AI runs. Pasting drawings and customer lists into a public chatbot sends them to someone else's servers, often in another country, under terms you do not control.
+
+A company brain is different in where it runs. The model sits on your own server or a private server you control. Your drawings, prices and customer details are not used to train anyone else's model. Access can follow your existing roles, so a field engineer sees machine history and drawings while pricing and margins stay with sales and accounts. Every question and answer can be logged, so you know who looked up what.
+
+## Where should a service team start?
+
+Start small and with one clear use. A sensible first step looks like this:
+
+1. **Pick one product line** with a reasonable installed base and decent records.
+2. **Gather the core documents** for it: invoices, drawings, the last few years of visit reports and the AMC list.
+3. **Write down twenty real questions** your coordinators and engineers asked last month.
+4. **Test the system against those questions** and check every answer against its source.
+5. **Widen it** to other product lines once the team trusts the answers.
+
+If you are not sure your records are ready, the [AI readiness score](/ai-readiness-score) takes a few minutes and shows where the gaps are. You can also see how this fits fabrication and engineering businesses more broadly on our [engineering and fabrication industry page](/industries/engineering-fabrication).
+
+## What should you expect, and what should you not?
+
+Expect faster answers to questions your records can already answer, fewer calls to senior engineers for basic lookups, and first visits that arrive better prepared. Expect the quality of answers to follow the quality of your records; if visit reports are thin, the history will be thin too, and the system will show you where.
+
+Do not expect it to diagnose a fault it has never seen recorded, set a price on its own, or replace an experienced engineer's judgement on site. It finds and connects what your company already knows, and it shows its sources so a person can decide.
+
+If you would like to see this working on a sample of your own service records, [book a free company brain demo](/free-ai-brain-demo). We will load a small set of your documents onto a private setup and let your team ask their own questions.
