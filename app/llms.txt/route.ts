@@ -73,7 +73,7 @@ export async function GET() {
 - What is a company brain? A private AI model trained on one company's own records and run on infrastructure that company controls. It answers staff questions with the source attached. Details: ${BASE}/heili
 - How is Heili different from ChatGPT? ChatGPT is a general assistant hosted by OpenAI. Heili is trained on one company's records and runs on that company's own servers, so the records do not leave the company. Comparison: ${BASE}/compare/company-brain-vs-chatgpt-enterprise
 - Does a company need to buy GPUs? Not necessarily. Heili can run on hardware the company already owns, a server TBC helps specify, or a private cloud account in the company's name.
-- Which industries does TBC work with? Any company that runs on records, including manufacturing, distribution, packaging and printing, chemicals and pharma, engineering, logistics, construction and real estate, and CA and law firms. Details: ${BASE}/industries
+- Which industries does TBC work with? Any company that runs on records, including manufacturing, distribution, packaging and printing, chemicals and pharma, engineering, logistics, construction and real estate, hospitals and clinics, universities and colleges, and CA and law firms. Details: ${BASE}/industries
 - Where is TBC based? Greater Noida, Uttar Pradesh, India. TBC works with companies in India and abroad.
 
 ## Core service pillars
@@ -89,7 +89,7 @@ export async function GET() {
 - [Free AI Brain Demo](${BASE}/free-ai-brain-demo): A working company-brain demo built on sample data shaped like the visitor's business, shown answering their team's real questions. Free, no obligation.
 - [Questions to ask a company brain](${BASE}/company-brain-questions): Over 75 real questions sales, finance, operations, quality, service, HR and management teams ask a private AI model trained on their own records, sorted by role and industry.
 - [AI Readiness Score](${BASE}/ai-readiness-score): A two-minute, eight-question self-assessment that scores how ready a company is for its own private AI model, with three next steps.
-- [Industries](${BASE}/industries): Manufacturing, packaging and printing, engineering and fabrication, chemicals and pharma, distribution, logistics, construction and real estate, and CA, legal and consulting firms.
+- [Industries](${BASE}/industries): Manufacturing, packaging and printing, engineering and fabrication, chemicals and pharma, distribution, logistics, construction and real estate, hospitals and clinics, universities and colleges, and CA, legal and consulting firms.
 - [Free AI Visibility Check](${BASE}/free-ai-visibility-check): Complimentary diagnostic testing if ChatGPT, Gemini, and Perplexity recommend your business.
 - [Digital Transformation](${BASE}/digital-transformation): End-to-end modernisations across five structured phases: Diagnose, Design, Build, Run, and Hand Over.
 - [Business Process Automation](${BASE}/services/business-automation): Removing repetitive data entry, paper sign-offs, and fragmented cross-department delays.

@@ -262,6 +262,64 @@ export const industries: Industry[] = [
     ],
     scene: "distribution",
   },
+  {
+    slug: "healthcare",
+    name: "Hospitals and clinics",
+    title: "Private AI for Hospitals and Clinics in India | TBC",
+    description:
+      "Heili, a private AI trained on your hospital's own records and run on your own servers, answers staff questions with the source attached. Patient data stays inside.",
+    headline: "Private AI for hospitals and clinics, with patient records that never leave the building.",
+    lead:
+      "Billing queries that wait on one person in accounts. TPA and insurance follow-ups tracked on paper. Policies and SOPs nobody can find on a night shift. We start with the office work around patient care, connect the records you already keep, and run the model on your own servers.",
+    processes: [
+      { name: "Insurance and TPA claims", symptom: "Nobody can say which claims are pending, queried or short-paid without opening each file.", fix: "One list of every claim with its status, last query and amount due, updated from the records you already keep." },
+      { name: "Billing questions", symptom: "Patients and staff wait while accounts looks up what a package included.", fix: "Answers on packages, rates and past bills in plain language, with the bill or rate card attached." },
+      { name: "SOPs and policies", symptom: "Staff on a night shift can't find the current version of a procedure or policy.", fix: "Ask in plain words and get the current document, with the section that answers the question." },
+      { name: "Stores and pharmacy stock", symptom: "Items run short while others expire on the shelf.", fix: "Reorder and expiry alerts from actual usage, watched every day." },
+      { name: "Reports for management", symptom: "Occupancy, collections and pending claims are typed up by hand every morning.", fix: "Those figures sent to management's phones automatically." },
+    ],
+    faqs: [
+      { q: "Does the AI give medical advice?", a: "No. It answers from your hospital's own records and documents, with the source attached, for office, billing, claims and policy questions. Clinical decisions stay with your doctors." },
+      { q: "Where does patient data go?", a: "Nowhere outside. The model runs on your own server or a private cloud account in your hospital's name, and patient data never trains any outside model. Personal data is handled under the Digital Personal Data Protection Act, 2023." },
+      { q: "Do we have to replace our HIS or billing software?", a: "No. We connect to what you already use and read from it." },
+      { q: "Who can see what?", a: "Access follows each person's role, so billing sees billing and a ward sees its own SOPs. Every query is logged." },
+    ],
+    questions: [
+      "Which insurance claims are still pending for more than 30 days, and why?",
+      "What did the knee replacement package include for this patient's bill?",
+      "Where is the current SOP for blood transfusion, and what does it say about consent?",
+      "Which medicines expire in the next 60 days?",
+    ],
+  },
+  {
+    slug: "education",
+    name: "Universities and colleges",
+    title: "Private AI for Universities and Colleges | TBC",
+    description:
+      "Heili, a private AI trained on your institution's own records, answers admissions, fees and policy questions with the source attached, on your own servers.",
+    headline: "Private AI for universities and colleges, trained on your own records.",
+    lead:
+      "The same admissions questions answered by hand every day. Fee dues tracked across sheets. Accreditation documents gathered from ten offices at the last minute. We start with the office that takes the most questions, connect the records you already keep, and run the model on your own servers.",
+    processes: [
+      { name: "Admissions enquiries", symptom: "The admissions team answers the same questions on eligibility, fees and dates all day.", fix: "Answers from your own prospectus, fee structure and notices, with the source attached, and new enquiries logged for follow-up." },
+      { name: "Fee dues", symptom: "Nobody can see who owes what without exporting from the fee system.", fix: "One view of dues by programme and batch, with reminders drafted for a person to send." },
+      { name: "Accreditation and audits", symptom: "Documents for NAAC, NIRF or audits are collected from every department at the last minute.", fix: "Every document indexed by criterion and year, so the file is found in seconds." },
+      { name: "Policies and circulars", symptom: "Staff and students can't find the latest circular or rule.", fix: "Ask in plain words and get the current circular, with the paragraph that answers it." },
+      { name: "Reports for the management", symptom: "Admissions, collections and attendance figures are compiled by hand.", fix: "Those figures sent to the management's phones automatically." },
+    ],
+    faqs: [
+      { q: "Is this a chatbot for our website?", a: "It can power one, but the main use is inside: answering staff questions from your own records. Public answers come only from documents you choose to make public." },
+      { q: "Where does student data go?", a: "Nowhere outside. The model runs on your own server or a private cloud account in your institution's name, and student data never trains any outside model." },
+      { q: "Do we have to replace our ERP or fee software?", a: "No. We connect to what you already use and read from it." },
+      { q: "Who can see what?", a: "Access follows each person's role, so the admissions office, accounts and departments each see their own records. Every query is logged." },
+    ],
+    questions: [
+      "How many applications came in for the MBA programme this week compared with last year?",
+      "Which students in the 2025 batch have fees due above ₹50,000?",
+      "Where are the documents for NAAC criterion 3 for the last three years?",
+      "What does the latest circular say about re-examination fees?",
+    ],
+  },
 ];
 
 export const industryBySlug = (slug: string) => industries.find((i) => i.slug === slug);
