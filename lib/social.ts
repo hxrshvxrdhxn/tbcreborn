@@ -4,7 +4,7 @@
 export type SocialProfile = { name: string; href: string; handle: string };
 
 export const socialProfiles: SocialProfile[] = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/tbcofficial/", handle: "in/tbcofficial" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/105789055/", handle: "Turbo Bytes Consulting" },
   { name: "YouTube", href: "https://www.youtube.com/channel/UCXQy14KS46mSFyu1VzEUqXw", handle: "TBC" },
   { name: "Instagram", href: "https://www.instagram.com/turbobytesconsulting/", handle: "@turbobytesconsulting" },
   { name: "X", href: "https://x.com/social_TBC", handle: "@social_TBC" },
