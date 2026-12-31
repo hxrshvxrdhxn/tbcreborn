@@ -5,7 +5,7 @@ export const NOTIFICATION_RECIPIENT = "harshvardhan@turbobytesconsulting.com";
 export const DAILY_EMAIL_CAP = 100;
 
 export interface NotificationEmailPayload {
-  type: "contact" | "analysis" | "visibility_check" | "cron";
+  type: "contact" | "analysis" | "visibility_check" | "cron" | "interest";
   subject: string;
   html: string;
   text?: string;
@@ -16,6 +16,11 @@ export interface MailerResult {
   skipped?: boolean;
   reason?: string;
   error?: string;
+}
+
+/** Names (never values) of the SMTP settings that are not set. */
+export function missingSmtpSettings(): string[] {
+  return (["SMTP_HOST", "SMTP_USER", "SMTP_PASS"] as const).filter((k) => !process.env[k]);
 }
 
 /**
@@ -95,8 +100,12 @@ export async function sendNotificationEmail(payload: NotificationEmailPayload): 
   }
 
   // Check SMTP configuration
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS || !process.env.SMTP_HOST) {
-    console.warn("[mailer] SMTP credentials not fully configured. Email notification skipped (lead safely saved).");
+  const missing = missingSmtpSettings();
+  if (missing.length > 0) {
+    // Loud on purpose: a quiet warning here is how alerts stopped reaching the inbox unnoticed.
+    console.error(
+      `[mailer] ALERT email not sent: ${missing.join(", ")} missing in site.env (type=${payload.type}).`
+    );
     return {
       sent: false,
       skipped: true,
@@ -145,7 +154,7 @@ export async function sendNotificationEmail(payload: NotificationEmailPayload): 
     return { sent: true };
   } catch (mailErr) {
     const message = mailErr instanceof Error ? mailErr.message : String(mailErr);
-    console.error("[mailer] Outbound email failed (lead safely retained):", message);
+    console.error(`[mailer] ALERT email not sent: Gmail SMTP refused or failed (type=${payload.type}):`, message);
     return { sent: false, error: message };
   }
 }

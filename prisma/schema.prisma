@@ -112,3 +112,21 @@ model SentEmailLog {
 
   @@index([day])
 }
+
+// "I'm interested" form (/interested), the click target of email campaigns.
+// Every submission is saved here first; mailStatus says whether the alert email went out,
+// so a lead is never lost when the mail settings are missing or Gmail refuses the login.
+model InterestLead {
+  id          String   @id @default(cuid())
+  name        String
+  company     String
+  email       String
+  phone       String
+  message     String?
+  source      String?  // campaign tag from the link (?src= or ?utm_campaign=)
+  mailStatus  String   @default("pending") // pending | sent | skipped:<reason> | failed
+  mailError   String?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
