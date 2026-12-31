@@ -5,6 +5,7 @@ import { contactRateLimiter, globalFormLimiter, GLOBAL_KEY } from "@/lib/rate-li
 import { allowedOrigin, cleanStrings } from "@/lib/formGuard";
 import { getClientIp, cleanLine } from "@/lib/security";
 import { sendNotificationEmail, type MailerResult } from "@/lib/mailer";
+import { addLeadToCrm, crmStatusOf, type CrmResult } from "@/lib/notionCrm";
 
 function esc(str: string): string {
   return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[m] as string);
@@ -99,6 +100,17 @@ export async function POST(req: NextRequest) {
     message ?? "(no message)",
   ].filter((l) => l !== null);
 
+  // 2b. In parallel, add the lead to the TBC CRM in Notion, labelled with its source
+  const crmPromise: Promise<CrmResult> = addLeadToCrm({
+    name: data.name,
+    company: data.company,
+    email: data.email,
+    phone: data.phone,
+    message,
+    source,
+    leadId,
+  }).catch((err) => ({ ok: false, error: err instanceof Error ? err.message : String(err) }));
+
   let result: MailerResult;
   try {
     result = await sendNotificationEmail({
@@ -126,21 +138,28 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // 3. Record how the email went, so unsent leads are easy to find later
+  const crm = await crmPromise;
+
+  // 3. Record how the email and the CRM write went, so missed leads are easy to find later
   if (leadId) {
     try {
       await prisma.interestLead.update({
         where: { id: leadId },
-        data: { mailStatus: mailStatusOf(result), mailError: result.error ? result.error.slice(0, 500) : null },
+        data: {
+          mailStatus: mailStatusOf(result),
+          mailError: result.error ? result.error.slice(0, 500) : null,
+          crmStatus: crmStatusOf(crm),
+          crmError: crm.error ? crm.error.slice(0, 500) : null,
+        },
       });
     } catch (dbErr) {
       console.error("[interested] could not record mail status:", dbErr instanceof Error ? dbErr.message : dbErr);
     }
   }
 
-  // Neither saved nor emailed: the lead would be lost, so say so to the visitor
-  if (!leadId && !result.sent) {
-    console.error("[interested] ALERT lead lost: neither saved nor emailed", JSON.stringify(data));
+  // Not saved, emailed or added to the CRM: the lead would be lost, so say so to the visitor
+  if (!leadId && !result.sent && !crm.ok) {
+    console.error("[interested] ALERT lead lost: not saved, emailed or added to the CRM", JSON.stringify(data));
     return NextResponse.json({ error: FALLBACK_ERROR }, { status: 500 });
   }
 

@@ -126,6 +126,8 @@ model InterestLead {
   source      String?  // campaign tag from the link (?src= or ?utm_campaign=)
   mailStatus  String   @default("pending") // pending | sent | skipped:<reason> | failed
   mailError   String?
+  crmStatus   String   @default("pending") // pending | added | skipped:<reason> | failed (Notion TBC CRM)
+  crmError    String?
   createdAt   DateTime @default(now())
 
   @@index([createdAt])
