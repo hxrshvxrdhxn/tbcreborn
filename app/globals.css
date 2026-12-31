@@ -733,3 +733,7 @@ html.motion-ok [data-anim="text"]:not(.is-in) {
   .roll-host:hover .roll-i { transform: none !important; }
   .pen-line path { animation: none !important; stroke-dashoffset: 0 !important; }
 }
+
+/* /interested: the TBC green is used on the submit button only. */
+.btn-interest { background-color: #13563A; color: #FFFFFF; }
+.btn-interest:hover { background-color: #0E4430; }
